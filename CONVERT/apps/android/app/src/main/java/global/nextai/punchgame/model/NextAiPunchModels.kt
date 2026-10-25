@@ -53,18 +53,21 @@ enum class PunchWeaponType(
     val adsToUnlock: Int,
     val coinCost: Int,
     val colorHex: Long,
-    val specialEffect: String
+    val specialEffect: String,
+    val iconSprite: String = "punch.png",
+    val renderSprite: String = "PunchRender.png",
+    val stageCardSprite: String = "1.png"
 ) {
-    BOXING_GLOVE(1, "BOXING_GLOVE", "Elastic Red Glove", "PunchController", 1.00f, 1, 0, 0, 0xFFF43F5E, "Bezier Spring Knockback & Flying Teeth"),
-    SPIDER_WEB(2, "SPIDER_WEB", "Bio-Web Shooter", "WebShooterController", 1.25f, 2, 1, 300, 0xFF38BDF8, "Web Tether Grab & Slam"),
-    ARROW_BOW(3, "ARROW_BOW", "Recurve Tactical Bow", "ArrowThrowController", 1.35f, 3, 1, 450, 0xFFFACC15, "High-Velocity Piercing Arrow"),
-    HEAVY_CANNON(4, "HEAVY_CANNON", "SuperCharged Cannon", "CanonController", 1.85f, 4, 2, 700, 0xFFFB923C, "Area Blast & Barrel Detonation"),
-    THROWING_KNIFE(5, "THROWING_KNIFE", "Precision Target Blade", "KnifeThrowController", 1.40f, 5, 1, 600, 0xFFE2E8F0, "Critical Head/Torso Pin"),
-    WHIP_LASH(6, "WHIP_LASH", "Cyber Energy Whip", "WhipLashController", 1.30f, 6, 2, 850, 0xFFEC4899, "Bezier Curve Multi-Target Sweep"),
-    MAGIC_HAND(7, "MAGIC_HAND", "Telekinetic Gravity Hand", "MagicHandController", 1.50f, 7, 2, 1100, 0xFFA855F7, "Spring-Joint Levitate & Throw"),
-    SLINGSHOT(8, "SLINGSHOT", "Steel Marble Slingshot", "SlingShotController", 1.20f, 8, 1, 950, 0xFF84CC16, "Ricochet Glass Breaker"),
-    FREEZE_RAY(9, "FREEZE_RAY", "Cryo-Zero Freeze Ray", "FreezeController", 1.45f, 9, 2, 1400, 0xFF06B6D4, "Freeze Ragdoll Solid & Shatter"),
-    ACID_LIGHTNING(10, "ACID_LIGHTNING", "Volt-Acid Gauntlet", "AcidHandController", 2.00f, 10, 3, 1800, 0xFF22C55E, "Chain Lightning & Acid Dissolve")
+    BOXING_GLOVE(1, "BOXING_GLOVE", "Elastic Red Glove", "PunchController", 1.00f, 1, 0, 0, 0xFFF43F5E, "Bezier Spring Knockback & Flying Teeth", "punch.png", "PunchRender.png", "1.png"),
+    SPIDER_WEB(2, "SPIDER_WEB", "Bio-Web Shooter", "WebShooterController", 1.25f, 2, 1, 300, 0xFF38BDF8, "Web Tether Grab & Slam", "web.png", "SpiderRender.png", "6_sa1_118.png"),
+    ARROW_BOW(3, "ARROW_BOW", "Recurve Tactical Bow", "ArrowThrowController", 1.35f, 3, 1, 450, 0xFFFACC15, "High-Velocity Piercing Arrow", "arrow_shot.png", "ArrowRender.png", "3_sa1_106.png"),
+    HEAVY_CANNON(4, "HEAVY_CANNON", "SuperCharged Cannon", "CanonController", 1.85f, 4, 2, 700, 0xFFFB923C, "Area Blast & Barrel Detonation", "canon.png", "CanonRender.png", "2.png"),
+    THROWING_KNIFE(5, "THROWING_KNIFE", "Precision Target Blade", "KnifeThrowController", 1.40f, 5, 1, 600, 0xFFE2E8F0, "Critical Head/Torso Pin", "Layer_14.png", "KnifeRender.png", "5.png"),
+    WHIP_LASH(6, "WHIP_LASH", "Cyber Energy Whip", "WhipLashController", 1.30f, 6, 2, 850, 0xFFEC4899, "Bezier Curve Multi-Target Sweep", "whip.png", "WhipLashRender.png", "4_sa1_98.png"),
+    MAGIC_HAND(7, "MAGIC_HAND", "Telekinetic Gravity Hand", "MagicHandController", 1.50f, 7, 2, 1100, 0xFFA855F7, "Spring-Joint Levitate & Throw", "magic_wand.png", "MagicRender.png", "10.png"),
+    SLINGSHOT(8, "SLINGSHOT", "Steel Marble Slingshot", "SlingShotController", 1.20f, 8, 1, 950, 0xFF84CC16, "Ricochet Glass Breaker", "sling_shot.png", "SlingShotRender.png", "9.png"),
+    FREEZE_RAY(9, "FREEZE_RAY", "Cryo-Zero Freeze Ray", "FreezeController", 1.45f, 9, 2, 1400, 0xFF06B6D4, "Freeze Ragdoll Solid & Shatter", "frozen_hand.png", "IceRender.png", "7.png"),
+    ACID_LIGHTNING(10, "ACID_LIGHTNING", "Volt-Acid Gauntlet", "AcidHandController", 2.00f, 10, 3, 1800, 0xFF22C55E, "Chain Lightning & Acid Dissolve", "acid_hand.png", "AcidRender.png", "8.png")
 }
 
 enum class CharacterSkinType(
@@ -74,18 +77,20 @@ enum class CharacterSkinType(
     val unlockLevel: Int,
     val coinCost: Int,
     val primaryColorHex: Long,
-    val accessoryDesc: String
+    val accessoryDesc: String,
+    val bodySprite: String = "1_sa1_113.png",
+    val stageCardSprite: String = "1.png"
 ) {
-    VIKING(1, "VIKING", "Nordic Berserker", 1, 0, 0xFFF59E0B, "Horned Helmet & Battle Cape"),
-    PIRATE(2, "PIRATE", "Crimson Corsair", 2, 250, 0xFFEF4444, "Tricorne Hat & Eye Patch"),
-    DOCTOR(3, "DOCTOR", "Mad Lab Surgeon", 3, 400, 0xFF10B981, "Lab Coat & Head Mirror"),
-    MICKEY(4, "MICKEY", "Toon Mascot", 4, 550, 0xFFEC4899, "Oversized Toon Ears & Gloves"),
-    SPEAKER(5, "SPEAKER", "Bass Titan Head", 5, 700, 0xFF6366F1, "Subwoofer Helmet & Neon EQ"),
-    KING(6, "KING", "Royal Monarch", 6, 900, 0xFFEAB308, "Golden Crown & Velvet Robe"),
-    MUMMY(7, "MUMMY", "Pharaoh Wraps", 7, 1100, 0xFFD6D3D1, "Ancient Bandages & Glowing Eyes"),
-    MAGICIAN(8, "MAGICIAN", "Grand Illusionist", 8, 1300, 0xFF8B5CF6, "Top Hat & Starry Cloak"),
-    ALIEN(9, "ALIEN", "Nebula Invader", 9, 1600, 0xFF22C55E, "Antennae & Plasma Visor"),
-    JAPANESE(10, "JAPANESE", "Shadow Samurai", 10, 2000, 0xFFF43F5E, "Kabuto Crest & Oni Mask")
+    VIKING(1, "VIKING", "Nordic Berserker", 1, 0, 0xFFF59E0B, "Horned Helmet & Battle Cape", "1_sa1_113.png", "1.png"),
+    PIRATE(2, "PIRATE", "Crimson Corsair", 2, 250, 0xFFEF4444, "Tricorne Hat & Eye Patch", "2_sa1_101.png", "2.png"),
+    DOCTOR(3, "DOCTOR", "Mad Lab Surgeon", 3, 400, 0xFF10B981, "Lab Coat & Head Mirror", "3.png", "3_sa1_106.png"),
+    MICKEY(4, "MICKEY", "Toon Mascot", 4, 550, 0xFFEC4899, "Oversized Toon Ears & Gloves", "4.png", "4_sa1_98.png"),
+    SPEAKER(5, "SPEAKER", "Bass Titan Head", 5, 700, 0xFF6366F1, "Subwoofer Helmet & Neon EQ", "5_sa1_56.png", "5.png"),
+    KING(6, "KING", "Royal Monarch", 6, 900, 0xFFEAB308, "Golden Crown & Velvet Robe", "6.png", "6_sa1_118.png"),
+    MUMMY(7, "MUMMY", "Pharaoh Wraps", 7, 1100, 0xFFD6D3D1, "Ancient Bandages & Glowing Eyes", "7_sa1_112.png", "7.png"),
+    MAGICIAN(8, "MAGICIAN", "Grand Illusionist", 8, 1300, 0xFF8B5CF6, "Top Hat & Starry Cloak", "President.png", "8.png"),
+    ALIEN(9, "ALIEN", "Nebula Invader", 9, 1600, 0xFF22C55E, "Antennae & Plasma Visor", "9_sa1_59.png", "9.png"),
+    JAPANESE(10, "JAPANESE", "Shadow Samurai", 10, 2000, 0xFFF43F5E, "Kabuto Crest & Oni Mask", "10_sa1_72.png", "10.png")
 }
 
 enum class BreakablePropType(

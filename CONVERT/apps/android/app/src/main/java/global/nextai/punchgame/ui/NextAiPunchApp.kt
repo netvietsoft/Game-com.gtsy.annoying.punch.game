@@ -1,6 +1,9 @@
 package global.nextai.punchgame.ui
 
+import android.content.Context
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,12 +25,18 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import global.nextai.punchgame.ads.AdMediationBridge
@@ -39,6 +48,29 @@ import global.nextai.punchgame.model.*
 import global.nextai.punchgame.network.NextAiApiClient
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+object SpriteBitmapCache {
+    private val cache = mutableMapOf<String, ImageBitmap?>()
+
+    fun get(context: Context, fileName: String): ImageBitmap? {
+        if (cache.containsKey(fileName)) return cache[fileName]
+        val bmp = try {
+            context.assets.open("sprites/$fileName").use { stream ->
+                BitmapFactory.decodeStream(stream)?.asImageBitmap()
+            }
+        } catch (_: Exception) {
+            null
+        }
+        cache[fileName] = bmp
+        return bmp
+    }
+}
+
+@Composable
+fun rememberSpriteBitmap(fileName: String): ImageBitmap? {
+    val context = LocalContext.current
+    return remember(fileName) { SpriteBitmapCache.get(context, fileName) }
+}
 
 private val PrimaryRose = Color(0xFFF43F5E)
 private val SecondaryGold = Color(0xFFFACC15)
@@ -529,6 +561,16 @@ private fun PunchStagesScreen(
             }
         }
 
+        val bgBitmap = rememberSpriteBitmap("Punch-Me-Level.png")
+        val floorBitmap = rememberSpriteBitmap("Floor.png")
+        val skinBitmap = rememberSpriteBitmap(selectedSkin.bodySprite)
+        val weaponIconBitmap = rememberSpriteBitmap(selectedWeapon.iconSprite)
+        val bubbleBitmap = rememberSpriteBitmap("SpeechBubble.png")
+        val calloutBitmap = rememberSpriteBitmap("You_are_so_annoying.png")
+        val freezeBitmap = rememberSpriteBitmap("Freez.png")
+        val acidBitmap = rememberSpriteBitmap("AcidForProps.png")
+        val baseBitmap = rememberSpriteBitmap("Character-Base.png")
+
         // Interactive 60FPS Ragdoll & Bezier Elastic Arm Canvas
         Box(
             modifier = Modifier
@@ -552,6 +594,23 @@ private fun PunchStagesScreen(
                 engine.arenaWidth = size.width
                 engine.arenaHeight = size.height
 
+                // Draw Authentic Extracted Background & Floor
+                bgBitmap?.let { bmp ->
+                    drawImage(
+                        image = bmp,
+                        dstOffset = IntOffset(0, 0),
+                        dstSize = IntSize(size.width.toInt(), size.height.toInt()),
+                        alpha = 0.65f
+                    )
+                }
+                floorBitmap?.let { bmp ->
+                    drawImage(
+                        image = bmp,
+                        dstOffset = IntOffset(0, (size.height * 0.78f).toInt()),
+                        dstSize = IntSize(size.width.toInt(), (size.height * 0.22f).toInt())
+                    )
+                }
+
                 // Draw Breakable Props
                 engine.props.forEach { prop ->
                     if (!prop.isBroken) {
@@ -569,7 +628,7 @@ private fun PunchStagesScreen(
                     }
                 }
 
-                // Draw Ragdoll Skeleton Connections
+                // Draw Ragdoll Skeleton Connections & Extracted Full-Body Character Sprite
                 val nodes = engine.ragdollNodes
                 if (nodes.size >= 8) {
                     val head = nodes[0]
@@ -581,67 +640,79 @@ private fun PunchStagesScreen(
                     val lFoot = nodes[6]
                     val rFoot = nodes[7]
 
-                    val bodyColor = when {
-                        engine.isFrozen -> Color(0xFF38BDF8)
-                        engine.isDissolved -> Color(0xFF22C55E)
-                        else -> Color(0xFFFACC15) // Iconic Yellow Character from app_icon.png
-                    }
-                    val skinAccent = Color(selectedSkin.primaryColorHex)
-
-                    // Limbs
-                    val pairs = listOf(
-                        head to neck,
-                        neck to torso,
-                        torso to pelvis,
-                        neck to lHand,
-                        neck to rHand,
-                        pelvis to lFoot,
-                        pelvis to rFoot
-                    )
-                    pairs.forEach { (a, b) ->
-                        drawLine(
-                            color = bodyColor,
-                            start = Offset(a.x, a.y),
-                            end = Offset(b.x, b.y),
-                            strokeWidth = 22f,
-                            cap = StrokeCap.Round
+                    baseBitmap?.let { bmp ->
+                        drawImage(
+                            image = bmp,
+                            dstOffset = IntOffset((pelvis.x - 110f).toInt(), (pelvis.y + 70f).toInt()),
+                            dstSize = IntSize(220, 75)
                         )
                     }
 
-                    // Torso Armor / Skin Outfit
-                    drawCircle(color = skinAccent, radius = torso.radius, center = Offset(torso.x, torso.y))
+                    if (skinBitmap != null) {
+                        val spriteW = 190
+                        val spriteH = 340
+                        drawImage(
+                            image = skinBitmap,
+                            dstOffset = IntOffset((torso.x - spriteW / 2f).toInt(), (head.y - 65f).toInt()),
+                            dstSize = IntSize(spriteW, spriteH)
+                        )
+                        if (engine.isFrozen && freezeBitmap != null) {
+                            drawImage(
+                                image = freezeBitmap,
+                                dstOffset = IntOffset((torso.x - 100f).toInt(), (head.y - 70f).toInt()),
+                                dstSize = IntSize(200, 350),
+                                alpha = 0.78f
+                            )
+                        }
+                        if (engine.isDissolved && acidBitmap != null) {
+                            drawImage(
+                                image = acidBitmap,
+                                dstOffset = IntOffset((torso.x - 100f).toInt(), (head.y - 70f).toInt()),
+                                dstSize = IntSize(200, 350),
+                                alpha = 0.78f
+                            )
+                        }
+                    } else {
+                        val bodyColor = when {
+                            engine.isFrozen -> Color(0xFF38BDF8)
+                            engine.isDissolved -> Color(0xFF22C55E)
+                            else -> Color(0xFFFACC15)
+                        }
+                        val skinAccent = Color(selectedSkin.primaryColorHex)
+                        val pairs = listOf(
+                            head to neck, neck to torso, torso to pelvis,
+                            neck to lHand, neck to rHand, pelvis to lFoot, pelvis to rFoot
+                        )
+                        pairs.forEach { (a, b) ->
+                            drawLine(
+                                color = bodyColor,
+                                start = Offset(a.x, a.y),
+                                end = Offset(b.x, b.y),
+                                strokeWidth = 22f,
+                                cap = StrokeCap.Round
+                            )
+                        }
+                        drawCircle(color = skinAccent, radius = torso.radius, center = Offset(torso.x, torso.y))
+                        drawCircle(color = bodyColor, radius = head.radius, center = Offset(head.x, head.y))
+                    }
 
-                    // Head
-                    drawCircle(color = bodyColor, radius = head.radius, center = Offset(head.x, head.y))
-                    // Red Side Hair / Skin Hat Crown
-                    drawArc(
-                        color = skinAccent,
-                        startAngle = 190f,
-                        sweepAngle = 160f,
-                        useCenter = true,
-                        topLeft = Offset(head.x - head.radius, head.y - head.radius * 1.15f),
-                        size = Size(head.radius * 2f, head.radius * 1.2f)
-                    )
-                    // Bulging Cartoon Eyes
-                    drawCircle(color = Color.White, radius = 11f, center = Offset(head.x - 13f, head.y - 8f))
-                    drawCircle(color = Color.White, radius = 11f, center = Offset(head.x + 13f, head.y - 8f))
-                    drawCircle(color = Color.Black, radius = 5f, center = Offset(head.x - 13f, head.y - 8f))
-                    drawCircle(color = Color.Black, radius = 5f, center = Offset(head.x + 13f, head.y - 8f))
-                    // Mouth
-                    drawRoundRect(
-                        color = Color(0xFF7F1D1D),
-                        topLeft = Offset(head.x - 12f, head.y + 10f),
-                        size = Size(24f, 16f),
-                        cornerRadius = CornerRadius(6f, 6f)
-                    )
-
-                    // Speech Bubble indicator above head
-                    drawRoundRect(
-                        color = Color.White.copy(alpha = 0.9f),
-                        topLeft = Offset(head.x - 58f, head.y - head.radius - 42f),
-                        size = Size(116f, 26f),
-                        cornerRadius = CornerRadius(8f, 8f)
-                    )
+                    // Authentic Speech Bubble above head
+                    if (bubbleBitmap != null) {
+                        val bx = (head.x - 160f).toInt().coerceAtLeast(16)
+                        val by = (head.y - head.radius - 135f).toInt().coerceAtLeast(16)
+                        drawImage(
+                            image = bubbleBitmap,
+                            dstOffset = IntOffset(bx, by),
+                            dstSize = IntSize(220, 96)
+                        )
+                        calloutBitmap?.let { cb ->
+                            drawImage(
+                                image = cb,
+                                dstOffset = IntOffset(bx + 28, by + 16),
+                                dstSize = IntSize(164, 58)
+                            )
+                        }
+                    }
                 }
 
                 // Draw Cubic Bezier Elastic Arm from Shoulder to Fist
@@ -653,23 +724,25 @@ private fun PunchStagesScreen(
                     }
                     drawPath(
                         path = armPath,
-                        color = Color(0xFF64748B),
+                        color = Color(selectedWeapon.colorHex),
                         style = Stroke(width = 26f, cap = StrokeCap.Round)
                     )
                 }
 
-                // Draw Boxing Glove / Active Weapon Head at fistPos
-                drawCircle(
-                    color = Color(selectedWeapon.colorHex),
-                    radius = 38f,
-                    center = Offset(engine.fistPos.x, engine.fistPos.y)
-                )
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.5f),
-                    radius = 38f,
-                    center = Offset(engine.fistPos.x, engine.fistPos.y),
-                    style = Stroke(width = 4f)
-                )
+                // Draw Extracted Weapon Sprite at fistPos
+                if (weaponIconBitmap != null) {
+                    drawImage(
+                        image = weaponIconBitmap,
+                        dstOffset = IntOffset((engine.fistPos.x - 54f).toInt(), (engine.fistPos.y - 54f).toInt()),
+                        dstSize = IntSize(108, 108)
+                    )
+                } else {
+                    drawCircle(
+                        color = Color(selectedWeapon.colorHex),
+                        radius = 38f,
+                        center = Offset(engine.fistPos.x, engine.fistPos.y)
+                    )
+                }
 
                 // Draw Flying Particles & Knocked-Out Teeth
                 engine.particles.forEach { p ->
@@ -729,7 +802,7 @@ private fun PunchStagesScreen(
             }
         }
 
-        // Quick 10-Weapon Selector Strip
+        // Quick 10-Weapon Selector Strip with Extracted Weapon Sprites
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -738,14 +811,25 @@ private fun PunchStagesScreen(
         ) {
             PunchWeaponType.values().forEach { w ->
                 val active = w == selectedWeapon
-                Box(
+                val wBmp = rememberSpriteBitmap(w.iconSprite)
+                Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (active) PrimaryRose else BgCard)
                         .border(1.dp, Color(w.colorHex), RoundedCornerShape(10.dp))
                         .clickable { onSelectWeapon(w) }
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    if (wBmp != null) {
+                        Image(
+                            bitmap = wBmp,
+                            contentDescription = w.displayName,
+                            modifier = Modifier.size(34.dp),
+                            contentScale = ContentScale.Fit
+                        )
+                    }
                     Column {
                         Text(w.displayName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         Text("${w.forceMultiplier}x Force", color = SecondaryGold, fontSize = 10.sp)
@@ -986,6 +1070,7 @@ private fun WeaponsArmoryScreen(
             Text("🥊 10 Reconstructed Weapons (PunchType Enum)", color = TextLight, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
         }
         items(PunchWeaponType.values().toList()) { w ->
+            val renderBmp = rememberSpriteBitmap(w.renderSprite)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -996,9 +1081,23 @@ private fun WeaponsArmoryScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("#${w.id} • ${w.displayName} (${w.code})", color = TextLight, fontWeight = FontWeight.Bold)
-                    Text("${w.controllerName} • ${w.forceMultiplier}x Force • ${w.specialEffect}", color = TextMuted, fontSize = 11.sp)
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    if (renderBmp != null) {
+                        Image(
+                            bitmap = renderBmp,
+                            contentDescription = w.displayName,
+                            modifier = Modifier.size(56.dp),
+                            contentScale = ContentScale.Fit
+                        )
+                    }
+                    Column {
+                        Text("#${w.id} • ${w.displayName} (${w.code})", color = TextLight, fontWeight = FontWeight.Bold)
+                        Text("${w.controllerName} • ${w.forceMultiplier}x Force • ${w.specialEffect}", color = TextMuted, fontSize = 11.sp)
+                    }
                 }
                 Button(
                     onClick = { onEquipWeapon(w) },
@@ -1015,6 +1114,7 @@ private fun WeaponsArmoryScreen(
             Text("🎭 10 Reconstructed Character Skins (SkinType Enum)", color = TextLight, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
         }
         items(CharacterSkinType.values().toList()) { s ->
+            val skinBmp = rememberSpriteBitmap(s.bodySprite)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1026,12 +1126,21 @@ private fun WeaponsArmoryScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Box(
-                        modifier = Modifier
-                            .size(28.dp)
-                            .clip(CircleShape)
-                            .background(Color(s.primaryColorHex))
-                    )
+                    if (skinBmp != null) {
+                        Image(
+                            bitmap = skinBmp,
+                            contentDescription = s.displayName,
+                            modifier = Modifier.size(56.dp),
+                            contentScale = ContentScale.Fit
+                        )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(Color(s.primaryColorHex))
+                        )
+                    }
                     Column {
                         Text("#${s.id} • ${s.displayName} (${s.code})", color = TextLight, fontWeight = FontWeight.Bold)
                         Text("Unlock Lvl ${s.unlockLevel} • ${s.accessoryDesc}", color = TextMuted, fontSize = 11.sp)

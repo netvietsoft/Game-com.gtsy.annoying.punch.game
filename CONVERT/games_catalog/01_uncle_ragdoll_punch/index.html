@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextAI Uncle Ragdoll Punch — Standalone Catalog Game #1</title>
+  <title>NextAI Uncle Ragdoll Punch — Authentic Extracted Assets Game #1</title>
   <style>
+    @font-face {
+      font-family: 'TruenoRoundBd';
+      src: url('/assets/fonts/TruenoRoundBd.otf') format('opentype');
+    }
     :root {
       --bg: #18101c;
       --surface: #2b1b33;
@@ -13,213 +17,210 @@
       --text: #f8fafc;
       --muted: #c084fc;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; align-items: center; padding: 16px; }
-    header { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(192,132,252,0.25); margin-bottom: 12px; }
-    .badge { background: rgba(244,63,94,0.2); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; }
-    .hud { width: 100%; max-width: 760px; display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .stat { flex: 1; min-width: 120px; background: var(--surface); padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'TruenoRoundBd', 'Segoe UI', system-ui, sans-serif; user-select: none; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; align-items: center; padding: 14px; }
+    header { width: 100%; max-width: 860px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 18px; border-radius: 16px; border: 2px solid rgba(192,132,252,0.3); margin-bottom: 12px; }
+    .badge { background: rgba(244,63,94,0.2); color: var(--secondary); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+    .hud { width: 100%; max-width: 860px; display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .stat { flex: 1; min-width: 130px; background: var(--surface); padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
     .stat span { display: block; font-size: 11px; color: var(--muted); }
-    .stat strong { font-size: 18px; color: var(--secondary); }
-    canvas { background: linear-gradient(180deg, #1e1226 0%, #2b1b33 65%, #140c18 100%); border-radius: 18px; border: 2px solid rgba(244,63,94,0.45); cursor: crosshair; max-width: 100%; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
-    .toolbar { width: 100%; max-width: 760px; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    button { background: var(--surface); color: var(--text); border: 1px solid rgba(192,132,252,0.3); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.15s; }
-    button.active, button:hover { background: var(--primary); border-color: var(--primary); }
+    .stat strong { font-size: 17px; color: var(--secondary); }
+    canvas { background: #140c18; border-radius: 18px; border: 2px solid rgba(244,63,94,0.5); cursor: none; max-width: 100%; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
+    .toolbar { width: 100%; max-width: 860px; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+    button { background: var(--surface); color: var(--text); border: 2px solid rgba(192,132,252,0.3); padding: 6px 10px; border-radius: 12px; cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 6px; transition: 0.15s; }
+    button img { width: 32px; height: 32px; object-fit: contain; }
+    button.active, button:hover { background: var(--primary); border-color: var(--secondary); }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h2>🥊 NextAI Uncle Ragdoll Punch</h2>
-      <small style="color:var(--muted)">NextAI Games Catalog • Mode 01 • Cubic Bezier IK & Spring-Damper Ragdoll</small>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="/assets/sprites/punch.png" style="width:44px;height:44px;object-fit:contain;" alt="Glove" />
+      <div>
+        <h2>NextAI Uncle Ragdoll Punch</h2>
+        <small style="color:var(--muted)">Standalone Catalog Game #1 • 10 Extracted Weapons & 10 Full-Body Boss Skins</small>
+      </div>
     </div>
     <span class="badge">TEST ADS: ca-app-pub-3940256099942544</span>
   </header>
 
   <div class="hud">
-    <div class="stat"><span>STAGE</span><strong id="stageVal">1</strong></div>
+    <div class="stat"><span>STAGE & BOSS</span><strong id="stageVal">1 — Viking</strong></div>
     <div class="stat"><span>BOSS HP</span><strong id="hpVal">260 / 260</strong></div>
-    <div class="stat"><span>COMBO & TEETH KO</span><strong id="comboVal">0x (0 Teeth)</strong></div>
+    <div class="stat"><span>COMBO & KOs</span><strong id="comboVal">0x (0 KOs)</strong></div>
     <div class="stat"><span>COINS EARNED</span><strong id="coinVal">1,850</strong></div>
   </div>
 
-  <canvas id="arena" width="760" height="440"></canvas>
-
+  <canvas id="arena" width="860" height="460"></canvas>
   <div class="toolbar" id="weaponBar"></div>
 
   <script>
     const WEAPONS = [
-      { id: 'BOXING_GLOVE', name: '🥊 Red Glove', dmg: 45, force: 22, color: '#f43f5e' },
-      { id: 'SPIDER_WEB', name: '🕸️ Cyber Web', dmg: 52, force: 26, color: '#38bdf8' },
-      { id: 'ARROW_BOW', name: '🏹 Kinetic Arrow', dmg: 60, force: 24, color: '#facc15' },
-      { id: 'HEAVY_CANNON', name: '💣 Heavy Cannon', dmg: 95, force: 38, color: '#f97316' },
-      { id: 'FREEZE_RAY', name: '❄️ Cryo Ray', dmg: 65, force: 18, color: '#06b6d4', freeze: true },
-      { id: 'ACID_LIGHTNING', name: '⚡ Acid Volt', dmg: 110, force: 34, color: '#22c55e', acid: true }
+      { id: 'BOXING_GLOVE', name: 'Boxing Glove', icon: '/assets/sprites/punch.png', proj: '/assets/sprites/punch.png', dmg: 48, force: 24, color: '#f43f5e', sfx: 'Punch.wav', hit: 'HitPerson.wav' },
+      { id: 'SPIDER_WEB', name: 'Spider Web', icon: '/assets/sprites/web.png', proj: '/assets/sprites/SpiderWeb.png', dmg: 54, force: 22, color: '#e2e8f0', sfx: 'WebThrow.wav', hit: 'HitPerson.wav', web: true },
+      { id: 'ARROW_BOW', name: 'Arrow Bow', icon: '/assets/sprites/arrow_shot.png', proj: '/assets/sprites/arrow_1.png', dmg: 62, force: 26, color: '#facc15', sfx: 'ArrowThrow.wav', hit: 'BodyHit.wav' },
+      { id: 'HEAVY_CANNON', name: 'Heavy Cannon', icon: '/assets/sprites/canon.png', proj: '/assets/sprites/Rusted_metal_ball.png', dmg: 95, force: 38, color: '#f97316', sfx: 'CanonThrow.wav', hit: 'barrelExplode.wav', boom: true },
+      { id: 'THROWING_KNIFE', name: 'Knife', icon: '/assets/sprites/Layer_14.png', proj: '/assets/sprites/Layer_14.png', dmg: 72, force: 25, color: '#cbd5e1', sfx: 'KnifeThrow.wav', hit: 'KnifeHit.wav' },
+      { id: 'WHIP_LASH', name: 'Whip Lash', icon: '/assets/sprites/whip.png', proj: '/assets/sprites/whip.png', dmg: 65, force: 30, color: '#d97706', sfx: 'WhipLash.wav', hit: 'WhipCrack.wav' },
+      { id: 'MAGIC_HAND', name: 'Magic Wand', icon: '/assets/sprites/magic_wand.png', proj: '/assets/sprites/magic_orb2.png', dmg: 80, force: 34, color: '#a855f7', sfx: 'MagicWand.wav', hit: 'Dissolve.wav' },
+      { id: 'SLINGSHOT', name: 'Slingshot', icon: '/assets/sprites/sling_shot.png', proj: '/assets/sprites/Rusted_metal_ball.png', dmg: 58, force: 27, color: '#fb923c', sfx: 'SlingShot.wav', hit: 'ObjectHit.wav' },
+      { id: 'FREEZE_RAY', name: 'Cryo Hand', icon: '/assets/sprites/frozen_hand.png', proj: '/assets/sprites/frozen_hand.png', dmg: 70, force: 20, color: '#38bdf8', sfx: 'FreezeHand.wav', hit: 'FreezeExplode.wav', freeze: true },
+      { id: 'ACID_LIGHTNING', name: 'Acid Hand', icon: '/assets/sprites/acid_hand.png', proj: '/assets/sprites/acid_hand.png', dmg: 110, force: 36, color: '#22c55e', sfx: 'AcidAttack.wav', hit: 'Dissolve.wav', acid: true }
     ];
+    const SKINS = [
+      { name: 'Viking', sprite: '/assets/sprites/1_sa1_113.png' },
+      { name: 'Pirate', sprite: '/assets/sprites/2_sa1_101.png' },
+      { name: 'Doctor', sprite: '/assets/sprites/3.png' },
+      { name: 'Disguise', sprite: '/assets/sprites/4.png' },
+      { name: 'Ringmaster', sprite: '/assets/sprites/5_sa1_56.png' },
+      { name: 'King', sprite: '/assets/sprites/6.png' },
+      { name: 'Pharaoh', sprite: '/assets/sprites/7_sa1_112.png' },
+      { name: 'President', sprite: '/assets/sprites/President.png' },
+      { name: 'Alien UFO', sprite: '/assets/sprites/9_sa1_59.png' },
+      { name: 'Samurai', sprite: '/assets/sprites/10_sa1_72.png' }
+    ];
+
+    const IMGS = {};
+    function img(src) {
+      if (!IMGS[src]) { const i = new Image(); i.src = src; IMGS[src] = i; }
+      return IMGS[src];
+    }
+    function sfx(name) {
+      try { const a = new Audio(`/assets/audio/${name}`); a.volume = 0.65; a.play().catch(()=>{}); } catch(e){}
+    }
+
     let currentWeapon = WEAPONS[0];
-    let stage = 1, maxHp = 260, hp = 260, combo = 0, teeth = 0, coins = 1850;
+    let stage = 1, maxHp = 260, hp = 260, combo = 0, kos = 0, coins = 1850, px = 550, py = 220;
     const canvas = document.getElementById('arena');
     const ctx = canvas.getContext('2d');
 
     const wBar = document.getElementById('weaponBar');
     WEAPONS.forEach((w, idx) => {
       const btn = document.createElement('button');
-      btn.textContent = w.name;
+      btn.innerHTML = `<img src="${w.icon}" alt="${w.name}"/> ${w.name}`;
       if (idx === 0) btn.className = 'active';
       btn.onclick = () => {
         currentWeapon = w;
+        sfx('BtnPress.wav');
         [...wBar.children].forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       };
       wBar.appendChild(btn);
     });
+    const nextBtn = document.createElement('button');
+    nextBtn.innerHTML = `<img src="/assets/sprites/ui_BTN.png" alt="Next"/> Next Boss`;
+    nextBtn.onclick = () => { stage++; sfx('Win.wav'); initArena(); };
+    wBar.appendChild(nextBtn);
 
-    const resetBtn = document.createElement('button');
-    resetBtn.textContent = '🔄 Next / Reset Stage';
-    resetBtn.onclick = () => { stage++; initArena(); };
-    wBar.appendChild(resetBtn);
-
-    let nodes = [], props = [], particles = [], fist = { x: 140, y: 380, tx: 140, ty: 380, active: false, t: 0 };
+    let boss = { x: 580, y: 255, bx: 580, by: 255, vx: 0, vy: 0, ang: 0, vang: 0, freeze: false, acid: false, web: false };
+    let props = [], fist = { x: 150, y: 400, tx: 150, ty: 400, t: 0 };
 
     function initArena() {
       maxHp = 220 + stage * 40;
       hp = maxHp;
-      nodes = [
-        { id: 'HEAD', x: 520, y: 140, ax: 520, ay: 140, vx: 0, vy: 0, r: 28, frozen: false, acid: false },
-        { id: 'CHEST', x: 520, y: 205, ax: 520, ay: 205, vx: 0, vy: 0, r: 32, frozen: false, acid: false },
-        { id: 'L_HAND', x: 465, y: 215, ax: 465, ay: 215, vx: 0, vy: 0, r: 15, frozen: false, acid: false },
-        { id: 'R_HAND', x: 575, y: 215, ax: 575, ay: 215, vx: 0, vy: 0, r: 15, frozen: false, acid: false },
-        { id: 'L_FOOT', x: 495, y: 300, ax: 495, ay: 300, vx: 0, vy: 0, r: 16, frozen: false, acid: false },
-        { id: 'R_FOOT', x: 545, y: 300, ax: 545, ay: 300, vx: 0, vy: 0, r: 16, frozen: false, acid: false }
-      ];
+      boss = { x: 580, y: 255, bx: 580, by: 255, vx: 0, vy: 0, ang: 0, vang: 0, freeze: false, acid: false, web: false };
       props = [
-        { type: 'BARREL', x: 410, y: 270, r: 26, broken: false, color: '#ef4444', label: 'TNT' },
-        { type: 'ICE', x: 640, y: 260, r: 25, broken: false, color: '#38bdf8', label: 'ICE' }
+        { sprite: '/assets/sprites/Apple.png', x: 420, y: 335, w: 62, h: 68, broken: false, sfx: 'ObjectHit.wav' },
+        { sprite: '/assets/sprites/Glass.png', x: 720, y: 330, w: 60, h: 90, broken: false, sfx: 'Glass_Break_Sound.wav' }
       ];
       updateHud();
     }
 
-    function playHitSound(freq = 160) {
-      try {
-        const ac = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ac.createOscillator();
-        const gain = ac.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(freq, ac.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(42, ac.currentTime + 0.18);
-        gain.gain.setValueAtTime(0.25, ac.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ac.currentTime + 0.18);
-        osc.connect(gain); gain.connect(ac.destination);
-        osc.start(); osc.stop(ac.currentTime + 0.19);
-      } catch (e) {}
-    }
+    canvas.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      px = (e.clientX - r.left) * (canvas.width / r.width);
+      py = (e.clientY - r.top) * (canvas.height / r.height);
+    });
 
-    canvas.addEventListener('pointerdown', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-      fist.tx = x; fist.ty = y; fist.active = true; fist.t = 1.0;
-      playHitSound(currentWeapon.id === 'HEAVY_CANNON' ? 95 : 190);
+    canvas.addEventListener('pointerdown', e => {
+      const r = canvas.getBoundingClientRect();
+      const x = (e.clientX - r.left) * (canvas.width / r.width);
+      const y = (e.clientY - r.top) * (canvas.height / r.height);
+      fist.tx = x; fist.ty = y; fist.t = 14;
+      sfx(currentWeapon.sfx);
 
       props.forEach(p => {
-        if (!p.broken && Math.hypot(p.x - x, p.y - y) < p.r + 36) {
-          p.broken = true;
-          hp = Math.max(0, hp - 85);
-          for (let i = 0; i < 18; i++) {
-            particles.push({ x: p.x, y: p.y, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.7) * 14, c: p.color, life: 40 });
-          }
-          nodes.forEach(n => { n.vx += (n.x - p.x) * 0.25; n.vy -= 12; });
+        if (!p.broken && Math.hypot(p.x - x, p.y - y) < 58) {
+          p.broken = true; sfx(p.sfx); hp = Math.max(0, hp - 60);
         }
       });
 
-      nodes.forEach(n => {
-        if (Math.hypot(n.x - x, n.y - y) < n.r + 45) {
-          const mult = n.id === 'HEAD' ? 1.5 : 1.0;
-          hp = Math.max(0, Math.round(hp - currentWeapon.dmg * mult));
-          combo++;
-          coins += 25;
-          if (n.id === 'HEAD') teeth++;
-          n.vx += (n.x - 140) * 0.08 + currentWeapon.force * 0.6;
-          n.vy -= currentWeapon.force * 0.55;
-          if (currentWeapon.freeze) n.frozen = true;
-          if (currentWeapon.acid) n.acid = true;
-          for (let i = 0; i < 12; i++) {
-            particles.push({ x: n.x, y: n.y, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.7) * 10, c: '#facc15', life: 32 });
-          }
-        }
-      });
+      if (Math.abs(x - boss.x) < 95 && Math.abs(y - boss.y) < 160) {
+        const prev = hp;
+        hp = Math.max(0, hp - currentWeapon.dmg);
+        combo++; coins += 30;
+        setTimeout(() => sfx(currentWeapon.hit), 60);
+        boss.vx += (x < boss.x ? 1 : -1) * currentWeapon.force * 0.8;
+        boss.vy -= currentWeapon.force * 0.6;
+        boss.vang += (x < boss.x ? 1 : -1) * 0.22;
+        if (currentWeapon.freeze) boss.freeze = true;
+        if (currentWeapon.acid) boss.acid = true;
+        if (currentWeapon.web) boss.web = true;
+        if (prev > 0 && hp === 0) { kos++; setTimeout(() => sfx('Win.wav'), 200); }
+      }
       updateHud();
     });
 
     function updateHud() {
-      document.getElementById('stageVal').textContent = stage;
+      const sk = SKINS[(stage - 1) % SKINS.length];
+      document.getElementById('stageVal').textContent = `${stage} — ${sk.name}`;
       document.getElementById('hpVal').textContent = `${hp} / ${maxHp}` + (hp === 0 ? ' (KO!)' : '');
-      document.getElementById('comboVal').textContent = `${combo}x (${teeth} Teeth)`;
+      document.getElementById('comboVal').textContent = `${combo}x (${kos} KOs)`;
       document.getElementById('coinVal').textContent = coins.toLocaleString();
+    }
+
+    function drawCentered(src, x, y, w, h, ang = 0, alpha = 1) {
+      const i = img(src);
+      if (!i.complete || !i.naturalWidth) return;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); if (ang) ctx.rotate(ang);
+      ctx.drawImage(i, -w/2, -h/2, w, h); ctx.restore();
     }
 
     function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (fist.active) {
-        fist.x += (fist.tx - fist.x) * 0.35;
-        fist.y += (fist.ty - fist.y) * 0.35;
-        fist.t -= 0.05;
-        if (fist.t <= 0) fist.active = false;
-      } else {
-        fist.x += (140 - fist.x) * 0.2;
-        fist.y += (380 - fist.y) * 0.2;
+      const bg = img('/assets/sprites/Punch-Me-Level.png');
+      if (bg.complete && bg.naturalWidth) {
+        ctx.drawImage(bg, 0, 0, 300, 460); ctx.drawImage(bg, 290, 0, 300, 460); ctx.drawImage(bg, 580, 0, 300, 460);
+        ctx.fillStyle = 'rgba(18,11,22,0.32)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      const fl = img('/assets/sprites/Floor.png');
+      if (fl.complete && fl.naturalWidth) {
+        ctx.drawImage(fl, 0, 370, 440, 90); ctx.drawImage(fl, 430, 370, 440, 90);
       }
 
-      // Draw Props
-      props.forEach(p => {
-        if (p.broken) return;
-        ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(p.label, p.x, p.y + 4);
-      });
+      props.forEach(p => { if (!p.broken) drawCentered(p.sprite, p.x, p.y, p.w, p.h); });
 
-      // Update & Draw Ragdoll
-      const head = nodes[0], chest = nodes[1];
-      nodes.forEach(n => {
-        if (hp > 0) {
-          n.vx += (n.ax - n.x) * 0.08;
-          n.vy += (n.ay - n.y) * 0.08;
-        } else {
-          n.vy += 0.65;
-        }
-        n.vx *= 0.86; n.vy *= 0.86;
-        n.x += n.vx; n.y += n.vy;
-        if (n.y > 395) { n.y = 395; n.vy *= -0.5; }
-      });
+      if (hp > 0) {
+        boss.vx += (boss.bx - boss.x) * 0.085; boss.vy += (boss.by - boss.y) * 0.085; boss.vang += (0 - boss.ang) * 0.09;
+      } else {
+        boss.vy += 0.8; boss.vang += 0.04;
+      }
+      boss.vx *= 0.84; boss.vy *= 0.84; boss.vang *= 0.82;
+      boss.x += boss.vx; boss.y += boss.vy; boss.ang += boss.vang;
+      if (boss.y > 350) { boss.y = 350; boss.vy *= -0.5; }
 
-      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 8;
-      [[0,1],[1,2],[1,3],[1,4],[1,5]].forEach(([a,b]) => {
-        ctx.beginPath(); ctx.moveTo(nodes[a].x, nodes[a].y); ctx.lineTo(nodes[b].x, nodes[b].y); ctx.stroke();
-      });
+      drawCentered('/assets/sprites/Character-Base.png', boss.bx, 392, 185, 68);
+      const sk = SKINS[(stage - 1) % SKINS.length];
+      drawCentered(sk.sprite, boss.x, boss.y, 145, 280, boss.ang);
+      if (boss.web) drawCentered('/assets/sprites/SpiderWeb.png', boss.x, boss.y, 195, 195, boss.ang, 0.85);
+      if (boss.freeze) drawCentered('/assets/sprites/Freez.png', boss.x, boss.y, 165, 295, boss.ang, 0.78);
+      if (boss.acid) drawCentered('/assets/sprites/AcidForProps.png', boss.x, boss.y, 175, 275, boss.ang, 0.75);
 
-      nodes.forEach(n => {
-        ctx.fillStyle = n.frozen ? '#38bdf8' : n.acid ? '#22c55e' : (n.id === 'HEAD' ? '#fbbf24' : '#f43f5e');
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
-      });
+      if (hp > 0) {
+        drawCentered('/assets/sprites/SpeechBubble.png', boss.x - 130, boss.y - 160, 210, 95);
+        drawCentered('/assets/sprites/You_are_so_annoying.png', boss.x - 130, boss.y - 165, 150, 58);
+      } else {
+        drawCentered('/assets/sprites/ui_Level_Complete.png', 430, 140, 340, 135);
+      }
 
-      // Draw Cubic Bezier Elastic Arm
-      ctx.strokeStyle = currentWeapon.color; ctx.lineWidth = 14; ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(110, 410);
-      ctx.bezierCurveTo(150, 260, (110 + fist.x) * 0.5, (410 + fist.y) * 0.4, fist.x, fist.y);
-      ctx.stroke();
+      if (fist.t > 0) { fist.x += (fist.tx - fist.x) * 0.42; fist.y += (fist.ty - fist.y) * 0.42; fist.t--; }
+      else { fist.x += (150 - fist.x) * 0.22; fist.y += (400 - fist.y) * 0.22; }
 
-      ctx.fillStyle = currentWeapon.color;
-      ctx.beginPath(); ctx.arc(fist.x, fist.y, 24, 0, Math.PI * 2); ctx.fill();
-
-      // Particles
-      particles = particles.filter(pt => pt.life > 0);
-      particles.forEach(pt => {
-        pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.35; pt.life--;
-        ctx.fillStyle = pt.c;
-        ctx.fillRect(pt.x, pt.y, 5, 5);
-      });
+      ctx.strokeStyle = currentWeapon.color; ctx.lineWidth = 20; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(110, 430); ctx.bezierCurveTo(155, 280, (110 + fist.x)*0.5, (430 + fist.y)*0.45, fist.x, fist.y); ctx.stroke();
+      drawCentered('/assets/sprites/hand_wraps_1.png', 120, 415, 80, 80, -0.3);
+      drawCentered(currentWeapon.proj, fist.x, fist.y, 88, 88, 0.3);
+      drawCentered('/assets/sprites/target.png', px, py, 50, 50);
 
       requestAnimationFrame(loop);
     }

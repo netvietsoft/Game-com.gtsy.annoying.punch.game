@@ -3,50 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextAI Mech-Spider Boss Takedown — Standalone Catalog Game #2</title>
+  <title>NextAI Spider Web Boss Takedown — Authentic Extracted Assets Game #2</title>
   <style>
+    @font-face {
+      font-family: 'TruenoRoundBd';
+      src: url('/assets/fonts/TruenoRoundBd.otf') format('opentype');
+    }
     :root { --bg: #18101c; --surface: #2b1b33; --primary: #f43f5e; --secondary: #facc15; --text: #f8fafc; --muted: #c084fc; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'TruenoRoundBd', 'Segoe UI', system-ui, sans-serif; user-select: none; }
     body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; align-items: center; padding: 16px; }
-    header { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(192,132,252,0.25); margin-bottom: 12px; }
-    .hud { width: 100%; max-width: 760px; display: flex; gap: 10px; margin-bottom: 12px; }
+    header { width: 100%; max-width: 820px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 18px; border-radius: 14px; border: 2px solid rgba(192,132,252,0.3); margin-bottom: 12px; }
+    .hud { width: 100%; max-width: 820px; display: flex; gap: 10px; margin-bottom: 12px; }
     .stat { flex: 1; background: var(--surface); padding: 10px 14px; border-radius: 12px; }
     .stat span { display: block; font-size: 11px; color: var(--muted); }
     .stat strong { font-size: 18px; color: var(--secondary); }
-    canvas { background: radial-gradient(circle at 50% 35%, #2b1b33, #120b16); border-radius: 18px; border: 2px solid rgba(250,204,21,0.45); cursor: crosshair; max-width: 100%; }
-    .toolbar { width: 100%; max-width: 760px; display: flex; gap: 8px; margin-top: 12px; }
-    button { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    canvas { background: #120b16; border-radius: 18px; border: 2px solid rgba(250,204,21,0.45); cursor: none; max-width: 100%; }
+    .toolbar { width: 100%; max-width: 820px; display: flex; gap: 8px; margin-top: 12px; justify-content: center; }
+    button { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    button img { height: 28px; object-fit: contain; }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h2>🕷️ NextAI Mech-Spider Boss Takedown</h2>
-      <small style="color:var(--muted)">NextAI Games Catalog • Mode 02 • 6-Leg IK Severing & Reactor Core Overload</small>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="/assets/sprites/web.png" style="width:44px;height:44px;object-fit:contain;" alt="Spider" />
+      <div>
+        <h2>🕷️ NextAI Spider Web Boss Takedown</h2>
+        <small style="color:var(--muted)">Standalone Catalog Game #2 • Extracted `SpiderRender`, `Old_spiderman`, `SpiderWeb` & `WebThrow.wav`</small>
+      </div>
     </div>
   </header>
 
   <div class="hud">
-    <div class="stat"><span>REACTOR CORE HP</span><strong id="coreHp">420 / 420</strong></div>
+    <div class="stat"><span>SPIDER BOSS HP</span><strong id="coreHp">420 / 420</strong></div>
     <div class="stat"><span>INTACT IK LEGS</span><strong id="legsCount">6 / 6</strong></div>
-    <div class="stat"><span>STATUS</span><strong id="statusTxt">ACTIVE COMBAT</strong></div>
+    <div class="stat"><span>COMBAT STATUS</span><strong id="statusTxt">ACTIVE COMBAT</strong></div>
   </div>
 
-  <canvas id="spiderCanvas" width="760" height="440"></canvas>
+  <canvas id="spiderCanvas" width="820" height="460"></canvas>
 
   <div class="toolbar">
-    <button onclick="resetBoss()">🔄 Respawn Mech-Spider Boss</button>
+    <button onclick="resetBoss()"><img src="/assets/sprites/Play-Btn.png" alt="Respawn" /> Respawn Spider Boss</button>
   </div>
 
   <script>
     const canvas = document.getElementById('spiderCanvas');
     const ctx = canvas.getContext('2d');
-    let core = { x: 420, y: 180, hp: 420, maxHp: 420, t: 0 };
-    let legs = [];
-    let fist = { x: 120, y: 390, tx: 120, ty: 390, active: false };
+    const IMGS = {};
+    function img(src) { if (!IMGS[src]) { const i = new Image(); i.src = src; IMGS[src] = i; } return IMGS[src]; }
+    function sfx(name) { try { const a = new Audio(`/assets/audio/${name}`); a.volume = 0.65; a.play().catch(()=>{}); } catch(e){} }
+
+    let core = { x: 440, y: 195, hp: 420, maxHp: 420, t: 0 };
+    let legs = [], fist = { x: 130, y: 400, tx: 130, ty: 400, active: false }, px = 440, py = 195;
 
     function resetBoss() {
-      core = { x: 420, y: 180, hp: 420, maxHp: 420, t: 0 };
+      core = { x: 440, y: 195, hp: 420, maxHp: 420, t: 0 };
       legs = [-1, 1].flatMap(side => [0, 1, 2].map(idx => ({
         side, idx, hp: 90, severed: false, kx: 0, ky: 0, fx: 0, fy: 0
       })));
@@ -57,48 +68,75 @@
       const intact = legs.filter(l => !l.severed).length;
       document.getElementById('coreHp').textContent = `${core.hp} / ${core.maxHp}`;
       document.getElementById('legsCount').textContent = `${intact} / 6`;
-      document.getElementById('statusTxt').textContent = core.hp <= 0 ? '🏆 BOSS DESTROYED!' : (intact === 0 ? '⚡ ARMOR EXPOSED (2X DMG)' : 'ACTIVE COMBAT');
+      document.getElementById('statusTxt').textContent = core.hp <= 0 ? '🏆 BOSS DESTROYED!' : (intact === 0 ? '⚡ ARMOR EXPOSED (2.2X DMG)' : 'ACTIVE COMBAT');
     }
+
+    canvas.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      px = (e.clientX - r.left) * (canvas.width / r.width);
+      py = (e.clientY - r.top) * (canvas.height / r.height);
+    });
 
     canvas.addEventListener('pointerdown', (e) => {
       const rect = canvas.getBoundingClientRect();
       const x = (e.clientX - rect.left) * (canvas.width / rect.width);
       const y = (e.clientY - rect.top) * (canvas.height / rect.height);
       fist.tx = x; fist.ty = y; fist.active = true;
+      sfx('WebThrow.wav');
       setTimeout(() => { fist.active = false; }, 180);
 
       legs.forEach(l => {
-        if (!l.severed && (Math.hypot(l.fx - x, l.fy - y) < 42 || Math.hypot(l.kx - x, l.ky - y) < 42)) {
+        if (!l.severed && (Math.hypot(l.fx - x, l.fy - y) < 44 || Math.hypot(l.kx - x, l.ky - y) < 44)) {
           l.hp -= 45;
-          if (l.hp <= 0) { l.severed = true; core.hp = Math.max(0, core.hp - 40); }
+          sfx('ObjectHit.wav');
+          if (l.hp <= 0) { l.severed = true; core.hp = Math.max(0, core.hp - 40); sfx('barrelExplode.wav'); }
         }
       });
 
-      if (Math.hypot(core.x - x, core.y - y) < 62) {
+      if (Math.hypot(core.x - x, core.y - y) < 75) {
         const mult = legs.every(l => l.severed) ? 2.2 : 1.0;
+        const prev = core.hp;
         core.hp = Math.max(0, Math.round(core.hp - 55 * mult));
+        sfx('HitPerson.wav');
+        if (prev > 0 && core.hp === 0) sfx('Win.wav');
       }
       updateHud();
     });
 
+    function drawCentered(src, x, y, w, h, ang = 0, alpha = 1) {
+      const i = img(src);
+      if (!i.complete || !i.naturalWidth) return;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); if (ang) ctx.rotate(ang);
+      ctx.drawImage(i, -w/2, -h/2, w, h); ctx.restore();
+    }
+
     function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const bg = img('/assets/sprites/BG_sa1_39.png');
+      if (bg.complete && bg.naturalWidth) {
+        ctx.drawImage(bg, 0, 0, 290, 460); ctx.drawImage(bg, 280, 0, 290, 460); ctx.drawImage(bg, 560, 0, 290, 460);
+        ctx.fillStyle = 'rgba(18,11,22,0.45)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
       core.t += 0.04;
       const intact = legs.filter(l => !l.severed).length;
       if (core.hp > 0 && intact > 0) {
-        core.x = 420 + Math.sin(core.t) * 90;
-        core.y = 175 + Math.cos(core.t * 1.5) * 28;
+        core.x = 450 + Math.sin(core.t) * 90;
+        core.y = 195 + Math.cos(core.t * 1.5) * 28;
       }
+
+      drawCentered('/assets/sprites/SpiderWeb.png', 450, 210, 380, 360, 0, 0.38);
 
       legs.forEach(l => {
         const stride = Math.sin(core.t * 2 + l.idx) * 18;
-        l.kx = core.x + l.side * (65 + l.idx * 22);
+        l.kx = core.x + l.side * (72 + l.idx * 24);
         l.ky = core.y - 25 + l.idx * 16;
-        l.fx = core.x + l.side * (115 + l.idx * 30) + stride;
-        l.fy = core.y + 75 + l.idx * 24;
+        l.fx = core.x + l.side * (130 + l.idx * 30) + stride;
+        l.fy = core.y + 82 + l.idx * 24;
 
-        ctx.strokeStyle = l.severed ? 'rgba(148,163,184,0.25)' : '#facc15';
-        ctx.lineWidth = l.severed ? 4 : 9;
+        ctx.strokeStyle = l.severed ? 'rgba(148,163,184,0.25)' : '#f43f5e';
+        ctx.lineWidth = l.severed ? 4 : 10;
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(core.x, core.y);
         ctx.lineTo(l.kx, l.ky);
@@ -106,21 +144,20 @@
         ctx.stroke();
 
         if (!l.severed) {
-          ctx.fillStyle = '#f43f5e';
-          ctx.beginPath(); ctx.arc(l.fx, l.fy, 12, 0, Math.PI * 2); ctx.fill();
+          drawCentered('/assets/sprites/target.png', l.fx, l.fy, 32, 32);
         }
       });
 
-      ctx.fillStyle = core.hp > 0 ? '#7c3aed' : '#334155';
-      ctx.beginPath(); ctx.arc(core.x, core.y, 48, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f43f5e';
-      ctx.beginPath(); ctx.arc(core.x, core.y, 20, 0, Math.PI * 2); ctx.fill();
+      drawCentered('/assets/sprites/Old_spiderman.png', core.x, core.y, 160, 190, Math.sin(core.t) * 0.08);
+      drawCentered('/assets/sprites/web.png', core.x, core.y + 20, 68, 68);
+      if (core.hp <= 0) drawCentered('/assets/sprites/ui_Level_Complete.png', 410, 140, 340, 135);
 
-      fist.x += ((fist.active ? fist.tx : 120) - fist.x) * 0.35;
-      fist.y += ((fist.active ? fist.ty : 390) - fist.y) * 0.35;
-      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 14;
-      ctx.beginPath(); ctx.moveTo(100, 415); ctx.quadraticCurveTo(180, 290, fist.x, fist.y); ctx.stroke();
-      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(fist.x, fist.y, 22, 0, Math.PI * 2); ctx.fill();
+      fist.x += ((fist.active ? fist.tx : 130) - fist.x) * 0.38;
+      fist.y += ((fist.active ? fist.ty : 400) - fist.y) * 0.38;
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 16;
+      ctx.beginPath(); ctx.moveTo(100, 430); ctx.quadraticCurveTo(180, 290, fist.x, fist.y); ctx.stroke();
+      drawCentered('/assets/sprites/web.png', fist.x, fist.y, 82, 82);
+      drawCentered('/assets/sprites/target.png', px, py, 48, 48);
 
       requestAnimationFrame(loop);
     }

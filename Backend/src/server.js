@@ -575,21 +575,39 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (pathname === '/web' || pathname.startsWith('/web/')) {
+  const mimeMap = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.png': 'image/png',
+    '.svg': 'image/svg+xml',
+    '.wav': 'audio/wav',
+    '.otf': 'font/otf',
+    '.ttf': 'font/ttf'
+  };
+
+  if (pathname === '/web' || pathname.startsWith('/web/') || pathname.startsWith('/assets/')) {
     const webRoot = path.resolve(__dirname, '..', '..', 'CONVERT', 'apps', 'web');
-    const relPath = pathname === '/web' || pathname === '/web/' ? 'index.html' : pathname.replace(/^\/web\//, '');
+    const decodedPath = decodeURIComponent(pathname);
+    const relPath = (decodedPath === '/web' || decodedPath === '/web/')
+      ? 'index.html'
+      : decodedPath.replace(/^\/web\//, '').replace(/^\//, '');
     const targetFile = path.join(webRoot, relPath);
     if (fs.existsSync(targetFile) && fs.statSync(targetFile).isFile()) {
       const ext = path.extname(targetFile).toLowerCase();
-      const mimeMap = {
-        '.html': 'text/html; charset=utf-8',
-        '.js': 'application/javascript; charset=utf-8',
-        '.css': 'text/css; charset=utf-8',
-        '.json': 'application/json; charset=utf-8',
-        '.png': 'image/png',
-        '.svg': 'image/svg+xml',
-        '.wav': 'audio/wav'
-      };
+      res.writeHead(200, { 'Content-Type': mimeMap[ext] || 'application/octet-stream' });
+      fs.createReadStream(targetFile).pipe(res);
+      return;
+    }
+  }
+
+  if (pathname.startsWith('/games_catalog/')) {
+    const catalogRoot = path.resolve(__dirname, '..', '..', 'CONVERT', 'games_catalog');
+    const relPath = pathname.replace(/^\/games_catalog\//, '');
+    const targetFile = path.join(catalogRoot, relPath);
+    if (fs.existsSync(targetFile) && fs.statSync(targetFile).isFile()) {
+      const ext = path.extname(targetFile).toLowerCase();
       res.writeHead(200, { 'Content-Type': mimeMap[ext] || 'application/octet-stream' });
       fs.createReadStream(targetFile).pipe(res);
       return;

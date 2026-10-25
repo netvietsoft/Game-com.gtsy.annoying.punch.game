@@ -3,100 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextAI PuzzleFill Conduit Bonus — Standalone Catalog Game #3</title>
+  <title>NextAI ShapeFiller Liquid Bonus — Authentic Extracted Assets Game #3</title>
   <style>
+    @font-face {
+      font-family: 'TruenoRoundBd';
+      src: url('/assets/fonts/TruenoRoundBd.otf') format('opentype');
+    }
     :root { --bg: #18101c; --surface: #2b1b33; --primary: #f43f5e; --secondary: #facc15; --text: #f8fafc; --muted: #c084fc; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'TruenoRoundBd', 'Segoe UI', system-ui, sans-serif; user-select: none; }
     body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; align-items: center; padding: 16px; }
-    header { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(192,132,252,0.25); margin-bottom: 12px; }
-    .hud { width: 100%; max-width: 760px; display: flex; gap: 10px; margin-bottom: 12px; }
+    header { width: 100%; max-width: 820px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 18px; border-radius: 14px; border: 2px solid rgba(192,132,252,0.3); margin-bottom: 12px; }
+    .hud { width: 100%; max-width: 820px; display: flex; gap: 10px; margin-bottom: 12px; }
     .stat { flex: 1; background: var(--surface); padding: 10px 14px; border-radius: 12px; }
     .stat span { display: block; font-size: 11px; color: var(--muted); }
     .stat strong { font-size: 18px; color: var(--secondary); }
-    canvas { background: #140c18; border-radius: 18px; border: 2px solid rgba(34,197,94,0.45); cursor: crosshair; max-width: 100%; }
-    button { margin-top: 12px; background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    canvas { background: #140c18; border-radius: 18px; border: 2px solid rgba(34,197,94,0.45); cursor: pointer; max-width: 100%; }
+    button { margin-top: 12px; background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    button img { height: 28px; object-fit: contain; }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h2>🧩 NextAI PuzzleFill Conduit Bonus</h2>
-      <small style="color:var(--muted)">NextAI Games Catalog • Mode 03 • Energy Conduit Sequence & Hazard Gate Dodge</small>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="/assets/sprites/Munddi.png" style="width:44px;height:44px;object-fit:contain;" alt="Munddi" />
+      <div>
+        <h2>🧃 NextAI ShapeFiller Liquid Bonus</h2>
+        <small style="color:var(--muted)">Standalone Catalog Game #3 • Extracted `character.png`, `Munddi.png`, `ui_Liquid-1.png` & `Balloon.wav`</small>
+      </div>
     </div>
   </header>
 
   <div class="hud">
-    <div class="stat"><span>CONDUITS CHARGED</span><strong id="chargedTxt">0 / 6</strong></div>
-    <div class="stat"><span>LASER GATE</span><strong id="gateTxt">CYCLING</strong></div>
+    <div class="stat"><span>LIQUID FILL %</span><strong id="chargedTxt">0%</strong></div>
+    <div class="stat"><span>POURING GLASS</span><strong id="gateTxt">HOLD / CLICK TO POUR</strong></div>
     <div class="stat"><span>BONUS STATUS</span><strong id="winTxt">IN PROGRESS</strong></div>
   </div>
 
-  <canvas id="puzzleCanvas" width="760" height="440"></canvas>
-  <button onclick="initPuzzle()">🔄 Reset Conduit Grid</button>
+  <canvas id="puzzleCanvas" width="820" height="460"></canvas>
+  <button onclick="initPuzzle()"><img src="/assets/sprites/ui_BTN.png" alt="Next" /> Reset / Next ShapeFiller</button>
 
   <script>
     const canvas = document.getElementById('puzzleCanvas');
     const ctx = canvas.getContext('2d');
-    let slots = [], gatePhase = 0, fist = { x: 120, y: 390, tx: 120, ty: 390, active: false };
+    const IMGS = {};
+    function img(src) { if (!IMGS[src]) { const i = new Image(); i.src = src; IMGS[src] = i; } return IMGS[src]; }
+    function sfx(name) { try { const a = new Audio(`/assets/audio/${name}`); a.volume = 0.65; a.play().catch(()=>{}); } catch(e){} }
+
+    let fillPct = 0, pouring = false;
 
     function initPuzzle() {
-      slots = [];
-      for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 4; c++) {
-          const idx = r * 4 + c;
-          slots.push({
-            idx, x: 200 + c * 125, y: 120 + r * 115,
-            filled: false, hazard: idx === 2 || idx === 5
-          });
-        }
-      }
+      fillPct = 0;
+      pouring = false;
+      sfx('BtnPress.wav');
       updateHud();
     }
 
     function updateHud() {
-      const done = slots.filter(s => !s.hazard && s.filled).length;
-      document.getElementById('chargedTxt').textContent = `${done} / 6`;
-      document.getElementById('winTxt').textContent = done === 6 ? '🏆 CONDUIT MATRIX COMPLETE (+300 COINS)' : 'IN PROGRESS';
+      document.getElementById('chargedTxt').textContent = `${Math.round(fillPct)}%`;
+      document.getElementById('winTxt').textContent = fillPct >= 100 ? '🏆 SHAPEFILLER COMPLETE (+300 COINS)' : 'POUR TO 100%';
     }
 
-    canvas.addEventListener('pointerdown', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-      fist.tx = x; fist.ty = y; fist.active = true;
-      setTimeout(() => { fist.active = false; }, 180);
-
-      const gateBlocked = Math.sin(gatePhase) > 0.55;
-      slots.forEach(s => {
-        if (Math.hypot(s.x - x, s.y - y) < 38) {
-          if (s.hazard && gateBlocked) {
-            slots.forEach(sl => sl.filled = false);
-          } else if (!s.hazard) {
-            s.filled = true;
-          }
-        }
-      });
+    canvas.addEventListener('pointerdown', () => {
+      pouring = true;
+      sfx('Balloon.wav');
+      fillPct = Math.min(100, fillPct + 14);
+      if (fillPct >= 100) sfx('Win.wav');
       updateHud();
     });
+    window.addEventListener('pointerup', () => { pouring = false; });
+
+    function drawCentered(src, x, y, w, h, ang = 0, alpha = 1) {
+      const i = img(src);
+      if (!i.complete || !i.naturalWidth) return;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); if (ang) ctx.rotate(ang);
+      ctx.drawImage(i, -w/2, -h/2, w, h); ctx.restore();
+    }
 
     function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      gatePhase += 0.04;
-      const gateBlocked = Math.sin(gatePhase) > 0.55;
-      document.getElementById('gateTxt').textContent = gateBlocked ? '⚠️ LASER ACTIVE' : '✅ SAFE WINDOW';
+      const bg = img('/assets/sprites/Bg_res_159.png');
+      if (bg.complete && bg.naturalWidth) {
+        ctx.drawImage(bg, 0, 0, 290, 460); ctx.drawImage(bg, 280, 0, 290, 460); ctx.drawImage(bg, 560, 0, 290, 460);
+        ctx.fillStyle = 'rgba(18,11,22,0.4)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
 
-      slots.forEach(s => {
-        ctx.fillStyle = s.hazard ? (gateBlocked ? '#ef4444' : '#7f1d1d') : (s.filled ? '#22c55e' : '#3b2547');
-        ctx.beginPath(); ctx.arc(s.x, s.y, 34, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(s.hazard ? 'HAZARD' : (s.filled ? 'CHARGED' : `NODE ${s.idx+1}`), s.x, s.y + 4);
-      });
+      if (pouring && fillPct < 100) {
+        fillPct = Math.min(100, fillPct + 0.5);
+        if (fillPct >= 100) sfx('Win.wav');
+        updateHud();
+      }
 
-      fist.x += ((fist.active ? fist.tx : 120) - fist.x) * 0.35;
-      fist.y += ((fist.active ? fist.ty : 390) - fist.y) * 0.35;
-      ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 12;
-      ctx.beginPath(); ctx.moveTo(100, 415); ctx.quadraticCurveTo(180, 290, fist.x, fist.y); ctx.stroke();
-      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(fist.x, fist.y, 20, 0, Math.PI * 2); ctx.fill();
+      const cx = 410, cy = 265, cw = 220, ch = 290;
+      drawCentered('/assets/sprites/character.png', cx, cy, cw, ch, 0, 0.32);
+
+      ctx.save();
+      const fillH = (fillPct / 100) * ch;
+      const fillTop = (cy + ch / 2) - fillH;
+      ctx.beginPath();
+      ctx.rect(cx - cw / 2, fillTop, cw, fillH);
+      ctx.clip();
+      drawCentered('/assets/sprites/character.png', cx, cy, cw, ch, 0, 1.0);
+      drawCentered('/assets/sprites/ui_Liquid-1.png', cx + Math.sin(Date.now() * 0.005) * 20, fillTop + 18, cw + 60, 55);
+      drawCentered('/assets/sprites/ui_Liquid-2.png', cx - Math.cos(Date.now() * 0.005) * 20, fillTop + 26, cw + 60, 55);
+      ctx.restore();
+
+      drawCentered('/assets/sprites/Munddi.png', cx, cy - 125, 105, 138);
+      drawCentered('/assets/sprites/ui_Glass.png', 235, 135, 92, 92, pouring ? 0.65 : 0.3);
+      drawCentered('/assets/sprites/ui_Score-Bar.png', 640, 130, 115, 110);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 22px TruenoRoundBd, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`${Math.round(fillPct)}%`, 640, 138);
+
+      if (fillPct >= 100) {
+        drawCentered('/assets/sprites/ui_Level_Complete.png', 410, 125, 340, 135);
+        drawCentered('/assets/sprites/ui_SUCCESS.png', 410, 395, 250, 62);
+      } else {
+        drawCentered('/assets/sprites/ui_Hand.png', cx + 100, cy + 40 + Math.sin(Date.now() * 0.008) * 12, 62, 82);
+      }
 
       requestAnimationFrame(loop);
     }
