@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: NextAI Elastic Punch & Physics Sandbox Internal API
+  version: 1.0.0
+  description: REST API, Remote Config, Catalog, IAP Verification, Player Sync & OLAP Telemetry Gateway
+servers:
+  - url: http://localhost:4680
+    description: Local NextAI Internal Server (Port 4680)
+paths:
+  /api/v1/health:
+    get:
+      summary: Check server health and schema status
+      responses:
+        "200":
+          description: Server healthy
+  /api/v1/config:
+    get:
+      summary: Get remote physics & ad configuration (replaces Firebase RemoteConfig)
+      responses:
+        "200":
+          description: Remote configuration payload
+  /api/v1/catalog:
+    get:
+      summary: Get all 3 game modes, 10 weapons (PunchType), 10 skins (SkinType), and 15 levels
+      responses:
+        "200":
+          description: Full game catalog
+  /api/v1/iap:
+    get:
+      summary: Get IAP products (remove_ads_punch, premium_weapons_controls)
+      responses:
+        "200":
+          description: IAP product list
+  /api/v1/iap/verify:
+    post:
+      summary: Verify IAP purchase receipt and return HMAC-SHA256 signature
+      responses:
+        "200":
+          description: Verified receipt
+  /api/v1/players:
+    get:
+      summary: List player cohort profiles
+      responses:
+        "200":
+          description: Player cohort list
+  /api/v1/players/sync:
+    post:
+      summary: Sync player progression, coins, gems, unlocked weapons & skins
+      responses:
+        "200":
+          description: Synced player state
+  /api/v1/telemetry:
+    post:
+      summary: Ingest gameplay progression and weapon telemetry event
+      responses:
+        "200":
+          description: Event recorded
+  /api/v1/analytics/olap:
+    get:
+      summary: Query OLAP cohort metrics, weapon usage & level funnel
+      responses:
+        "200":
+          description: OLAP summary

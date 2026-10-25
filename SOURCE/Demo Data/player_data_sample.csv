@@ -1,0 +1,5 @@
+profile_id,cohort_name,sessions_count,current_level,coins_balance,gems_balance,is_vip_or_noads,ltv_usd
+1,New_Install_Day1,2,3,250,15,0,0.08
+2,Ad_Engaged_Grinder_Day7,18,24,4800,120,0,1.45
+3,NoAds_Converter_Day14,35,52,12500,450,1,4.44
+4,VIP_Whale_Day30,90,120,85000,3200,1,24.99

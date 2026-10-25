@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextAI PuzzleFill Conduit Bonus — Standalone Catalog Game #3</title>
+  <style>
+    :root { --bg: #18101c; --surface: #2b1b33; --primary: #f43f5e; --secondary: #facc15; --text: #f8fafc; --muted: #c084fc; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; align-items: center; padding: 16px; }
+    header { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(192,132,252,0.25); margin-bottom: 12px; }
+    .hud { width: 100%; max-width: 760px; display: flex; gap: 10px; margin-bottom: 12px; }
+    .stat { flex: 1; background: var(--surface); padding: 10px 14px; border-radius: 12px; }
+    .stat span { display: block; font-size: 11px; color: var(--muted); }
+    .stat strong { font-size: 18px; color: var(--secondary); }
+    canvas { background: #140c18; border-radius: 18px; border: 2px solid rgba(34,197,94,0.45); cursor: crosshair; max-width: 100%; }
+    button { margin-top: 12px; background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h2>🧩 NextAI PuzzleFill Conduit Bonus</h2>
+      <small style="color:var(--muted)">NextAI Games Catalog • Mode 03 • Energy Conduit Sequence & Hazard Gate Dodge</small>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><span>CONDUITS CHARGED</span><strong id="chargedTxt">0 / 6</strong></div>
+    <div class="stat"><span>LASER GATE</span><strong id="gateTxt">CYCLING</strong></div>
+    <div class="stat"><span>BONUS STATUS</span><strong id="winTxt">IN PROGRESS</strong></div>
+  </div>
+
+  <canvas id="puzzleCanvas" width="760" height="440"></canvas>
+  <button onclick="initPuzzle()">🔄 Reset Conduit Grid</button>
+
+  <script>
+    const canvas = document.getElementById('puzzleCanvas');
+    const ctx = canvas.getContext('2d');
+    let slots = [], gatePhase = 0, fist = { x: 120, y: 390, tx: 120, ty: 390, active: false };
+
+    function initPuzzle() {
+      slots = [];
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 4; c++) {
+          const idx = r * 4 + c;
+          slots.push({
+            idx, x: 200 + c * 125, y: 120 + r * 115,
+            filled: false, hazard: idx === 2 || idx === 5
+          });
+        }
+      }
+      updateHud();
+    }
+
+    function updateHud() {
+      const done = slots.filter(s => !s.hazard && s.filled).length;
+      document.getElementById('chargedTxt').textContent = `${done} / 6`;
+      document.getElementById('winTxt').textContent = done === 6 ? '🏆 CONDUIT MATRIX COMPLETE (+300 COINS)' : 'IN PROGRESS';
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      fist.tx = x; fist.ty = y; fist.active = true;
+      setTimeout(() => { fist.active = false; }, 180);
+
+      const gateBlocked = Math.sin(gatePhase) > 0.55;
+      slots.forEach(s => {
+        if (Math.hypot(s.x - x, s.y - y) < 38) {
+          if (s.hazard && gateBlocked) {
+            slots.forEach(sl => sl.filled = false);
+          } else if (!s.hazard) {
+            s.filled = true;
+          }
+        }
+      });
+      updateHud();
+    });
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      gatePhase += 0.04;
+      const gateBlocked = Math.sin(gatePhase) > 0.55;
+      document.getElementById('gateTxt').textContent = gateBlocked ? '⚠️ LASER ACTIVE' : '✅ SAFE WINDOW';
+
+      slots.forEach(s => {
+        ctx.fillStyle = s.hazard ? (gateBlocked ? '#ef4444' : '#7f1d1d') : (s.filled ? '#22c55e' : '#3b2547');
+        ctx.beginPath(); ctx.arc(s.x, s.y, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(s.hazard ? 'HAZARD' : (s.filled ? 'CHARGED' : `NODE ${s.idx+1}`), s.x, s.y + 4);
+      });
+
+      fist.x += ((fist.active ? fist.tx : 120) - fist.x) * 0.35;
+      fist.y += ((fist.active ? fist.ty : 390) - fist.y) * 0.35;
+      ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 12;
+      ctx.beginPath(); ctx.moveTo(100, 415); ctx.quadraticCurveTo(180, 290, fist.x, fist.y); ctx.stroke();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(fist.x, fist.y, 20, 0, Math.PI * 2); ctx.fill();
+
+      requestAnimationFrame(loop);
+    }
+
+    initPuzzle();
+    loop();
+  </script>
+</body>
+</html>

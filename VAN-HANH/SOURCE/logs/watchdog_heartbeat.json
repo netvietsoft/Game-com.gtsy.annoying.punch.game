@@ -1,0 +1,12 @@
+{
+  "daemon": "always_on_watchdog",
+  "version": "2.1.2",
+  "timestamp": "2026-10-25T09:21:37.697Z",
+  "status": "HEALTHY",
+  "checks": {
+    "ledgerExists": true,
+    "apkCompiled": true,
+    "backendPort": 4680,
+    "reworkQueueCount": 0
+  }
+}

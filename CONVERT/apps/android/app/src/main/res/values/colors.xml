@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nextai_primary">#FFF43F5E</color>
+    <color name="nextai_secondary">#FFFACC15</color>
+    <color name="nextai_bg_dark">#FF18101C</color>
+    <color name="nextai_bg_card">#FF2B1B33</color>
+    <color name="nextai_cyan">#FF38BDF8</color>
+    <color name="nextai_emerald">#FF22C55E</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

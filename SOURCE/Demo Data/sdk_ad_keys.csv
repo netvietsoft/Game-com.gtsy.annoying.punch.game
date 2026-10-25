@@ -1,0 +1,6 @@
+secret_id,provider,key_name,key_value,source_location,sensitivity
+1,AppLovin MAX,sdk_key,EVyTzH4pq8WEIWSaJtOKelDGT8GiC6CSEiOr4duLaBiopAaDtT5g_bJieyw5gQAdTgHSyZpxP4FaesGA6f0g5F,res/raw/applovin_settings.json,HIGH
+2,Google AdMob,APPLICATION_ID,ca-app-pub-1042488596199134~5309340147,AndroidManifest.xml,MEDIUM
+3,Firebase / Google Cloud,google_api_key,AIzaSyCseCYPFKY5lrTVafujXz4WegIEl2peKC8,res/values/strings.xml,MEDIUM
+4,Firebase Project,project_id / app_id,annoying-uncle-punch-game / 1:634507120188:android:6cb4964fb110c313b9ccab,res/values/strings.xml,LOW
+5,Build Pipeline Metadata,builddatas.json,GamesAxis Automated Build Wrapper Metadata,assets/builddatas.json,LOW

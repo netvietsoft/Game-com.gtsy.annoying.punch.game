@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.1.2",
+  "design_id": "DESIGN-001",
+  "task_id": "TASK-004",
+  "feature_id": "FEAT-FULL-UI",
+  "owner": "designer",
+  "status": "completed",
+  "ui_impact": true,
+  "design_impact": "HIGH",
+  "targets": ["android", "mobile-web", "desktop-web"],
+  "tokens": {
+    "primary": "#f43f5e",
+    "secondary": "#facc15",
+    "surfaceDark": "#18101c",
+    "surfaceCard": "#2b1b33",
+    "accentCyan": "#38bdf8"
+  },
+  "tabs": [
+    "PUNCH STAGES",
+    "MECH SPIDER",
+    "PUZZLE FILL",
+    "WEAPONS ARMORY",
+    "NO ADS"
+  ],
+  "approval": {
+    "required": true,
+    "decision": "APPROVED",
+    "approved_by": "CEO-Orchestrator-DesignGate",
+    "approved_at": "2026-10-25T15:52:00+07:00"
+  },
+  "implementation": {
+    "allowed": true,
+    "owner": "frontend"
+  }
+}

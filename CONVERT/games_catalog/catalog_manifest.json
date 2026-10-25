@@ -1,0 +1,40 @@
+{
+  "catalogVersion": "2.1.2",
+  "brand": "NextAI Global",
+  "packageId": "global.nextai.punchgame",
+  "updatedAt": "2026-10-25T16:10:00Z",
+  "totalGames": 3,
+  "games": [
+    {
+      "id": "01_uncle_ragdoll_punch",
+      "slug": "uncle-ragdoll-punch",
+      "title": "NextAI Uncle Ragdoll Punch (3D/2D Elastic Arm Arena)",
+      "mode": "UNCLE_RAGDOLL_PUNCH",
+      "entryPoint": "01_uncle_ragdoll_punch/index.html",
+      "weaponsCount": 10,
+      "skinsCount": 10,
+      "breakables": ["ExplosiveBarrel", "GlassPane", "CryoIceBlock", "FloatingBalloon", "PressurizedFireTank"],
+      "description": "Aim and launch the Cubic Bezier IK elastic arm across the arena to knock out the ragdoll boss, shatter teeth, and trigger chain barrel explosions."
+    },
+    {
+      "id": "02_mech_spider_attack",
+      "slug": "mech-spider-attack",
+      "title": "NextAI Mech-Spider Boss Takedown (6-Leg IK Arena)",
+      "mode": "MECH_SPIDER_ATTACK",
+      "entryPoint": "02_mech_spider_attack/index.html",
+      "weaponsCount": 10,
+      "legsCount": 6,
+      "description": "Sever the 6 articulated IK cyber-spider legs and overload the armored reactor core before the Mech-Spider breaches the defense line."
+    },
+    {
+      "id": "03_puzzle_fill_bonus",
+      "slug": "puzzle-fill-bonus",
+      "title": "NextAI PuzzleFill Conduit Bonus Challenge",
+      "mode": "PUZZLE_FILL_BONUS",
+      "entryPoint": "03_puzzle_fill_bonus/index.html",
+      "conduitNodes": 8,
+      "hazardGates": 2,
+      "description": "Strike the 6 energy conduit nodes in rapid sequence using precision elastic punches while dodging cycling laser hazard gates."
+    }
+  ]
+}

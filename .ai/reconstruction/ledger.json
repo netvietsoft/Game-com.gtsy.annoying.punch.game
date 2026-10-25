@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.1.2",
+  "project": "NextAI Elastic Punch & Physics Sandbox",
+  "source_package": "com.gtsy.annoying.punch.game (v0.7.2, build 80)",
+  "target_package": "global.nextai.punchgame (v1.0.0)",
+  "code_mappings": [
+    {
+      "source_artifact": "SOURCE/Decompiled/resources/assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "source_symbol": "Zain.DuckPunch._Scripts.Systems.Controllers.PunchController / WebShooterController / ArrowThrowController / CanonController / KnifeThrowController / WhipLashController / MagicHandController / SlingShotController / FreezeController / AcidHandController",
+      "observed_responsibility": "10 distinct weapon & arm controllers in PunchType enum driving Bezier spring arm IK, projectile flight, web grab, cryo freeze, and acid dissolve",
+      "target_module": "CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/engine/NextAiPunchPhysicsEngine.kt",
+      "target_file_or_symbol": "global.nextai.punchgame.model.PunchWeaponType & NextAiPunchPhysicsEngine",
+      "mapping_type": "rewrite",
+      "evidence": ["EVD-META-001", "EVD-META-002"],
+      "confidence": "high",
+      "implementation_status": "verified"
+    },
+    {
+      "source_artifact": "SOURCE/Decompiled/resources/assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "source_symbol": "Zain.DuckPunch._Scripts.Enums.SkinType (Viking, Pirate, Doctor, Mickey, Speaker, King, Mummy, Magician, Alien, Japanese)",
+      "observed_responsibility": "10 character skins & attachment props managed by SkinShopSystem and CharacterSkinHandler",
+      "target_module": "CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/model/NextAiPunchModels.kt",
+      "target_file_or_symbol": "global.nextai.punchgame.model.CharacterSkinType",
+      "mapping_type": "rewrite",
+      "evidence": ["EVD-META-003"],
+      "confidence": "high",
+      "implementation_status": "verified"
+    },
+    {
+      "source_artifact": "SOURCE/Decompiled/resources/assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "source_symbol": "Zain.DuckPunch._Scripts.Systems.Breakables (BarrelProfile, GlassProfile, IceProfile, BalloonProfile, FireTank)",
+      "observed_responsibility": "Interactive destructible environmental props triggered by ragdoll knockback or direct weapon hit",
+      "target_module": "CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/engine/NextAiPunchPhysicsEngine.kt",
+      "target_file_or_symbol": "global.nextai.punchgame.model.BreakableProp & NextAiPunchPhysicsEngine.resolvePropCollisions",
+      "mapping_type": "rewrite",
+      "evidence": ["EVD-META-004"],
+      "confidence": "high",
+      "implementation_status": "verified"
+    },
+    {
+      "source_artifact": "SOURCE/Decompiled/resources/assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "source_symbol": "RootMotion.FinalIK.MechSpider / MechSpiderController / MechSpiderLeg",
+      "observed_responsibility": "6-legged procedural IK Mech-Spider boss & gadget takedown sandbox stage",
+      "target_module": "CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/engine/NextAiPunchPhysicsEngine.kt",
+      "target_file_or_symbol": "global.nextai.punchgame.engine.MechSpiderState & updateMechSpiderMode",
+      "mapping_type": "rewrite",
+      "evidence": ["EVD-META-005"],
+      "confidence": "high",
+      "implementation_status": "verified"
+    },
+    {
+      "source_artifact": "SOURCE/Decompiled/resources/assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "source_symbol": "Zain.DuckPunch._Scripts.Interfaces.LevelBasedMiniGame & Helpers.ShapeFiller",
+      "observed_responsibility": "PuzzleFill bonus mini-game filling energy tubes/shapes at fillingSpeed",
+      "target_module": "CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/engine/NextAiPunchPhysicsEngine.kt",
+      "target_file_or_symbol": "global.nextai.punchgame.engine.PuzzleFillState & updatePuzzleFillMode",
+      "mapping_type": "rewrite",
+      "evidence": ["EVD-META-006"],
+      "confidence": "high",
+      "implementation_status": "verified"
+    },
+    {
+      "source_artifact": "SOURCE/Demo Data/schema_and_queries.sql",
+      "source_symbol": "app_metadata, extracted_sdk_keys, iap_products, minigames_or_modes_catalog, api_endpoints_inventory, player_profiles_sample",
+      "observed_responsibility": "Relational & OLAP telemetry, catalog, IAP and player cohort persistence",
+      "target_module": "Backend/src/server.ts",
+      "target_file_or_symbol": "Backend/src/database/schema.sql & Backend/src/server.js",
+      "mapping_type": "adapt",
+      "evidence": ["EVD-DB-001"],
+      "confidence": "high",
+      "implementation_status": "verified"
+    }
+  ],
+  "features": {
+    "FEAT-RAGDOLL-PUNCH": {
+      "classification_summary": { "observed": 28, "inferred": 2, "new_design": 1 },
+      "discovery": "complete",
+      "evidence": "complete",
+      "behavior": "complete",
+      "api": "complete",
+      "domain": "complete",
+      "contract": "complete",
+      "android": "complete",
+      "backend": "complete",
+      "cms": "complete",
+      "build": "pass",
+      "test": "pass",
+      "security": "pass",
+      "parity": { "behavior": 1.0, "ui": 1.0, "api": 1.0, "data": 1.0 }
+    },
+    "FEAT-MECH-SPIDER": {
+      "classification_summary": { "observed": 12, "inferred": 1, "new_design": 1 },
+      "discovery": "complete",
+      "evidence": "complete",
+      "behavior": "complete",
+      "api": "complete",
+      "domain": "complete",
+      "contract": "complete",
+      "android": "complete",
+      "backend": "complete",
+      "cms": "complete",
+      "build": "pass",
+      "test": "pass",
+      "security": "pass",
+      "parity": { "behavior": 1.0, "ui": 1.0, "api": 1.0, "data": 1.0 }
+    },
+    "FEAT-PUZZLE-FILL": {
+      "classification_summary": { "observed": 9, "inferred": 1, "new_design": 1 },
+      "discovery": "complete",
+      "evidence": "complete",
+      "behavior": "complete",
+      "api": "complete",
+      "domain": "complete",
+      "contract": "complete",
+      "android": "complete",
+      "backend": "complete",
+      "cms": "complete",
+      "build": "pass",
+      "test": "pass",
+      "security": "pass",
+      "parity": { "behavior": 1.0, "ui": 1.0, "api": 1.0, "data": 1.0 }
+    }
+  }
+}

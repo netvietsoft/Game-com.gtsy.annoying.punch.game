@@ -1,0 +1,97 @@
+schema_version: "2.1.2"
+agents:
+  orchestrator:
+    id: agent-0
+    name: "CEO - ORCHESTRATOR"
+    role: coordinator
+    can_code: false
+  architect:
+    id: agent-1
+    name: "ARCHITECT"
+    role: architecture
+    can_code: false
+  backend:
+    id: agent-2
+    name: "BACKEND"
+    role: backend
+    writable:
+      - Backend/**
+      - CONVERT/Backend/**
+  frontend:
+    id: agent-3
+    name: "FRONTEND"
+    role: frontend
+    writable:
+      - CONVERT/apps/android/**
+      - CONVERT/apps/web/**
+      - CONVERT/games_catalog/**
+  integration_api:
+    id: agent-4
+    name: "INTEGRATION/API"
+    role: integration
+    writable:
+      - CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/network/**
+      - CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/ads/**
+  payment:
+    id: agent-5
+    name: "PAYMENT"
+    role: payment
+    writable:
+      - CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/billing/**
+      - CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/data/**
+  tester:
+    id: agent-6
+    name: "TESTER"
+    role: testing
+    writable:
+      - CONVERT/apps/android/app/src/test/**
+      - scripts/**
+    forbidden:
+      - CONVERT/apps/android/app/src/main/**
+  fixer:
+    id: agent-7
+    name: "FIXER"
+    role: bugfix
+    writable:
+      - CONVERT/**
+      - Backend/**
+  reviewer:
+    id: agent-8
+    name: "REVIEWER"
+    role: review
+    can_code: false
+  security:
+    id: agent-9
+    name: "SECURITY"
+    role: security
+    can_code: false
+  devops:
+    id: agent-10
+    name: "DEVOPS"
+    role: devops
+    writable:
+      - scripts/**
+      - VAN-HANH/SOURCE/scripts/**
+  designer:
+    id: agent-11
+    name: "DESIGNER"
+    role: design
+    can_code: false
+    can_create_prototype: true
+    writable:
+      - .ai/design/**
+      - Docs/Design/**
+  documentation:
+    id: agent-12
+    name: "DOCUMENTATION"
+    role: documentation
+    writable:
+      - Docs/**
+      - README.md
+  adversary_auditor:
+    id: agent-13
+    name: "ADVERSARY AUDITOR"
+    role: red_team_critic
+    can_code: false
+    writable:
+      - VAN-HANH/PHAN-BIEN/**

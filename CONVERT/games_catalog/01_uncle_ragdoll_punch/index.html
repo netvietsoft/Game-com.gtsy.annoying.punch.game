@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextAI Uncle Ragdoll Punch — Standalone Catalog Game #1</title>
+  <style>
+    :root {
+      --bg: #18101c;
+      --surface: #2b1b33;
+      --primary: #f43f5e;
+      --secondary: #facc15;
+      --text: #f8fafc;
+      --muted: #c084fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; align-items: center; padding: 16px; }
+    header { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(192,132,252,0.25); margin-bottom: 12px; }
+    .badge { background: rgba(244,63,94,0.2); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+    .hud { width: 100%; max-width: 760px; display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .stat { flex: 1; min-width: 120px; background: var(--surface); padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+    .stat span { display: block; font-size: 11px; color: var(--muted); }
+    .stat strong { font-size: 18px; color: var(--secondary); }
+    canvas { background: linear-gradient(180deg, #1e1226 0%, #2b1b33 65%, #140c18 100%); border-radius: 18px; border: 2px solid rgba(244,63,94,0.45); cursor: crosshair; max-width: 100%; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
+    .toolbar { width: 100%; max-width: 760px; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    button { background: var(--surface); color: var(--text); border: 1px solid rgba(192,132,252,0.3); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.15s; }
+    button.active, button:hover { background: var(--primary); border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h2>🥊 NextAI Uncle Ragdoll Punch</h2>
+      <small style="color:var(--muted)">NextAI Games Catalog • Mode 01 • Cubic Bezier IK & Spring-Damper Ragdoll</small>
+    </div>
+    <span class="badge">TEST ADS: ca-app-pub-3940256099942544</span>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><span>STAGE</span><strong id="stageVal">1</strong></div>
+    <div class="stat"><span>BOSS HP</span><strong id="hpVal">260 / 260</strong></div>
+    <div class="stat"><span>COMBO & TEETH KO</span><strong id="comboVal">0x (0 Teeth)</strong></div>
+    <div class="stat"><span>COINS EARNED</span><strong id="coinVal">1,850</strong></div>
+  </div>
+
+  <canvas id="arena" width="760" height="440"></canvas>
+
+  <div class="toolbar" id="weaponBar"></div>
+
+  <script>
+    const WEAPONS = [
+      { id: 'BOXING_GLOVE', name: '🥊 Red Glove', dmg: 45, force: 22, color: '#f43f5e' },
+      { id: 'SPIDER_WEB', name: '🕸️ Cyber Web', dmg: 52, force: 26, color: '#38bdf8' },
+      { id: 'ARROW_BOW', name: '🏹 Kinetic Arrow', dmg: 60, force: 24, color: '#facc15' },
+      { id: 'HEAVY_CANNON', name: '💣 Heavy Cannon', dmg: 95, force: 38, color: '#f97316' },
+      { id: 'FREEZE_RAY', name: '❄️ Cryo Ray', dmg: 65, force: 18, color: '#06b6d4', freeze: true },
+      { id: 'ACID_LIGHTNING', name: '⚡ Acid Volt', dmg: 110, force: 34, color: '#22c55e', acid: true }
+    ];
+    let currentWeapon = WEAPONS[0];
+    let stage = 1, maxHp = 260, hp = 260, combo = 0, teeth = 0, coins = 1850;
+    const canvas = document.getElementById('arena');
+    const ctx = canvas.getContext('2d');
+
+    const wBar = document.getElementById('weaponBar');
+    WEAPONS.forEach((w, idx) => {
+      const btn = document.createElement('button');
+      btn.textContent = w.name;
+      if (idx === 0) btn.className = 'active';
+      btn.onclick = () => {
+        currentWeapon = w;
+        [...wBar.children].forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      };
+      wBar.appendChild(btn);
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.textContent = '🔄 Next / Reset Stage';
+    resetBtn.onclick = () => { stage++; initArena(); };
+    wBar.appendChild(resetBtn);
+
+    let nodes = [], props = [], particles = [], fist = { x: 140, y: 380, tx: 140, ty: 380, active: false, t: 0 };
+
+    function initArena() {
+      maxHp = 220 + stage * 40;
+      hp = maxHp;
+      nodes = [
+        { id: 'HEAD', x: 520, y: 140, ax: 520, ay: 140, vx: 0, vy: 0, r: 28, frozen: false, acid: false },
+        { id: 'CHEST', x: 520, y: 205, ax: 520, ay: 205, vx: 0, vy: 0, r: 32, frozen: false, acid: false },
+        { id: 'L_HAND', x: 465, y: 215, ax: 465, ay: 215, vx: 0, vy: 0, r: 15, frozen: false, acid: false },
+        { id: 'R_HAND', x: 575, y: 215, ax: 575, ay: 215, vx: 0, vy: 0, r: 15, frozen: false, acid: false },
+        { id: 'L_FOOT', x: 495, y: 300, ax: 495, ay: 300, vx: 0, vy: 0, r: 16, frozen: false, acid: false },
+        { id: 'R_FOOT', x: 545, y: 300, ax: 545, ay: 300, vx: 0, vy: 0, r: 16, frozen: false, acid: false }
+      ];
+      props = [
+        { type: 'BARREL', x: 410, y: 270, r: 26, broken: false, color: '#ef4444', label: 'TNT' },
+        { type: 'ICE', x: 640, y: 260, r: 25, broken: false, color: '#38bdf8', label: 'ICE' }
+      ];
+      updateHud();
+    }
+
+    function playHitSound(freq = 160) {
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, ac.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(42, ac.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.25, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ac.currentTime + 0.18);
+        osc.connect(gain); gain.connect(ac.destination);
+        osc.start(); osc.stop(ac.currentTime + 0.19);
+      } catch (e) {}
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      fist.tx = x; fist.ty = y; fist.active = true; fist.t = 1.0;
+      playHitSound(currentWeapon.id === 'HEAVY_CANNON' ? 95 : 190);
+
+      props.forEach(p => {
+        if (!p.broken && Math.hypot(p.x - x, p.y - y) < p.r + 36) {
+          p.broken = true;
+          hp = Math.max(0, hp - 85);
+          for (let i = 0; i < 18; i++) {
+            particles.push({ x: p.x, y: p.y, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.7) * 14, c: p.color, life: 40 });
+          }
+          nodes.forEach(n => { n.vx += (n.x - p.x) * 0.25; n.vy -= 12; });
+        }
+      });
+
+      nodes.forEach(n => {
+        if (Math.hypot(n.x - x, n.y - y) < n.r + 45) {
+          const mult = n.id === 'HEAD' ? 1.5 : 1.0;
+          hp = Math.max(0, Math.round(hp - currentWeapon.dmg * mult));
+          combo++;
+          coins += 25;
+          if (n.id === 'HEAD') teeth++;
+          n.vx += (n.x - 140) * 0.08 + currentWeapon.force * 0.6;
+          n.vy -= currentWeapon.force * 0.55;
+          if (currentWeapon.freeze) n.frozen = true;
+          if (currentWeapon.acid) n.acid = true;
+          for (let i = 0; i < 12; i++) {
+            particles.push({ x: n.x, y: n.y, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.7) * 10, c: '#facc15', life: 32 });
+          }
+        }
+      });
+      updateHud();
+    });
+
+    function updateHud() {
+      document.getElementById('stageVal').textContent = stage;
+      document.getElementById('hpVal').textContent = `${hp} / ${maxHp}` + (hp === 0 ? ' (KO!)' : '');
+      document.getElementById('comboVal').textContent = `${combo}x (${teeth} Teeth)`;
+      document.getElementById('coinVal').textContent = coins.toLocaleString();
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (fist.active) {
+        fist.x += (fist.tx - fist.x) * 0.35;
+        fist.y += (fist.ty - fist.y) * 0.35;
+        fist.t -= 0.05;
+        if (fist.t <= 0) fist.active = false;
+      } else {
+        fist.x += (140 - fist.x) * 0.2;
+        fist.y += (380 - fist.y) * 0.2;
+      }
+
+      // Draw Props
+      props.forEach(p => {
+        if (p.broken) return;
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(p.label, p.x, p.y + 4);
+      });
+
+      // Update & Draw Ragdoll
+      const head = nodes[0], chest = nodes[1];
+      nodes.forEach(n => {
+        if (hp > 0) {
+          n.vx += (n.ax - n.x) * 0.08;
+          n.vy += (n.ay - n.y) * 0.08;
+        } else {
+          n.vy += 0.65;
+        }
+        n.vx *= 0.86; n.vy *= 0.86;
+        n.x += n.vx; n.y += n.vy;
+        if (n.y > 395) { n.y = 395; n.vy *= -0.5; }
+      });
+
+      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 8;
+      [[0,1],[1,2],[1,3],[1,4],[1,5]].forEach(([a,b]) => {
+        ctx.beginPath(); ctx.moveTo(nodes[a].x, nodes[a].y); ctx.lineTo(nodes[b].x, nodes[b].y); ctx.stroke();
+      });
+
+      nodes.forEach(n => {
+        ctx.fillStyle = n.frozen ? '#38bdf8' : n.acid ? '#22c55e' : (n.id === 'HEAD' ? '#fbbf24' : '#f43f5e');
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Draw Cubic Bezier Elastic Arm
+      ctx.strokeStyle = currentWeapon.color; ctx.lineWidth = 14; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(110, 410);
+      ctx.bezierCurveTo(150, 260, (110 + fist.x) * 0.5, (410 + fist.y) * 0.4, fist.x, fist.y);
+      ctx.stroke();
+
+      ctx.fillStyle = currentWeapon.color;
+      ctx.beginPath(); ctx.arc(fist.x, fist.y, 24, 0, Math.PI * 2); ctx.fill();
+
+      // Particles
+      particles = particles.filter(pt => pt.life > 0);
+      particles.forEach(pt => {
+        pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.35; pt.life--;
+        ctx.fillStyle = pt.c;
+        ctx.fillRect(pt.x, pt.y, 5, 5);
+      });
+
+      requestAnimationFrame(loop);
+    }
+
+    initArena();
+    loop();
+  </script>
+</body>
+</html>

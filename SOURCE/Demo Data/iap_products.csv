@@ -1,0 +1,3 @@
+iap_id,sku_id,product_type,estimated_price_usd,reward_or_benefit,paywall_trigger_strategy
+1,remove_ads_punch,INAPP,2.99,Remove Compulsory Interstitial & Banner Ads (IsRemoveAds),Main Menu No-Ads Button & Level Complete Interstitial
+2,premium_weapons_controls,INAPP,4.99,Unlock Premium Controls & Mech-Spider / Laser Weapons (IsPlayingWithPremiumControls),Weapon Selection Drawer

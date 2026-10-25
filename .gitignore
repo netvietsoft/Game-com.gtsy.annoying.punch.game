@@ -1,0 +1,9 @@
+# Ignore heavy original decompiled binaries & build caches from Git commits if needed
+SOURCE/Annoying Uncle Punch Game.apk
+SOURCE/Decompiled/
+CONVERT/apps/android/.gradle/
+CONVERT/apps/android/build/
+CONVERT/apps/android/app/build/
+node_modules/
+*.log
+.env

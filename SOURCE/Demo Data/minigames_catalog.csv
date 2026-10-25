@@ -1,0 +1,4 @@
+entry_id,game_code,title,category,delivery_mode,max_players,has_ai_bot,ai_algorithm
+1,UNCLE_RAGDOLL_PUNCH,Elastic Arm Punch & Ragdoll Knockback Levels (ScenePath1..3),Physics Action Toy,BUILT_IN_UNITY3D,1,1,VRIKRootController + AimController + LookAtController
+2,MECH_SPIDER_ATTACK,Mech-Spider & Gadget Takedown Stages,Physics Sandbox,BUILT_IN_UNITY3D,1,1,MechSpiderController + SolverManager
+3,PUZZLE_FILL_BONUS,PuzzleFill Bonus Minigame Stages,Casual Puzzle,BUILT_IN_UNITY3D,1,0,LevelBasedMiniGame + LevelSequenceManager

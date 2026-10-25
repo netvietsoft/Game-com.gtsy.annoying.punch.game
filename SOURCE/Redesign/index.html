@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annoying Uncle Punch Game — Interactive Redesign Prototype (com.gtsy.annoying.punch.game)</title>
+  <style>
+    :root {
+      --primary: #f43f5e;
+      --secondary: #facc15;
+      --bg-dark: #18101c;
+      --bg-card: #2b1b33;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .app-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.1rem; color: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .brand-text h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand-text p { font-size: 0.74rem; color: var(--muted); font-family: monospace; }
+    .hud-pills { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      color: #fff;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px;
+      overflow-x: auto;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #090d16;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 20px;
+      padding: 20px;
+      flex: 1;
+    }
+    @media (max-width: 980px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    .catalog-section h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; }
+    .card-code { font-family: monospace; font-size: 0.7rem; color: var(--primary); }
+    .card-tag {
+      font-size: 0.66rem;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: var(--muted);
+    }
+    .card-title { font-size: 0.92rem; font-weight: 700; color: #fff; }
+    .card-ai { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+    .sim-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: fit-content;
+      position: sticky;
+      top: 76px;
+    }
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .sim-stage {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 360px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .log-box {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: #38bdf8;
+      height: 110px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--primary); }
+    .bubble-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 52px);
+      gap: 10px;
+    }
+    .bubble {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--primary), var(--secondary));
+      border: 2px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.8rem; color: #fff;
+      box-shadow: inset 0 -4px 8px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.4);
+      transition: 0.12s;
+    }
+    .bubble.popped {
+      transform: scale(0.86);
+      opacity: 0.45;
+      background: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="app-icon">AN</div>
+      <div class="brand-text">
+        <h1>Annoying Uncle Punch Game</h1>
+        <p>com.gtsy.annoying.punch.game • v0.7.2 (80) • Unity 2022.3 + FinalIK</p>
+      </div>
+    </div>
+    <div class="hud-pills">
+      <div class="pill">🪙 <span id="coinsVal">1,250</span></div>
+      <div class="pill">💎 <span id="gemsVal">85</span></div>
+      <div class="pill">🛡️ Risk: <strong>AUDITED</strong></div>
+      <button class="btn btn-primary" onclick="openModal('iapModal')">🛒 Paywall & IAP (2)</button>
+      <button class="btn" onclick="openModal('keysModal')">🔑 Extracted Keys (5)</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabsBar">
+    <div class="tab active" onclick="filterTab(this, 'PUNCH STAGES')">PUNCH STAGES</div><div class="tab " onclick="filterTab(this, 'MECH SPIDER')">MECH SPIDER</div><div class="tab " onclick="filterTab(this, 'PUZZLE FILL')">PUZZLE FILL</div><div class="tab " onclick="filterTab(this, 'WEAPONS ARMORY')">WEAPONS ARMORY</div><div class="tab " onclick="filterTab(this, 'NO ADS')">NO ADS</div>
+  </div>
+
+  <div class="main-grid">
+    <div class="catalog-section">
+      <h2>Catalog Modes & Mini-Games (3 Extracted Entries)</h2>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+
+    <div class="sim-panel">
+      <div class="sim-header">
+        <div>
+          <strong id="simTitle">Interactive Playable Stage</strong>
+          <div style="font-size:0.72rem;color:var(--muted)" id="simSub">Ragdoll Elastic Punch & Physics Sandbox</div>
+        </div>
+        <button class="btn" onclick="resetSim()">↻ Reset</button>
+      </div>
+      <div class="sim-stage" id="simStage"></div>
+      <div class="log-box" id="telemetryLog">
+        [BOOT] Loaded com.gtsy.annoying.punch.game (Unity 2022.3 + FinalIK)<br/>
+        [DATA] Mounted 3 catalog items & 5 SDK keys.<br/>
+        [READY] Click any card on the left or interact with the stage above!
+      </div>
+    </div>
+  </div>
+
+  <!-- IAP Modal -->
+  <div class="modal-backdrop" id="iapModal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🛒 Extracted Paywall & In-App Purchases (2 SKUs)</h3>
+        <button class="btn" onclick="document.getElementById('iapModal').style.display='none'">✕ Close</button>
+      </div>
+      <table>
+        <thead><tr><th>SKU ID</th><th>Type</th><th>Price</th><th>Benefit</th><th>Trigger</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>remove_ads_punch</code></td>
+            <td>INAPP</td>
+            <td><strong>$2.99</strong></td>
+            <td>Remove Compulsory Interstitial & Banner Ads (IsRemoveAds)</td>
+            <td>Main Menu No-Ads Button & Level Complete Interstitial</td>
+            <td><button class="btn btn-primary" onclick="simulateBuy('remove_ads_punch', '2.99')">Simulate Buy</button></td>
+          </tr><tr>
+            <td><code>premium_weapons_controls</code></td>
+            <td>INAPP</td>
+            <td><strong>$4.99</strong></td>
+            <td>Unlock Premium Controls & Mech-Spider / Laser Weapons (IsPlayingWithPremiumControls)</td>
+            <td>Weapon Selection Drawer</td>
+            <td><button class="btn btn-primary" onclick="simulateBuy('premium_weapons_controls', '4.99')">Simulate Buy</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Keys Modal -->
+  <div class="modal-backdrop" id="keysModal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🔑 Extracted SDK Keys, Secrets & Endpoints (5)</h3>
+        <button class="btn" onclick="document.getElementById('keysModal').style.display='none'">✕ Close</button>
+      </div>
+      <table>
+        <thead><tr><th>Provider</th><th>Key Name</th><th>Extracted Value</th><th>Source</th><th>Sensitivity</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>AppLovin MAX</strong></td>
+            <td><code>sdk_key</code></td>
+            <td style="word-break:break-all;font-family:monospace;font-size:0.72rem">EVyTzH4pq8WEIWSaJtOKelDGT8GiC6CSEiOr4duLaBiopAaDtT5g_bJieyw5gQAdTgHSyZpxP4FaesGA6f0g5F</td>
+            <td><code>res/raw/applovin_settings.json</code></td>
+            <td><strong>HIGH</strong></td>
+          </tr><tr>
+            <td><strong>Google AdMob</strong></td>
+            <td><code>APPLICATION_ID</code></td>
+            <td style="word-break:break-all;font-family:monospace;font-size:0.72rem">ca-app-pub-1042488596199134~5309340147</td>
+            <td><code>AndroidManifest.xml</code></td>
+            <td><strong>MEDIUM</strong></td>
+          </tr><tr>
+            <td><strong>Firebase / Google Cloud</strong></td>
+            <td><code>google_api_key</code></td>
+            <td style="word-break:break-all;font-family:monospace;font-size:0.72rem">AIzaSyCseCYPFKY5lrTVafujXz4WegIEl2peKC8</td>
+            <td><code>res/values/strings.xml</code></td>
+            <td><strong>MEDIUM</strong></td>
+          </tr><tr>
+            <td><strong>Firebase Project</strong></td>
+            <td><code>project_id / app_id</code></td>
+            <td style="word-break:break-all;font-family:monospace;font-size:0.72rem">annoying-uncle-punch-game / 1:634507120188:android:6cb4964fb110c313b9ccab</td>
+            <td><code>res/values/strings.xml</code></td>
+            <td><strong>LOW</strong></td>
+          </tr><tr>
+            <td><strong>Build Pipeline Metadata</strong></td>
+            <td><code>builddatas.json</code></td>
+            <td style="word-break:break-all;font-family:monospace;font-size:0.72rem">GamesAxis Automated Build Wrapper Metadata</td>
+            <td><code>assets/builddatas.json</code></td>
+            <td><strong>LOW</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const catalog = [{"entry_id":"1","game_code":"UNCLE_RAGDOLL_PUNCH","title":"Elastic Arm Punch & Ragdoll Knockback Levels (ScenePath1..3)","category":"Physics Action Toy","delivery_mode":"BUILT_IN_UNITY3D","max_players":"1","has_ai_bot":"1","ai_algorithm":"VRIKRootController + AimController + LookAtController"},{"entry_id":"2","game_code":"MECH_SPIDER_ATTACK","title":"Mech-Spider & Gadget Takedown Stages","category":"Physics Sandbox","delivery_mode":"BUILT_IN_UNITY3D","max_players":"1","has_ai_bot":"1","ai_algorithm":"MechSpiderController + SolverManager"},{"entry_id":"3","game_code":"PUZZLE_FILL_BONUS","title":"PuzzleFill Bonus Minigame Stages","category":"Casual Puzzle","delivery_mode":"BUILT_IN_UNITY3D","max_players":"1","has_ai_bot":"0","ai_algorithm":"LevelBasedMiniGame + LevelSequenceManager"}];
+    const simType = "ragdoll";
+    let coins = 1250, gems = 85, score = 0;
+
+    function logEvent(msg) {
+      const box = document.getElementById('telemetryLog');
+      const ts = new Date().toLocaleTimeString();
+      box.innerHTML = `[${ts}] ${msg}<br/>` + box.innerHTML;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+      logEvent(`[UI] Opened modal: ${id}`);
+    }
+
+    function simulateBuy(sku, price) {
+      coins += 2500;
+      gems += 150;
+      document.getElementById('coinsVal').textContent = coins.toLocaleString();
+      document.getElementById('gemsVal').textContent = gems.toLocaleString();
+      logEvent(`[BILLING] Simulated Google Play purchase of '${sku}' ($${price}) -> Granted +2500 Coins, +150 Gems & Ad-Free flag!`);
+      alert(`Simulated purchase of ${sku} ($${price}) successful!`);
+    }
+
+    function renderCatalog(filterText = '') {
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = '';
+      catalog.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.onclick = () => launchItem(item);
+        div.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="card-code">#${idx + 1} • ${item.game_code}</span>
+              <span class="card-tag">${item.max_players}P • ${item.has_ai_bot === '1' ? '🤖 AI Bot' : '⚡ Physics'}</span>
+            </div>
+            <div class="card-title" style="margin-top:6px">${item.title}</div>
+          </div>
+          <div class="card-ai">
+            <div><strong>Category:</strong> ${item.category} (${item.delivery_mode})</div>
+            <div style="margin-top:3px"><strong>Engine/AI:</strong> ${item.ai_algorithm}</div>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function filterTab(el, tabName) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      logEvent(`[TAB_SWITCH] Selected category tab: ${tabName}`);
+      renderCatalog(tabName);
+    }
+
+    function launchItem(item) {
+      document.getElementById('simTitle').textContent = item.title;
+      document.getElementById('simSub').textContent = `${item.game_code} • ${item.ai_algorithm}`;
+      logEvent(`[LAUNCH] Mounted '${item.game_code}' (${item.delivery_mode}) with AI: ${item.ai_algorithm}`);
+      resetSim(item);
+    }
+
+    function playTone(freq = 440, dur = 0.09) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function resetSim(activeItem = catalog[0]) {
+      const stage = document.getElementById('simStage');
+      score = 0;
+
+      if (simType === 'aichat') {
+        stage.innerHTML = `
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:700">🤖 SeaGames AI Assistant (seagame-app-chatbot.seagames.ai)</div>
+            <div id="chatHistory" style="flex:1;overflow-y:auto;background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;font-size:0.78rem;line-height:1.45">
+              <div><strong>AI Companion:</strong> Welcome to SeaGames! Ask me to recommend one of our 78 HTML5 games or chat with AI TamaWeb!</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <input id="chatInput" placeholder="Ask AI Assistant (e.g., recommend a physics game)..." style="flex:1;padding:8px;border-radius:7px;border:1px solid var(--border);background:#0f172a;color:#fff;font-size:0.78rem" />
+              <button class="btn btn-primary" onclick="sendAiChat()">Send</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (simType === 'board2p' || simType === 'party4p' || simType === 'arrowgrid') {
+        stage.innerHTML = `
+          <div style="text-align:center;margin-bottom:10px;font-size:0.8rem;color:var(--muted)">
+            Turn-Based AI Heuristic Board (3x3 Tactical Grid vs Bot)
+          </div>
+          <div id="tttGrid" style="display:grid;grid-template-columns:repeat(3,74px);gap:8px"></div>
+          <div id="tttStatus" style="margin-top:10px;font-size:0.82rem;font-weight:700;color:var(--primary)">Your Turn (X)</div>
+        `;
+        const board = Array(9).fill('');
+        const gridEl = document.getElementById('tttGrid');
+        const renderBoard = () => {
+          gridEl.innerHTML = '';
+          board.forEach((cell, idx) => {
+            const b = document.createElement('button');
+            b.style.cssText = 'width:74px;height:74px;border-radius:12px;border:1px solid var(--border);background:#1e293b;color:#fff;font-size:1.5rem;font-weight:900;cursor:pointer';
+            b.textContent = cell;
+            b.onclick = () => {
+              if (board[idx] !== '') return;
+              board[idx] = 'X';
+              playTone(520, 0.08);
+              coins += 5;
+              document.getElementById('coinsVal').textContent = coins.toLocaleString();
+              const empty = board.map((v, i) => v === '' ? i : -1).filter(i => i >= 0);
+              if (empty.length > 0) {
+                const botPick = empty[Math.floor(Math.random() * empty.length)];
+                board[botPick] = 'O';
+                logEvent(`[AI_BOT] Player moved tile ${idx} -> Bot countered at tile ${botPick}`);
+              }
+              renderBoard();
+            };
+            gridEl.appendChild(b);
+          });
+        };
+        renderBoard();
+        return;
+      }
+
+      // Default tactile Pop-It / Target Shooter interactive grid
+      stage.innerHTML = `
+        <div style="margin-bottom:10px;font-size:0.8rem;color:var(--muted)">
+          Interactive Tactile / Target Matrix — Click to Trigger ASMR & Score!
+        </div>
+        <div class="bubble-grid" id="bubbleGrid"></div>
+        <div style="margin-top:12px;font-size:0.82rem;font-weight:700">Combo Score: <span id="simScore" style="color:var(--primary)">0</span></div>
+      `;
+      const bGrid = document.getElementById('bubbleGrid');
+      for (let i = 0; i < 20; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        b.textContent = i + 1;
+        b.onclick = () => {
+          b.classList.toggle('popped');
+          score += 10;
+          coins += 2;
+          playTone(300 + i * 22, 0.09);
+          document.getElementById('simScore').textContent = score;
+          document.getElementById('coinsVal').textContent = coins.toLocaleString();
+          logEvent(`[INTERACT] Triggered node #${i + 1} (+10 pts, freq=${300 + i * 22}Hz)`);
+        };
+        bGrid.appendChild(b);
+      }
+    }
+
+    function sendAiChat() {
+      const inp = document.getElementById('chatInput');
+      const hist = document.getElementById('chatHistory');
+      if (!inp || !inp.value.trim()) return;
+      const q = inp.value.trim();
+      inp.value = '';
+      const pick = catalog[Math.floor(Math.random() * catalog.length)];
+      hist.innerHTML += `<div style="margin-top:6px;color:#a855f7"><strong>You:</strong> ${q}</div>`;
+      hist.innerHTML += `<div style="margin-top:4px;color:#22c55e"><strong>SeaGames AI Agent:</strong> Based on your query, I recommend launching <code>${pick.title}</code> (${pick.game_code}) from pack <code>${pick.delivery_mode}</code>!</div>`;
+      hist.scrollTop = hist.scrollHeight;
+      playTone(640, 0.1);
+      logEvent(`[LLM_CHATBOT] POST /content/api/v1/chatbot -> Recommended ${pick.game_code}`);
+    }
+
+    renderCatalog();
+    resetSim();
+  </script>
+</body>
+</html>

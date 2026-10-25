@@ -1,0 +1,15 @@
+{
+  "proofId": "PROOF-CORE-001",
+  "challengeId": "CHALLENGE-CORE-001",
+  "verifiedAt": "2026-10-25T16:18:30+07:00",
+  "apkPath": "CONVERT/apps/android/app/build/outputs/apk/debug/app-debug.apk",
+  "apkSizeBytes": 23559001,
+  "gradleBuildStatus": "BUILD SUCCESSFUL",
+  "unitTestsPassed": 7,
+  "backendPort": 4680,
+  "backendStatus": "ONLINE_HTTP_200",
+  "extractedFsb5Banks": 27,
+  "synthesizedWavFiles": 12,
+  "legacyBrandOccurrencesInConvertAndBackend": 0,
+  "verdict": "VERIFIED_PASS"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "nextai-elastic-punch-backend",
+  "version": "1.0.0",
+  "description": "NextAI Internal Backend API, CMS Dashboard, Relational & OLAP Server for NextAI Elastic Punch & Physics Sandbox (global.nextai.punchgame)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "build": "tsc"
+  },
+  "keywords": [
+    "next",
+    "nextai",
+    "next.ai",
+    "nextai.solution",
+    "nextai.technology",
+    "nextai.global",
+    "nextaiglobal",
+    "nextaitechnology",
+    "nextaisolution"
+  ],
+  "author": "NextAI Global Engineering (nextai.global)",
+  "license": "MIT"
+}
