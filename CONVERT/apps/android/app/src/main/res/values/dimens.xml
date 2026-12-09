@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- =================================================================== -->
+    <!-- CHUẨN KÍCH THƯỚC & TỌA ĐỘ UNITY 1080x1920 QUY ĐỔI 1:3 SANG DP       -->
+    <!-- Công thức chuẩn: 1080px x 1920px <=> 360dp x 640dp (1dp = 3px)      -->
+    <!-- Designer chỉ cần chỉnh thông số tại đây để co giãn/dịch chuyển UI   -->
+    <!-- =================================================================== -->
+
+    <!-- 1. Splash & NeutralAgeScreen (_Splash.unity) -->
+    <dimen name="splash_logo_width">264dp</dimen>          <!-- 792px -->
+    <dimen name="splash_logo_height">177dp</dimen>         <!-- 531px -->
+    <dimen name="splash_munddi_width">97dp</dimen>         <!-- 290px -->
+    <dimen name="splash_munddi_height">134dp</dimen>       <!-- 403px -->
+    <dimen name="age_character_width">327dp</dimen>        <!-- 980px -->
+    <dimen name="age_character_height">428dp</dimen>       <!-- 1283px -->
+    <dimen name="age_text_card_width">338dp</dimen>        <!-- 1014px -->
+    <dimen name="age_text_card_height">364dp</dimen>       <!-- 1093px -->
+    <dimen name="age_terms_width">57dp</dimen>             <!-- 170px -->
+    <dimen name="age_terms_height">18dp</dimen>            <!-- 53px -->
+    <dimen name="age_pp_width">126dp</dimen>               <!-- 379px -->
+    <dimen name="age_pp_height">20dp</dimen>               <!-- 59px -->
+    <dimen name="age_play_btn_width">152dp</dimen>         <!-- 456px -->
+    <dimen name="age_play_btn_height">65dp</dimen>         <!-- 196px -->
+
+    <!-- 2. GameplayCanvas & OptionsCanvas HUD (MainLevel.unity) -->
+    <dimen name="hud_top_margin">18dp</dimen>
+    <dimen name="hud_side_margin">12dp</dimen>
+    <dimen name="hud_level_box_width">126dp</dimen>        <!-- 378px -->
+    <dimen name="hud_level_box_height">30dp</dimen>        <!-- 91px -->
+    <dimen name="hud_counting_bar_width">53dp</dimen>      <!-- 158px -->
+    <dimen name="hud_counting_bar_height">51dp</dimen>     <!-- 153px -->
+    <dimen name="hud_kill_counter_bottom">6dp</dimen>      <!-- pos=(0,32) -->
+    <dimen name="hud_icon_btn_size">43dp</dimen>           <!-- 128px -->
+    <dimen name="hud_alert_badge_size">14dp</dimen>        <!-- 42px -->
+    <dimen name="hud_help_prompt_top">164dp</dimen>        <!-- pos=(0,-548) -->
+    <dimen name="hud_hand_icon_width">39dp</dimen>         <!-- 117px -->
+    <dimen name="hud_hand_icon_height">37dp</dimen>        <!-- 110px -->
+
+    <!-- 3. Left Weapon ScrollSelectionInButton (OptionsCanvas) -->
+    <dimen name="weapon_scroll_width">42dp</dimen>         <!-- 126px -->
+    <dimen name="weapon_scroll_height">242dp</dimen>       <!-- 726px -->
+    <dimen name="weapon_scroll_collapsed_w">42dp</dimen>   <!-- 125px -->
+    <dimen name="weapon_scroll_collapsed_h">30dp</dimen>   <!-- 91px -->
+    <dimen name="weapon_slot_outline_w">41dp</dimen>       <!-- 122px -->
+    <dimen name="weapon_slot_outline_h">39dp</dimen>       <!-- 117px -->
+    <dimen name="weapon_slot_bg_w">39dp</dimen>            <!-- 116px -->
+    <dimen name="weapon_slot_bg_h">37dp</dimen>            <!-- 112px -->
+    <dimen name="weapon_slot_icon_w">38dp</dimen>          <!-- 114px -->
+    <dimen name="weapon_slot_icon_h">37dp</dimen>          <!-- 110px -->
+    <dimen name="weapon_slot_spacing">10dp</dimen>         <!-- 30px -->
+    <dimen name="weapon_slot_lock_w">12dp</dimen>          <!-- 36px -->
+    <dimen name="weapon_slot_lock_h">18dp</dimen>          <!-- 54px -->
+    <dimen name="weapon_slot_inner_bar_h">9dp</dimen>      <!-- 28px -->
+    <dimen name="weapon_arrow_w">14dp</dimen>              <!-- 42px -->
+    <dimen name="weapon_arrow_h">9dp</dimen>               <!-- 26px -->
+
+    <!-- 4. ShopPopup (SelectionCanvasWithSkins: Grid cell 880x480) -->
+    <dimen name="shop_back_btn_w">38dp</dimen>             <!-- 114px -->
+    <dimen name="shop_back_btn_h">31dp</dimen>             <!-- 92px -->
+    <dimen name="shop_row_height">160dp</dimen>            <!-- 480px -->
+    <dimen name="shop_punch_card_w">189dp</dimen>          <!-- 566px -->
+    <dimen name="shop_punch_card_h">145dp</dimen>          <!-- 436px -->
+    <dimen name="shop_skin_card_w">70dp</dimen>            <!-- 209px -->
+    <dimen name="shop_skin_card_h">157dp</dimen>           <!-- 470px -->
+    <dimen name="shop_tick_w">31dp</dimen>                 <!-- 94px -->
+    <dimen name="shop_tick_h">28dp</dimen>                 <!-- 85px -->
+    <dimen name="shop_lock_w">29dp</dimen>                 <!-- 88px -->
+    <dimen name="shop_lock_h">37dp</dimen>                 <!-- 111px -->
+    <dimen name="shop_bar_w">58dp</dimen>                  <!-- 175px -->
+    <dimen name="shop_bar_h">25dp</dimen>                  <!-- 74px -->
+    <dimen name="shop_char_base_w">64dp</dimen>            <!-- 191px -->
+    <dimen name="shop_char_base_h">31dp</dimen>            <!-- 94px -->
+    <dimen name="shop_char_bar_w">68dp</dimen>             <!-- 203px -->
+    <dimen name="shop_char_bar_h">22dp</dimen>             <!-- 65px -->
+    <dimen name="shop_lower_blur_h">87dp</dimen>           <!-- 260px -->
+
+    <!-- 5. SettingsPopUp (Frame-Base 874x991) -->
+    <dimen name="settings_frame_w">291dp</dimen>           <!-- 874px -->
+    <dimen name="settings_frame_h">330dp</dimen>           <!-- 991px -->
+    <dimen name="settings_header_w">106dp</dimen>          <!-- 318px -->
+    <dimen name="settings_header_h">25dp</dimen>           <!-- 75px -->
+    <dimen name="settings_close_bg_size">19dp</dimen>      <!-- 58px -->
+    <dimen name="settings_close_icon_size">16dp</dimen>    <!-- 48px -->
+    <dimen name="settings_slot1_w">262dp</dimen>           <!-- 785px -->
+    <dimen name="settings_slot1_h">73dp</dimen>            <!-- 218px -->
+    <dimen name="settings_slot_other_w">262dp</dimen>      <!-- 785px -->
+    <dimen name="settings_slot_other_h">160dp</dimen>      <!-- 480px -->
+    <dimen name="settings_aim_size">17dp</dimen>           <!-- 50px -->
+    <dimen name="settings_desc_w">240dp</dimen>            <!-- 721px -->
+    <dimen name="settings_desc_h">16dp</dimen>             <!-- 48px -->
+    <dimen name="settings_option_btn_w">137dp</dimen>      <!-- 410px -->
+    <dimen name="settings_option_btn_h">33dp</dimen>       <!-- 100px -->
+    <dimen name="settings_drop_arrow_w">12dp</dimen>       <!-- 35px -->
+    <dimen name="settings_drop_arrow_h">7dp</dimen>        <!-- 22px -->
+    <dimen name="settings_toggle_base_w">63dp</dimen>      <!-- 188px -->
+    <dimen name="settings_toggle_base_h">21dp</dimen>      <!-- 64px -->
+    <dimen name="settings_toggle_knob_size">27dp</dimen>   <!-- 81px -->
+    <dimen name="settings_toggle_text_off_w">15dp</dimen>  <!-- 46px -->
+    <dimen name="settings_toggle_text_on_w">12dp</dimen>   <!-- 36px -->
+    <dimen name="settings_toggle_text_h">7dp</dimen>       <!-- 21px -->
+    <dimen name="settings_toggle_icon_size">14dp</dimen>   <!-- 41px -->
+    <dimen name="settings_pp_w">86dp</dimen>               <!-- 258px -->
+    <dimen name="settings_pp_h">13dp</dimen>               <!-- 38px -->
+    <dimen name="settings_dropdown_w">139dp</dimen>        <!-- 418px -->
+    <dimen name="settings_dropdown_h">162dp</dimen>        <!-- 486px -->
+    <dimen name="settings_pointer_base_w">18dp</dimen>     <!-- 53px -->
+    <dimen name="settings_pointer_base_h">18dp</dimen>     <!-- 55px -->
+    <dimen name="settings_pointer_dot_size">8dp</dimen>    <!-- 23px -->
+    <dimen name="settings_name_bar_w">116dp</dimen>        <!-- 349px -->
+    <dimen name="settings_name_bar_h">25dp</dimen>         <!-- 74px -->
+    <dimen name="settings_check_w">12dp</dimen>            <!-- 37px -->
+    <dimen name="settings_check_h">10dp</dimen>            <!-- 31px -->
+
+    <!-- 6. FeatureUnlockPanel (resources.assets) -->
+    <dimen name="unlock_glow_w">332dp</dimen>              <!-- 996px -->
+    <dimen name="unlock_glow_h">342dp</dimen>              <!-- 1027px -->
+    <dimen name="unlock_frame_w">217dp</dimen>             <!-- 651px -->
+    <dimen name="unlock_frame_h">278dp</dimen>             <!-- 835px -->
+    <dimen name="unlock_shine_w">39dp</dimen>              <!-- 117px -->
+    <dimen name="unlock_shine_h">170dp</dimen>             <!-- 511px -->
+    <dimen name="unlock_btn_w">175dp</dimen>               <!-- 525px -->
+    <dimen name="unlock_btn_h">41dp</dimen>                <!-- 122px -->
+
+    <!-- 7. LevelCompleteUi, RateUsPopup, ThanksPanel, NoAdPanel -->
+    <dimen name="complete_banner_w">222dp</dimen>          <!-- 667px -->
+    <dimen name="complete_banner_h">88dp</dimen>           <!-- 265px -->
+    <dimen name="complete_success_w">197dp</dimen>         <!-- 590px -->
+    <dimen name="complete_success_h">49dp</dimen>          <!-- 148px -->
+    <dimen name="complete_next_btn_w">166dp</dimen>        <!-- 498px -->
+    <dimen name="complete_next_btn_h">70dp</dimen>         <!-- 210px -->
+    <dimen name="popup_frame_w">308dp</dimen>              <!-- 923px -->
+    <dimen name="popup_frame_h">246dp</dimen>              <!-- 737px -->
+    <dimen name="rate_star_bar_w">308dp</dimen>            <!-- 923px -->
+    <dimen name="rate_star_bar_h">60dp</dimen>             <!-- 181px -->
+    <dimen name="rate_star_size">39dp</dimen>              <!-- 118px -->
+    <dimen name="rate_later_btn_w">82dp</dimen>            <!-- 246px -->
+    <dimen name="rate_later_btn_h">25dp</dimen>            <!-- 74px -->
+    <dimen name="popup_okay_btn_w">107dp</dimen>           <!-- 322px -->
+    <dimen name="popup_okay_btn_h">52dp</dimen>            <!-- 156px -->
+    <dimen name="popup_okay_text_w">64dp</dimen>           <!-- 193px -->
+    <dimen name="popup_okay_text_h">16dp</dimen>           <!-- 48px -->
+    <dimen name="thanks_hand_w">49dp</dimen>               <!-- 147px -->
+    <dimen name="thanks_hand_h">59dp</dimen>               <!-- 176px -->
+    <dimen name="thanks_heart_w">27dp</dimen>              <!-- 82px -->
+    <dimen name="thanks_heart_h">29dp</dimen>              <!-- 86px -->
+    <dimen name="noad_header_w">202dp</dimen>              <!-- 607px -->
+    <dimen name="noad_header_h">20dp</dimen>               <!-- 60px -->
+    <dimen name="noad_desc_w">153dp</dimen>                <!-- 459px -->
+    <dimen name="noad_desc_h">17dp</dimen>                 <!-- 52px -->
+    <dimen name="noad_icon_w">101dp</dimen>                <!-- 304px -->
+    <dimen name="noad_icon_h">88dp</dimen>                 <!-- 263px -->
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 1A: _Splash.unity -> Canvas (1080x1920 -> 360x640dp) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splash_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- BG: sprite="BG.png" (144x256) anchor=(0,0..1,1) -->
+    <ImageView
+        android:id="@+id/splash_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:tag="sprites/BG.png" />
+
+    <!-- logo: sprite="Logo.png" (512x343) pos=(0,14) size=(792,531 -> 264x177dp) -->
+    <ImageView
+        android:id="@+id/splash_logo"
+        android:layout_width="@dimen/splash_logo_width"
+        android:layout_height="@dimen/splash_logo_height"
+        android:layout_gravity="center"
+        android:layout_marginBottom="5dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/Logo.png" />
+
+    <!-- mundi: sprite="Munddi.png" (290x403) pos=(0,14) size=(290,403 -> 97x134dp) -->
+    <ImageView
+        android:id="@+id/splash_mundi"
+        android:layout_width="@dimen/splash_munddi_width"
+        android:layout_height="@dimen/splash_munddi_height"
+        android:layout_gravity="center"
+        android:layout_marginBottom="5dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/Munddi.png" />
+</FrameLayout>

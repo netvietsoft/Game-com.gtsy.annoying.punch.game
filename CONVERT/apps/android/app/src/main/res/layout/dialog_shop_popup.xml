@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 3: SelectionCanvasWithSkins -> ShopPopup + LowerBlurBar -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shop_popup_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ShopPopup BG: sprite="BG_sa1_39.png" (288x512) -->
+    <ImageView
+        android:id="@+id/shop_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:tag="sprites/BG_sa1_39.png" />
+
+    <!-- BackBtn: sprite="Back-Btn.png" (114x92 -> 38x31dp) pos=(80,-80) -->
+    <ImageView
+        android:id="@+id/shop_back_btn"
+        android:layout_width="@dimen/shop_back_btn_w"
+        android:layout_height="@dimen/shop_back_btn_h"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="16dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/Back-Btn.png" />
+
+    <!-- LowerBlurBar: sprite="Yeah.png" (512x199) anchor=(0,0..1,0) size=(0,260 -> 87dp) color=#D5347BC2 -->
+    <ImageView
+        android:id="@+id/shop_lower_blur_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/shop_lower_blur_h"
+        android:layout_gravity="bottom"
+        android:scaleType="fitXY"
+        android:tag="sprites/Yeah.png"
+        android:tint="@color/unity_shop_lower_blur_tint" />
+</FrameLayout>

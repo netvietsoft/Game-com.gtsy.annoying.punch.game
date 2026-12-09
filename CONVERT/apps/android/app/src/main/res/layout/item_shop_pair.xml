@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SHOP ROW ITEM: Grid-item-Essential cellSize=(880,480 -> 293x160dp) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shop_item_row"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/shop_row_height"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+    <!-- Left Column: PunchItem-* pos=(-157,0) size=(566,436 -> 189x145dp) -->
+    <FrameLayout
+        android:id="@+id/shop_punch_item_container"
+        android:layout_width="@dimen/shop_punch_card_w"
+        android:layout_height="@dimen/shop_punch_card_h"
+        android:layout_marginEnd="14dp">
+
+        <ImageView
+            android:id="@+id/shop_punch_card_img"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:tag="sprites/1.png" />
+
+        <ImageView
+            android:id="@+id/shop_punch_slot_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:tag="sprites/ui_Slot-Frame.png" />
+    </FrameLayout>
+
+    <!-- Right Column: Skin-* pos=(306,13) size=(209,470 -> 70x157dp) -->
+    <FrameLayout
+        android:id="@+id/shop_skin_item_container"
+        android:layout_width="@dimen/shop_skin_card_w"
+        android:layout_height="@dimen/shop_skin_card_h">
+
+        <ImageView
+            android:id="@+id/shop_skin_base"
+            android:layout_width="@dimen/shop_char_base_w"
+            android:layout_height="@dimen/shop_char_base_h"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="10dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Character-Base.png" />
+
+        <ImageView
+            android:id="@+id/shop_skin_render"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Default.png" />
+
+        <ImageView
+            android:id="@+id/shop_skin_bar"
+            android:layout_width="@dimen/shop_char_bar_w"
+            android:layout_height="@dimen/shop_char_bar_h"
+            android:layout_gravity="bottom|center_horizontal"
+            android:scaleType="fitXY"
+            android:tag="sprites/Character-Bar.png" />
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 1B: _Splash.unity -> NeutralAgeScreen (1080x1920 -> 360x640dp) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/neutral_age_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/unity_splash_age_overlay">
+
+    <!-- Character: sprite="character.png" (775x1024) pos=(0,915) size=(980,1283 -> 327x428dp) -->
+    <ImageView
+        android:id="@+id/age_character"
+        android:layout_width="@dimen/age_character_width"
+        android:layout_height="@dimen/age_character_height"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="-60dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/character.png" />
+
+    <!-- Text Card: sprite="Text.png" (949x1024) pos=(0,0) size=(1014,1093 -> 338x364dp) -->
+    <FrameLayout
+        android:id="@+id/age_text_container"
+        android:layout_width="@dimen/age_text_card_width"
+        android:layout_height="@dimen/age_text_card_height"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/age_text_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Text.png" />
+
+        <!-- Terms: sprite="Terms.png" (170x53) pos=(169,-93 -> +56dp, +31dp) -->
+        <ImageView
+            android:id="@+id/age_terms_btn"
+            android:layout_width="@dimen/age_terms_width"
+            android:layout_height="@dimen/age_terms_height"
+            android:layout_gravity="center"
+            android:layout_marginStart="56dp"
+            android:layout_marginTop="31dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Terms.png" />
+
+        <!-- PP: sprite="Privacy_Policy_.png" (379x59) pos=(71,-164 -> +24dp, +55dp) -->
+        <ImageView
+            android:id="@+id/age_pp_btn"
+            android:layout_width="@dimen/age_pp_width"
+            android:layout_height="@dimen/age_pp_height"
+            android:layout_gravity="center"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="55dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Privacy_Policy_.png" />
+    </FrameLayout>
+
+    <!-- PlayBtn: sprite="Play-Btn.png" (456x196) anchor=(0.5,0) pos=(0,585) size=(152x65dp) -->
+    <ImageView
+        android:id="@+id/age_play_btn"
+        android:layout_width="@dimen/age_play_btn_width"
+        android:layout_height="@dimen/age_play_btn_height"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="96dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/Play-Btn.png" />
+</FrameLayout>

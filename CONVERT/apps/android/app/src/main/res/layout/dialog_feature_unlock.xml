@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 6: resources.assets -> FeatureUnlockPanel -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/feature_unlock_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/unity_feature_unlock_overlay">
+
+    <ImageView
+        android:id="@+id/unlock_back_btn"
+        android:layout_width="@dimen/shop_back_btn_w"
+        android:layout_height="@dimen/shop_back_btn_h"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="27dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/Back-Btn.png" />
+
+    <ImageView
+        android:id="@+id/unlock_bg_glow"
+        android:layout_width="@dimen/unlock_glow_w"
+        android:layout_height="@dimen/unlock_glow_h"
+        android:layout_gravity="center"
+        android:layout_marginBottom="63dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/Bg-Glow.png"
+        android:tint="@color/unity_unlock_bg_glow_tint" />
+
+    <FrameLayout
+        android:id="@+id/unlock_frame_rect"
+        android:layout_width="@dimen/unlock_frame_w"
+        android:layout_height="@dimen/unlock_frame_h"
+        android:layout_gravity="center"
+        android:layout_marginBottom="63dp">
+
+        <ImageView
+            android:id="@+id/unlock_weapon_render"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:tag="sprites/PunchRender.png" />
+
+        <ImageView
+            android:id="@+id/unlock_frame_border"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Frame.png" />
+
+        <ImageView
+            android:id="@+id/unlock_line_color"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Line-Color.png"
+            android:tint="@color/unity_unlock_line_color_tint" />
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/unlock_ad_btn"
+        android:layout_width="@dimen/unlock_btn_w"
+        android:layout_height="@dimen/unlock_btn_h"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="152dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/Unlock-Btn.png" />
+
+    <ImageView
+        android:id="@+id/unlock_play_now_btn"
+        android:layout_width="@dimen/unlock_btn_w"
+        android:layout_height="@dimen/unlock_btn_h"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="98dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/Play-Now-Btn.png" />
+</FrameLayout>

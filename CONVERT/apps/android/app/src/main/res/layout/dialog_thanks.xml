@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 7B: RateUsCanvas -> ThanksPanel (circle_512.png #FFDBFFFF + ui_Hand.png + ui_Heart.png) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/thanks_panel_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/unity_rate_overlay">
+
+    <FrameLayout
+        android:id="@+id/thanks_container"
+        android:layout_width="@dimen/popup_frame_w"
+        android:layout_height="@dimen/popup_frame_h"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/thanks_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:tag="sprites/circle_512.png"
+            android:tint="@color/unity_thanks_container_tint" />
+
+        <ImageView
+            android:id="@+id/thanks_hand"
+            android:layout_width="@dimen/thanks_hand_w"
+            android:layout_height="@dimen/thanks_hand_h"
+            android:layout_gravity="center"
+            android:layout_marginTop="28dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Hand.png" />
+
+        <ImageView
+            android:id="@+id/thanks_heart"
+            android:layout_width="@dimen/thanks_heart_w"
+            android:layout_height="@dimen/thanks_heart_h"
+            android:layout_gravity="center"
+            android:layout_marginTop="4dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Heart.png" />
+
+        <FrameLayout
+            android:id="@+id/thanks_close_btn"
+            android:layout_width="@dimen/popup_okay_btn_w"
+            android:layout_height="@dimen/popup_okay_btn_h"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="10dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:tag="sprites/Btn.png" />
+
+            <ImageView
+                android:layout_width="@dimen/popup_okay_text_w"
+                android:layout_height="@dimen/popup_okay_text_h"
+                android:layout_gravity="center"
+                android:scaleType="fitCenter"
+                android:tag="sprites/ui_OKAY.png" />
+        </FrameLayout>
+    </FrameLayout>
+</FrameLayout>

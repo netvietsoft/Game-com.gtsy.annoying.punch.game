@@ -8,6 +8,9 @@
 | `ERR-20261025-002` | `RESOLVED` | `S2 MEDIUM` | `Build / Gradle Toolchain` | `JAVA_HOME is not set` or JDK missing from default Windows PATH during Gradle build | `2026-10-25` | `Agent 10 - DEVOPS` |
 | `ERR-20261025-003` | `RESOLVED` | `S2 MEDIUM` | `Assets / Audio FSB5` | Unity `resources.resource` packs 27 headless FSB5 Vorbis streams not directly playable by Android `SoundPool` without container header | `2026-10-25` | `Agent 3 - FRONTEND` |
 | `ERR-20261025-004` | `MITIGATED` | `S2 MEDIUM` | `Testing / Real Device ADB` | Wireless ADB target `192.168.1.2:35977` (pairing port `28721`, code `741742`, Samsung A50) offline on LAN during automated run | `2026-10-25` | `Agent 6 - TESTER` |
+| `ERR-20261027-005` | `RESOLVED` | `S1 HIGH` | `Play Console / Release AAB` | 5 lỗi xuất bản Google Play Console: Target API < 36, Play Billing cũ, AAB > 500MB, thiếu hỗ trợ 16 KB Memory Page Size, và cảnh báo Device and Network Abuse | `2026-10-27` | `Agent 5, 9, 10` |
+| `ERR-20261104-006` | `RESOLVED` | `S1 HIGH` | `UI / Unity 1:1 Asset & XML` | Giao diện hiển thị "lem nhem" do thiếu 9-slice, thiếu màu phủ `m_Color` gốc, dùng nhầm sprite `ui_Hand.png` / `ui_Glass.png` và cắt cúp khung 3D thẻ Shop | `2026-11-04` | `Agent 1, 3, 11` |
+| `ERR-20261104-007` | `RESOLVED` | `S2 MEDIUM` | `Build / Disk Space C:` | `There is not enough space on the disk` khi Gradle giải nén cache trên ổ `C:` (`0.01 GB` trống) | `2026-11-04` | `Agent 10 - DEVOPS` |
 
 ---
 
@@ -269,3 +272,100 @@ Tuân thủ tuyệt đối nguyên tắc "Cấm báo cáo láo" của Chủ tị
 | Time | Agent | Change |
 |---|---|---|
 | `2026-10-25` | `Agent 6` | Ghi nhận kết quả đo kiểm thực tế và kích hoạt script tự động |
+
+---
+
+## ERR-20261027-005 — 5 Lỗi Build & Từ chối Xuất bản Google Play Console (API 36, Billing 9.1.0, <500MB, 16KB Page Size, Device & Network Abuse)
+
+- **Status**: `RESOLVED`
+- **Severity**: `S1 HIGH`
+- **Component/Module**: `CONVERT/apps/android/build.gradle.kts`, `CONVERT/apps/android/app/build.gradle.kts`, `PlayBillingManager.kt`, `SecurePlayerRepository.kt`, `NextAiApiClient.kt`, `network_security_config.xml`
+- **Environment**: Google Play Console Release Track / Android 15 & 16 (API 35/36)
+- **Version/Commit**: `v2.1 (versionCode 11)`
+- **First seen**: `2026-10-26`
+- **Last seen**: `2026-10-27`
+- **Resolved at**: `2026-10-27`
+- **Owner/Agent**: `Agent 5 - PAYMENT`, `Agent 9 - SECURITY`, `Agent 10 - DEVOPS`
+- **Recurrence count**: `1`
+- **Tags**: `api-36`, `play-billing-9.1.0`, `16kb-page-size`, `device-and-network-abuse`, `aab-size`
+
+### Summary
+Khi tải file `.aab` lên Google Play Console, hệ thống kiểm duyệt tự động kiểm tra 5 tiêu chí bắt buộc:
+1. `Your app currently targets API level 35 and must target at least API level 36`
+2. `Play billing : update bản mới nhất` (`https://developer.android.com/google/play/billing/release-notes`)
+3. `Dung lượng file abb <500 mb`
+4. `Your app does not support 16 KB memory page sizes`
+5. `We don’t allow apps with any code that could put a user, a user’s data, or a device at risk... violation of Device and Network Abuse policy.`
+
+### Root cause
+1. **API Level < 36**: Cấu hình `compileSdk` hoặc `targetSdk` thấp hơn 36.
+2. **Play Billing cũ**: Dùng `com.android.billingclient:billing-ktx:6.1.0` thay vì bản mới nhất `9.1.0`.
+3. **16 KB Memory Page Sizes**: Dùng AGP `< 8.5.1` (`8.2.2` sinh `BundleConfig.pb` với `bundletool 1.15.2` chưa gắn cờ `PAGE_ALIGNMENT_16K`) hoặc chứa thư viện native `.so` 4KB (như `libil2cpp.so` của Unity cũ hoặc `security-crypto` alpha).
+4. **Device and Network Abuse Policy**:
+   - File `network_security_config.xml` cho phép `cleartextTrafficPermitted="true"` và liệt kê IP LAN (`192.168.1.18`, `127.0.0.1`) trong bản Release.
+   - `NextAiApiClient.kt` tự động gọi HTTP không mã hóa tới IP LAN trong bản Release.
+   - `HmacIntegrityVerifier` nhúng cứng khóa bí mật dạng chuỗi trong `SecretKeySpec`.
+
+### Resolution / Mitigation
+1. **Target API 36 & Phiên bản V 11 (2.1)**: Đặt `compileSdk = 36`, `targetSdk = 36`, `versionCode = 11`, `versionName = "2.1"`.
+2. **Play Billing `9.1.0`**: Nâng cấp `com.android.billingclient:billing:9.1.0` & `billing-ktx:9.1.0`, triển khai `PlayBillingManager.kt` với `PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()`.
+3. **Dung lượng AAB < 500 MB**: Bật `isMinifyEnabled = true`, `isShrinkResources = true` (R8), dung lượng `.aab` đạt `~27.2 MB` (`<< 500 MB`).
+4. **Hỗ trợ 16 KB Memory Page Sizes**: Nâng cấp **AGP lên `8.7.3`** + **Kotlin `2.1.0`**, bật `packaging { jniLibs { useLegacyPackaging = false } }`, loại bỏ hoàn toàn các file `.so` 4KB và sinh `BundleConfig.pb` chuẩn `PAGE_ALIGNMENT_16K`.
+5. **Tuân thủ Device & Network Abuse Policy**:
+   - Khóa `cleartextTrafficPermitted="false"` trong `network_security_config.xml`.
+   - Loại bỏ toàn bộ lệnh quét cổng/IP nội bộ khỏi `NextAiApiClient.kt`.
+   - Chuyển khóa HMAC-SHA256 vào phần cứng **AndroidKeyStore (`KeyProperties.KEY_ALGORITHM_HMAC_SHA256`)** trong `SecurePlayerRepository.kt` (0 hardcoded secret keys).
+   - Loại bỏ các log debug qua R8 (`proguard-rules.pro`).
+6. **Xử lý lệch khóa Upload Key (`SHA1: 63:30:16:C0...` vs `16:D4:C2:F6...`)**: Xuất file chứng chỉ chuẩn RFC `info/upload_certificate.pem` (`Stickfight_upload_certificate.pem`) để thực hiện **Request upload key reset** trên Google Play Console.
+
+### Verification
+- **Test/command**: `.\gradlew.bat testDebugUnitTest assembleRelease bundleRelease`
+- **Result**: `BUILD SUCCESSFUL` (`app-release.aab` ~29.94 MB, AGP 8.7.3, API 36, Play Billing 9.1.0, 16KB Page Aligned).
+
+---
+
+## ERR-20261104-006 — Giao diện bị "lem nhem" do chưa áp dụng 100% cây phân cấp nhị phân Unity (`level0`, `level1`, `resources.assets`), 9-Slice và `m_Color`
+
+- **Status**: `RESOLVED`
+- **Severity**: `S1 HIGH`
+- **Component/Module**: `CONVERT/apps/android/app/src/main/res/`, `NextAiPunchApp.kt`, `CONVERT/apps/web/index.html`
+- **Environment**: Android Jetpack Compose & HTML5 Canvas (`1080×1920` / `360×640dp`)
+- **Version/Commit**: `v2.1 (versionCode 11)`
+- **First seen**: `2026-11-04`
+- **Last seen**: `2026-11-04`
+- **Resolved at**: `2026-11-04`
+- **Owner/Agent**: `Agent 1 - ARCHITECT`, `Agent 3 - FRONTEND`, `Agent 11 - DESIGNER`
+- **Recurrence count**: `1`
+- **Tags**: `unity-ui-hierarchy`, `nine-slice`, `xml-design-spec`, `color-tint`
+
+### Summary
+Khi dựng lại UI từ bộ sprite trích xuất mà chưa đối chiếu từng node `GameObject` + `RectTransform` + `Image.m_Color` + `m_Border` 9-slice trong `level0`, `level1` và `resources.assets`, một số thành phần bị hiển thị sai lệch ("lem nhem"):
+1. `CountingBar`: Chồng nhầm `ui_Glass.png` phía sau `ui_Score-Bar.png` và dùng chữ trắng viền đen thay vì chữ đen `#FF000000` không viền.
+2. `ScrollSelectionInButton`: Vẽ nền trắng đục và kéo giãn méo ảnh tròn `Circle_512_sa1_116.png` thay vì vẽ 9-slice `border=[255,255,255,255]` phủ màu đen bán trong suốt `#50000000`.
+3. `HandIcon`: Dùng nhầm `ui_Hand.png` (bàn tay cầm trái tim của `ThanksPanel`) thay vì `ui_Hand_1.png`.
+4. `ShopPopup`: Dùng `ContentScale.Crop` cắt mất viền 3D có sẵn của `1.png..10.png` (`566×436`), thiếu khung chọn `ui_Slot-Frame.png` và thiếu `LowerBlurBar` (`Yeah.png` phủ màu `#D5347BC2`).
+5. `FeatureUnlockPanel`: Để `Bg-Glow.png` và `Line-Color.png` màu trắng nguyên bản thay vì phủ màu xanh dương `#FF69D6FC` trên nền tối `#E6000000`.
+
+### Resolution / Mitigation
+1. Giải nén và trích xuất 100% cây UI từ `level0`, `level1`, `resources.assets`.
+2. Chuẩn hóa toàn bộ 36 mã màu ARGB vào [`res/values/colors.xml`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/values/colors.xml), kích thước `dp`/`sp` vào [`res/values/dimens.xml`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/values/dimens.xml), chuỗi văn bản vào [`res/values/strings.xml`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/values/strings.xml), 11 layout vào [`res/layout/`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/layout/) và đặc tả tổng thể vào [`res/xml/ui_design_spec.xml`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/xml/ui_design_spec.xml).
+3. Xây dựng [`UiDesignSpecParser.kt`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/ui/UiDesignSpecParser.kt) và hàm vẽ 9-slice `NineSliceSpriteImage` trong [`NextAiPunchApp.kt`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/ui/NextAiPunchApp.kt), đồng bộ 100% sang Web [`CONVERT/apps/web/index.html`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/web/index.html).
+
+---
+
+## ERR-20261104-007 — Lỗi đầy ổ đĩa `C:` (`There is not enough space on the disk`) khi chạy Gradle Daemon
+
+- **Status**: `RESOLVED`
+- **Severity**: `S2 MEDIUM`
+- **Component/Module**: `CONVERT/apps/android/gradle.properties`
+- **Environment**: Windows 10 (Ổ `C:` còn `0.01 GB`, ổ `E:` còn `374.16 GB`)
+- **Resolved at**: `2026-11-04`
+- **Owner/Agent**: `Agent 10 - DEVOPS`
+
+### Root cause
+Mặc định Gradle lưu cache tại `C:\Users\ADMIN\.gradle` và thư mục tạm tại `C:\Users\ADMIN\AppData\Local\Temp`, làm tràn ổ `C:`.
+
+### Resolution / Mitigation
+Đặt biến môi trường `$env:GRADLE_USER_HOME = "E:\Decompiler\GAME\of2\com.gtsy.annoying.punch.game -100M\.gradle-home"` và `$env:TEMP = $env:TMP = "E:\Decompiler\GAME\of2\com.gtsy.annoying.punch.game -100M\.gradle-tmp"`, đồng thời tắt `android.enableJetifier=false` trong `gradle.properties`.
+
+

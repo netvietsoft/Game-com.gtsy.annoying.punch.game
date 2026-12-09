@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 5: LevelCompleteCanvas -> LevelCompleteUi + succesIcon -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/level_complete_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/unity_level_complete_overlay">
+
+    <ImageView
+        android:id="@+id/complete_banner"
+        android:layout_width="@dimen/complete_banner_w"
+        android:layout_height="@dimen/complete_banner_h"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="88dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/ui_Level_Complete.png" />
+
+    <ImageView
+        android:id="@+id/complete_success_icon"
+        android:layout_width="@dimen/complete_success_w"
+        android:layout_height="@dimen/complete_success_h"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="196dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/ui_SUCCESS.png" />
+
+    <ImageView
+        android:id="@+id/complete_next_btn"
+        android:layout_width="@dimen/complete_next_btn_w"
+        android:layout_height="@dimen/complete_next_btn_h"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="116dp"
+        android:scaleType="fitCenter"
+        android:tag="sprites/ui_BTN.png" />
+</FrameLayout>

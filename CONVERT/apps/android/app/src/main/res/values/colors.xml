@@ -1,5 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- =================================================================== -->
+    <!-- 1. EXACT UNITY ORIGINAL UI COLORS (EXTRACTED FROM LEVEL0 / LEVEL1)  -->
+    <!-- Designer chỉ cần đổi mã màu tại đây để áp dụng toàn bộ giao diện     -->
+    <!-- =================================================================== -->
+
+    <!-- Screen Backdrop Overlays -->
+    <color name="unity_ads_break_overlay">#C9000000</color>
+    <color name="unity_splash_age_overlay">#D2000000</color>
+    <color name="unity_noad_overlay">#59000000</color>
+    <color name="unity_level_complete_overlay">#9F000000</color>
+    <color name="unity_settings_overlay">#AA000000</color>
+    <color name="unity_dropdown_modal_overlay">#C0000000</color>
+    <color name="unity_rate_overlay">#9A000000</color>
+    <color name="unity_feature_unlock_overlay">#E6000000</color>
+
+    <!-- Gameplay HUD & Left Weapon ScrollView (OptionsCanvas) -->
+    <color name="unity_hud_level_text">#FFFFFFFF</color>
+    <color name="unity_hud_level_outline">#FF000000</color>
+    <color name="unity_hud_kill_counter_text">#FF000000</color>
+    <color name="unity_hud_help_prompt_text">#FFFFFFFF</color>
+    <color name="unity_weapon_bar_pill_bg">#50000000</color>
+    <color name="unity_weapon_slot_outline">#FF000000</color>
+    <color name="unity_weapon_slot_bg">#ACFFFFFF</color>
+    <color name="unity_weapon_slot_selected_bg">#FFFFE066</color>
+    <color name="unity_weapon_slot_locked_overlay">#572E2828</color>
+    <color name="unity_weapon_slot_lvl_text">#FF073544</color>
+
+    <!-- TargetCanvas Crosshair Tints -->
+    <color name="unity_crosshair_normal_tint">#D4FFFFFF</color>
+    <color name="unity_crosshair_whip_tint">#FF89581A</color>
+    <color name="unity_crosshair_spider_tint">#74FFFFFF</color>
+
+    <!-- ShopPopup (SelectionCanvasWithSkins) -->
+    <color name="unity_shop_viewport_mask">#4EFFFFFF</color>
+    <color name="unity_shop_unlock_lvl_text">#FFFFFFFF</color>
+    <color name="unity_shop_lower_blur_tint">#D5347BC2</color>
+
+    <!-- SettingsPopUp & Target Dropdown -->
+    <color name="unity_settings_row_label">#FF3E7DA6</color>
+    <color name="unity_dropdown_selected_text">#FF4281A9</color>
+    <color name="unity_dropdown_radio_label">#FF2E78AD</color>
+    <color name="unity_dropdown_item_bg_tint">#FFFDFDFD</color>
+    <color name="unity_dropdown_check_tint">#FFE5F1FF</color>
+    <color name="unity_dropdown_scrollbar_track">#FF8AD7F4</color>
+    <color name="unity_dropdown_scrollbar_handle">#FF33ADCF</color>
+
+    <!-- FeatureUnlockPanel (resources.assets) -->
+    <color name="unity_unlock_bg_glow_tint">#FF69D6FC</color>
+    <color name="unity_unlock_line_color_tint">#FF69D6FC</color>
+    <color name="unity_unlock_counter_text">#FFFFFFFF</color>
+
+    <!-- RateUsCanvas (RatePopup & ThanksPanel) -->
+    <color name="unity_rate_title_text">#FF329EFF</color>
+    <color name="unity_rate_subtitle_text">#FF444444</color>
+    <color name="unity_thanks_container_tint">#FFDBFFFF</color>
+    <color name="unity_thanks_title_text">#FF2FA0FF</color>
+    <color name="unity_thanks_subtitle_text">#FF404040</color>
+
+    <!-- 3D Room Default Environment Fallback Colors -->
+    <color name="unity_room_sky_top">#FF5BC0EB</color>
+    <color name="unity_room_sky_bottom">#FF2980B9</color>
+    <color name="unity_room_floor_top">#FF7DD3FC</color>
+    <color name="unity_room_floor_bottom">#FF0284C7</color>
+    <color name="unity_speech_bubble_text">#FF0F172A</color>
+
+    <!-- =================================================================== -->
+    <!-- 2. NEXTAI BRAND & THEME PALETTE                                     -->
+    <!-- =================================================================== -->
     <color name="nextai_primary">#FFF43F5E</color>
     <color name="nextai_secondary">#FFFACC15</color>
     <color name="nextai_bg_dark">#FF18101C</color>

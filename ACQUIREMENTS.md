@@ -8,6 +8,8 @@
 | `ACQ-20261025-002` | `STANDARD` | `ARCHITECTURE` | `Build / Gradle Cache` | Cố định cấu hình Gradle 8.9 + AGP 8.2.2 + Kotlin 1.9.22 + JDK 17 cục bộ giúp biên dịch APK offline/nhanh 100% không phụ thuộc biến môi trường ngoài | `2026-10-25` | `Agent 10 - DEVOPS` |
 | `ACQ-20261025-003` | `VALIDATED` | `SECURITY` | `Monetization & Storage` | Kiến trúc `EncryptedSharedPreferences` + chữ ký HMAC-SHA256 cho IAP/Coins/Gems kết hợp Google Official Test Ad Unit IDs | `2026-10-25` | `Agent 5 & Agent 9` |
 | `ACQ-20261025-004` | `STANDARD` | `PROCESS` | `Adversary Audit (Agent 13)` | Quy trình đối chiếu bảng symbol `global-metadata.dat` (`Zain.DuckPunch`) sang kiến trúc đích `global.nextai.punchgame` với truy vết 2 chiều | `2026-10-25` | `Agent 13` |
+| `ACQ-20261027-005` | `STANDARD` | `DEVOPS` | `Google Play Console AAB Standard` | Bộ tiêu chuẩn bắt buộc khi đóng gói AAB lên Google Play: Target API 36, Play Billing 9.1.0, AGP 8.7.3 (16KB Page Size `PAGE_ALIGNMENT_16K`), AAB < 500MB, Zero Device & Network Abuse | `2026-10-27` | `Agent 5, 9, 10` |
+| `ACQ-20261104-006` | `STANDARD` | `ARCHITECTURE` | `UI / XML & 9-Slice Redesign Spec` | Hệ thống giao diện gốc 1:1 Unity điều khiển 100% bằng XML (`colors.xml`, `dimens.xml`, `strings.xml`, `res/layout/*.xml`, `ui_design_spec.xml`) giúp Designer Redesign chỉ bằng cách thay ảnh PNG hoặc sửa XML | `2026-11-04` | `Agent 1, 3, 11` |
 
 ---
 
@@ -250,3 +252,60 @@ Không có rủi ro; tăng độ chính xác Parity lên 100%.
 | Time | Agent | Change |
 |---|---|---|
 | `2026-10-25` | `Agent 13` | Phê duyệt `STANDARD` |
+
+---
+
+## ACQ-20261027-005 — Bộ 5 Tiêu chuẩn Bắt buộc khi Xuất bản Android App Bundle (`.aab`) lên Google Play Console
+
+- **Status**: `STANDARD`
+- **Category**: `DEVOPS`
+- **Component/Module**: `CONVERT/apps/android/`
+- **Created at**: `2026-10-27`
+- **Updated at**: `2026-10-27`
+- **Owner/Agent**: `Agent 5 - PAYMENT`, `Agent 9 - SECURITY`, `Agent 10 - DEVOPS`
+- **Tags**: `google-play-console`, `api-36`, `play-billing-9.1.0`, `16kb-page-alignment`, `device-network-abuse`
+- **Supersedes**: `ACQ-20261025-002`
+
+### Context / Problem
+Mọi bản build `.aab` tải lên Google Play Console đều phải vượt qua 5 cổng kiểm duyệt tự động:
+1. Target API Level >= 36 (`compileSdk = 36`, `targetSdk = 36`).
+2. Google Play Billing Library bản mới nhất (`com.android.billingclient:billing-ktx:9.1.0`).
+3. Dung lượng file `.aab` < 500 MB.
+4. Hỗ trợ kích thước trang bộ nhớ **16 KB Memory Page Sizes** trên Android 15/16 (`AGP >= 8.5.1`, `useLegacyPackaging = false`, `BundleConfig.pb` có `PAGE_ALIGNMENT_16K`, không chứa file `.so` 4KB).
+5. Tuân thủ tuyệt đối chính sách **Device and Network Abuse** (0% Cleartext HTTP trong bản Release, không quét IP LAN nội bộ, không hardcode khóa bí mật dạng chuỗi trong `SecretKeySpec`, bật R8 Minify & Shrink Resources).
+
+### Application checklist
+- [x] `compileSdk = 36` và `targetSdk = 36` trong `app/build.gradle.kts`.
+- [x] `com.android.billingclient:billing:9.1.0` và `billing-ktx:9.1.0` kèm `PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()`.
+- [x] Nâng cấp `com.android.application` lên `8.7.3` và `org.jetbrains.kotlin.android` + `org.jetbrains.kotlin.plugin.compose` lên `2.1.0`.
+- [x] Bật `packaging { jniLibs { useLegacyPackaging = false } }` để `bundletool` ghi cờ `PAGE_ALIGNMENT_16K` vào `BundleConfig.pb`.
+- [x] Bật `isMinifyEnabled = true` và `isShrinkResources = true` giữ dung lượng `.aab` ~29.94 MB (`< 500 MB`).
+- [x] Đặt `cleartextTrafficPermitted="false"` trong `network_security_config.xml` và lưu khóa HMAC-SHA256 trong `AndroidKeyStore`.
+
+---
+
+## ACQ-20261104-006 — Kiến trúc Giao diện Gốc 1:1 Unity Điều khiển 100% bằng XML & 9-Slice phục vụ Designer Redesign
+
+- **Status**: `STANDARD`
+- **Category**: `ARCHITECTURE`
+- **Component/Module**: `CONVERT/apps/android/app/src/main/res/`, `CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/ui/`, `CONVERT/apps/web/`
+- **Created at**: `2026-11-04`
+- **Updated at**: `2026-11-04`
+- **Owner/Agent**: `Agent 1 - ARCHITECT`, `Agent 3 - FRONTEND`, `Agent 11 - DESIGNER`
+- **Tags**: `xml-driven-ui`, `nine-slice`, `unity-scene-hierarchy`, `designer-redesign-handoff`
+
+### Context / Problem
+Để Designer có thể thiết kế lại (Redesign / Reskin) toàn bộ game một cách nhanh chóng và chính xác mà không cần sửa mã nguồn Kotlin/JS hay gặp lỗi hiển thị "lem nhem", giao diện gốc phải khớp 100% cây phân cấp nhị phân của Unity (`level0`, `level1`, `resources.assets`) và tách toàn bộ màu sắc, kích thước, chuỗi văn bản, 9-slice border và danh mục asset ra các file XML tiêu chuẩn.
+
+### Distilled knowledge
+1. Trích xuất trực tiếp từ binary Unity (`level0`, `level1`, `resources.assets`) toàn bộ `GameObject`, `RectTransform` (`m_AnchoredPosition`, `m_SizeDelta`, `m_AnchorMin`, `m_AnchorMax`), `Image` (`m_Sprite`, `m_Color`, `m_Type`, `m_Border`), `TextMeshProUGUI` (`m_text`, `m_fontColor`, `m_fontSize`) và `GridLayoutGroup` (`m_CellSize`, `m_Spacing`).
+2. Quy đổi hệ tọa độ tham chiếu Unity `1080×1920px` theo tỷ lệ `1:3` sang `360×640dp` trong [`res/values/dimens.xml`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/values/dimens.xml), lưu toàn bộ 36 mã màu ARGB vào [`res/values/colors.xml`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/values/colors.xml), lưu chuỗi văn bản vào [`res/values/strings.xml`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/values/strings.xml), tạo 11 file Layout XML trong [`res/layout/`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/layout/) và đặc tả tổng thể [`res/xml/ui_design_spec.xml`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/res/xml/ui_design_spec.xml).
+3. Triển khai bộ đọc [`UiDesignSpecParser.kt`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/ui/UiDesignSpecParser.kt) và hàm vẽ 9-patch `NineSliceSpriteImage` + `BlendMode.Modulate` trong [`NextAiPunchApp.kt`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/android/app/src/main/java/global/nextai/punchgame/ui/NextAiPunchApp.kt), đồng thời nạp `assets/data/ui_design_spec.xml` bằng `DOMParser` trên Web [`CONVERT/apps/web/index.html`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/apps/web/index.html).
+
+### Application checklist
+- [x] 36 mã màu ARGB gốc trong `res/values/colors.xml`.
+- [x] Kích thước & tọa độ chuẩn `1:3` (`360×640dp`) trong `res/values/dimens.xml`.
+- [x] 11 file Layout XML trong `res/layout/` cho Android Studio Design Editor.
+- [x] Đặc tả `ui_design_spec.xml` đồng bộ giữa Android và Web kèm tài liệu [`CONVERT/DESIGNER_REDESIGN_GUIDE.md`](file:///E:/Decompiler/GAME/of2/com.gtsy.annoying.punch.game%20-100M/CONVERT/DESIGNER_REDESIGN_GUIDE.md).
+
+

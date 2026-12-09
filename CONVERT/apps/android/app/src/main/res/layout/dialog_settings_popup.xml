@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 4: OptionsCanvas -> SettingsPopUp (Frame-Base.png 874x991 -> 291x330dp) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_popup_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/unity_settings_overlay">
+
+    <FrameLayout
+        android:id="@+id/settings_frame_container"
+        android:layout_width="@dimen/settings_frame_w"
+        android:layout_height="@dimen/settings_frame_h"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/settings_frame_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Frame-Base.png" />
+
+        <ImageView
+            android:id="@+id/settings_header"
+            android:layout_width="@dimen/settings_header_w"
+            android:layout_height="@dimen/settings_header_h"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="11dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Settings.png" />
+
+        <ImageView
+            android:id="@+id/settings_slot1"
+            android:layout_width="@dimen/settings_slot1_w"
+            android:layout_height="@dimen/settings_slot1_h"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="46dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Slot-1.png" />
+
+        <ImageView
+            android:id="@+id/settings_slot_other"
+            android:layout_width="@dimen/settings_slot_other_w"
+            android:layout_height="@dimen/settings_slot_other_h"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="126dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Slot.png" />
+
+        <ImageView
+            android:id="@+id/settings_privacy_policy"
+            android:layout_width="@dimen/settings_pp_w"
+            android:layout_height="@dimen/settings_pp_h"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/Privacy_Policy.png" />
+    </FrameLayout>
+</FrameLayout>

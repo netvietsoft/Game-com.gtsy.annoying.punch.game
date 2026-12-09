@@ -2,1780 +2,3528 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextAI Punch Game Hub — 100% Authentic Extracted Assets Edition (v2.1.2)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Annoying Punch Game — Original 1:1 Unity UI Reconstruction (1080x1920)</title>
   <style>
     @font-face {
       font-family: 'TruenoRoundBd';
-      src: url('assets/fonts/TruenoRoundBd.otf') format('opentype');
+      src: url('/assets/fonts/TruenoRoundBd.otf') format('opentype');
       font-weight: bold;
       font-style: normal;
     }
     @font-face {
       font-family: 'LiberationSans';
-      src: url('assets/fonts/LiberationSans.ttf') format('truetype');
+      src: url('/assets/fonts/LiberationSans.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
     }
+
     :root {
-      --bg: #18101c;
-      --surface: #2b1b33;
-      --surface-elevated: #382342;
-      --primary: #f43f5e;
-      --secondary: #facc15;
-      --text: #f8fafc;
-      --muted: #c084fc;
-      --success: #22c55e;
-      --cyan: #38bdf8;
+      --unity-white: #FFFFFF;
+      --unity-black: #000000;
+      --unity-weapon-bar-bg: rgba(0, 0, 0, 0.314);
+      --unity-weapon-slot-outline: #000000;
+      --unity-weapon-slot-outline-selected: #FACC15;
+      --unity-weapon-slot-bg: rgba(255, 255, 255, 0.675);
+      --unity-weapon-locked-overlay: rgba(46, 40, 40, 0.341);
+      --unity-weapon-locked-lvl-text: #073544;
+      --unity-kill-counter-text: #000000;
+      --unity-settings-backdrop: rgba(0, 0, 0, 0.388);
+      --unity-settings-row-text: #3E7DA6;
+      --unity-settings-dropdown-text: #066FB4;
+      --unity-settings-pronoun-text: #FFFFFF;
+      --unity-settings-option-text: #03609F;
+      --unity-shop-lower-blur-tint: rgba(52, 123, 194, 0.835);
+      --unity-shop-bar-lvl-text: #073544;
+      --unity-shop-skin-lvl-text: #F0DF13;
+      --unity-level-complete-backdrop: rgba(0, 0, 0, 0.902);
+      --unity-feature-unlock-backdrop: rgba(0, 0, 0, 0.902);
+      --unity-feature-unlock-cyan-glow: #69D6FC;
+      --unity-rate-us-backdrop: rgba(0, 0, 0, 0.784);
+      --unity-rate-later-btn-tint: #FD5951;
+      --unity-rate-later-text: #FFF29A;
+      --unity-thanks-header-tint: #FFAE00;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'TruenoRoundBd', 'Segoe UI', system-ui, -apple-system, sans-serif;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
-    body {
-      background: radial-gradient(circle at top, #2b1b33 0%, #18101c 65%, #0f0913 100%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px;
-    }
-    .app-shell {
+
+    html, body {
       width: 100%;
-      max-width: 1120px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: linear-gradient(135deg, rgba(43,27,51,0.95), rgba(24,16,28,0.95));
-      padding: 12px 18px;
-      border-radius: 18px;
-      border: 2px solid rgba(192,132,252,0.35);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: var(--primary);
+      height: 100%;
+      overflow: hidden;
+      background: #07090e;
+      font-family: 'TruenoRoundBd', 'LiberationSans', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    /* Outer wrapper scales the exact 1080x1920 Unity reference canvas to fit any screen */
+    #viewport-wrapper {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: center center;
       overflow: hidden;
-      border: 2px solid var(--secondary);
-      box-shadow: 0 4px 12px rgba(244,63,94,0.4);
+      background: #000;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
     }
-    .brand-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .currency-pills {
+
+    /* Floating mini debug switcher at top-right corner outside/subtle so user can jump between any of the 7 original screens */
+    #debug-screen-bar {
+      position: fixed;
+      right: 12px;
+      top: 12px;
+      z-index: 99999;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .pill {
-      background: rgba(18, 11, 22, 0.9);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-      border: 1px solid rgba(255,255,255,0.15);
-      display: inline-flex;
-      align-items: center;
+      flex-direction: column;
       gap: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 8px;
+      backdrop-filter: blur(8px);
     }
-    .pill img {
-      width: 20px;
-      height: 20px;
-      object-fit: contain;
+    #debug-screen-bar .dbg-title {
+      color: #38bdf8;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      text-align: center;
+      margin-bottom: 2px;
     }
-    .pill.gold { color: var(--secondary); border-color: rgba(250,204,21,0.4); }
-    .pill.cyan { color: var(--cyan); border-color: rgba(56,189,248,0.4); }
-    .pill.green { color: var(--success); border-color: rgba(34,197,94,0.4); }
-    .audio-toggles {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .icon-btn {
-      background: var(--surface-elevated);
-      border: 1px solid rgba(192,132,252,0.4);
-      border-radius: 10px;
+    #debug-screen-bar button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
       padding: 5px 10px;
-      color: var(--text);
+      font-family: 'TruenoRoundBd', sans-serif;
+      font-size: 11px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      transition: transform 0.12s, background 0.12s;
+      text-align: left;
+      transition: transform 0.1s, background 0.15s;
     }
-    .icon-btn:hover { transform: scale(1.05); }
-    .icon-btn.active { background: var(--primary); border-color: var(--secondary); }
-    .icon-btn img { width: 20px; height: 20px; object-fit: contain; }
+    #debug-screen-bar button:hover,
+    #debug-screen-bar button.active {
+      background: #0284c7;
+      border-color: #7dd3fc;
+    }
 
-    /* Mode Switcher */
-    .mode-switcher {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
+    .unity-canvas-layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
     }
-    .mode-btn {
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: var(--surface);
-      color: var(--text);
-      border: 2px solid rgba(192,132,252,0.25);
+    .unity-canvas-layer.interactive {
+      pointer-events: auto;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    .u-btn {
       cursor: pointer;
-      transition: 0.15s;
+      pointer-events: auto;
+      transition: transform 0.08s ease;
+    }
+    .u-btn:active {
+      transform: scale(0.93);
+    }
+
+    /*Stroke text helper matching Unity TextMeshPro / Outline*/
+    .u-stroke-text {
+      color: #ffffff;
+      font-family: 'TruenoRoundBd', sans-serif;
+      text-shadow:
+        -3px -3px 0 #000,
+         3px -3px 0 #000,
+        -3px  3px 0 #000,
+         3px  3px 0 #000,
+         0px  5px 0 #000;
+    }
+
+    /* =========================================================================
+       1. _Splash.unity -> Splash Canvas + NeutralAgeScreen (ShapeFiller)
+       ========================================================================= */
+    #splash-canvas {
+      z-index: 90;
+      background: url('/assets/sprites/BG.png') center/cover no-repeat;
+    }
+    /* logo: pos(0, 14) size(792x531) aMin(0.5, 0.5) => left: 540-396=144, top: 960-14-265.5=680.5 */
+    #splash-logo {
+      position: absolute;
+      left: 144px;
+      top: 680px;
+      width: 792px;
+      height: 531px;
+      object-fit: contain;
+      z-index: 2;
+      animation: splashLogoPulse 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes splashLogoPulse {
+      0% { transform: scale(0.96); filter: drop-shadow(0 8px 18px rgba(0,0,0,0.4)); }
+      100% { transform: scale(1.04); filter: drop-shadow(0 14px 32px rgba(250,204,21,0.55)); }
+    }
+    /* mundi: pos(0, 14) size(290x403) aMin(0.5, 0.5) => left: 540-145=395, top: 960-14-201.5=744.5 */
+    #splash-mundi {
+      position: absolute;
+      left: 395px;
+      top: 744px;
+      width: 290px;
+      height: 403px;
+      object-fit: contain;
+      z-index: 3;
+      animation: mundiBob 1.1s cubic-bezier(0.36, 0, 0.64, 1) infinite alternate;
+    }
+    @keyframes mundiBob {
+      0% { transform: translateY(6px) rotate(-6deg) scale(0.97); }
+      100% { transform: translateY(-16px) rotate(6deg) scale(1.05); }
+    }
+    #splash-loading-text {
+      position: absolute;
+      left: 162px;
+      top: 1320px;
+      width: 755px;
+      height: 120px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-align: left;
+      justify-content: center;
+      font-size: 54px;
+      z-index: 4;
     }
-    .mode-btn img {
-      width: 52px;
+
+    /* NeutralAgeScreen (level0) */
+    #neutral-age-screen {
+      z-index: 95;
+      background: #000000;
+    }
+    /* Character: pos(0, 915) size(980x1283) aMin(0.5,0.5) => in ShapeFiller it rises from bottom */
+    #age-character-wrap {
+      position: absolute;
+      left: 50px;
+      top: 40px;
+      width: 980px;
+      height: 1283px;
+      pointer-events: none;
+      opacity: 0.25;
+      animation: ageCharBreathe 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes ageCharBreathe {
+      0% { transform: translateY(8px) scale(0.99); }
+      100% { transform: translateY(-10px) scale(1.02); }
+    }
+    #age-character-body {
+      position: absolute;
+      left: 0;
+      top: 180px;
+      width: 980px;
+      height: 1100px;
+      object-fit: contain;
+    }
+    #age-character-head {
+      position: absolute;
+      left: 345px;
+      top: -10px;
+      width: 290px;
+      height: 403px;
+      object-fit: contain;
+      animation: mundiBob 1.2s ease-in-out infinite alternate;
+    }
+    /* Text: pos(0, 0) size(1014x1093) aMin(0.5, 0.5) => left: 540-507=33, top: 960-546.5=413.5 */
+    #age-text-board {
+      position: absolute;
+      left: 33px;
+      top: 320px;
+      width: 1014px;
+      height: 1093px;
+      animation: popScale 0.45s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+    #age-text-img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+    /* Terms: pos(169, -93) size(170x53) from center of Text (507, 546.5) => left: 507+169-85=591, top: 546.5+93-26.5=613 */
+    #age-terms-btn {
+      position: absolute;
+      left: 591px;
+      top: 613px;
+      width: 170px;
+      height: 53px;
+    }
+    /* PP: pos(71, -164) size(379x59) from center of Text (507, 546.5) => left: 507+71-189.5=388.5, top: 546.5+164-29.5=681 */
+    #age-pp-btn {
+      position: absolute;
+      left: 388px;
+      top: 681px;
+      width: 379px;
+      height: 59px;
+    }
+    /* PlayBtn: pos(0, 585) size(456x196) aMin(0.5, 0.0) => left: 540-228=312, top: 1920-585-98=1237 (placed below board at 1460) */
+    #age-play-btn {
+      position: absolute;
+      left: 312px;
+      top: 1460px;
+      width: 456px;
+      height: 196px;
+      animation: playBtnPulse 0.95s ease-in-out infinite alternate;
+    }
+    @keyframes playBtnPulse {
+      0% { transform: scale(0.96); filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)); }
+      100% { transform: scale(1.06); filter: drop-shadow(0 12px 28px rgba(74,222,128,0.65)); }
+    }
+
+    /* =========================================================================
+       2. MainLevel.unity -> Gameplay Viewport + GameplayCanvas + OptionsCanvas
+       ========================================================================= */
+    #game-room-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
+      cursor: crosshair;
+    }
+
+    /* GameplayCanvas (z-index: 10) */
+    #gameplay-canvas {
+      z-index: 10;
+    }
+    /* levelCount: pos(0, -119) size(378x91) aMin(0.5, 1.0) => left: 540-189=351, top: 119-45.5=73.5 */
+    #level-count-box {
+      position: absolute;
+      left: 351px;
+      top: 73px;
+      width: 378px;
+      height: 91px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    #level-count-text {
+      font-size: 64px;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+    /* CountingBar: pos(-144, -139) size(158x153) aMin(1.0, 1.0) => left: 1080-144-79=857, top: 139-76.5=62.5 */
+    #counting-bar {
+      position: absolute;
+      left: 857px;
+      top: 62px;
+      width: 158px;
+      height: 153px;
+    }
+    #counting-bar-icon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 158px;
+      height: 153px;
+      object-fit: contain;
+    }
+    /* KillCounter: pos(0, 32) size(-32x51) aMin(0.0, 0.0) aMax(1.0, 0.0) => bottom white pill of CountingBar */
+    #kill-counter-text {
+      position: absolute;
+      left: 16px;
+      bottom: 7px;
+      width: 126px;
+      height: 51px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--unity-kill-counter-text);
+      font-family: 'TruenoRoundBd', sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+    }
+
+    /* HelpTextCanvas: pos(0, -548) size(692x156) aMin(0.5, 1.0) => left: 540-346=194, top: 548-78=470 */
+    #help-text-canvas {
+      z-index: 12;
+    }
+    #help-text-prompt {
+      position: absolute;
+      left: 194px;
+      top: 470px;
+      width: 692px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 56px;
+      letter-spacing: 1px;
+      animation: pulsePrompt 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes pulsePrompt {
+      0% { transform: scale(0.95); }
+      100% { transform: scale(1.05); }
+    }
+    /* HandIcon: pos(29, 36) size(117x110) aMin(0.5, 0.5) => ui_Hand_1.png */
+    #tutorial-hand-icon {
+      position: absolute;
+      left: 510px;
+      top: 869px;
+      width: 117px;
+      height: 110px;
+      object-fit: contain;
+      animation: handTapAnim 0.9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes handTapAnim {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-18px, -22px) scale(0.88); }
+    }
+
+    /* TargetCanvas (z-index: 14) */
+    #target-canvas {
+      z-index: 14;
+    }
+    #crosshair-img {
+      position: absolute;
+      left: 440px;
+      top: 720px;
+      width: 200px;
+      height: 200px;
+      transform: translate(-50%, -50%);
+      object-fit: contain;
+      pointer-events: none;
+      transition: width 0.15s, height 0.15s;
+    }
+
+    /* OptionsCanvas (z-index: 20) */
+    #options-canvas {
+      z-index: 20;
+    }
+    /* SettingsBtn: pos(98, -113) size(128x128) aMin(0.0, 1.0) => left: 98-64=34, top: 113-64=49 */
+    #settings-btn {
+      position: absolute;
+      left: 34px;
+      top: 49px;
+      width: 128px;
+      height: 128px;
+    }
+    #settings-btn img.btn-main {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    /* alert (1): pos(-5, -10) size(42x42) aMin(1.0, 1.0) */
+    .btn-alert-badge {
+      position: absolute;
+      right: -16px;
+      top: -11px;
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      animation: badgeBounce 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes badgeBounce {
+      0% { transform: scale(0.92); }
+      100% { transform: scale(1.12); }
+    }
+
+    /* ShopBtn: pos(98, -261) size(128x128) aMin(0.0, 1.0) => left: 98-64=34, top: 261-64=197 */
+    #shop-btn {
+      position: absolute;
+      left: 34px;
+      top: 197px;
+      width: 128px;
+      height: 128px;
+    }
+    #shop-btn img.btn-main {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ScrollBtn: pos(98, -319) size(125x91) aMin(0.0, 1.0) => Circle_512_0 tinted #50000000 */
+    #scroll-toggle-btn {
+      position: absolute;
+      left: 35px;
+      top: 340px;
+      width: 125px;
+      height: 91px;
+      background: var(--unity-weapon-bar-bg);
+      border-radius: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #scroll-toggle-btn img {
+      width: 42px;
+      height: 26px;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    /* ScrollSelectionInButton -> Scroll View: pos(98, -261) size(126x726) aMin(0.0, 1.0)
+       Circle_512_0 9-slice tinted #50000000 */
+    #weapon-scroll-view {
+      position: absolute;
+      left: 35px;
+      top: 340px;
+      width: 126px;
+      height: 726px;
+      background: var(--unity-weapon-bar-bg);
+      border-radius: 63px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 58px 0;
+      pointer-events: auto;
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s;
+      transform-origin: top center;
+    }
+    #weapon-scroll-view.collapsed {
+      transform: scaleY(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #weapon-scroll-viewport {
+      width: 122px;
+      height: 656px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 5px 0 20px 0;
+      scrollbar-width: none;
+    }
+    #weapon-scroll-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ControllerContent 1..9: size(116x112) */
+    .controller-slot {
+      position: relative;
+      width: 116px;
+      height: 112px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    /* Outline: size(122x117) Circle_512_0 tinted #FF000000 */
+    .controller-slot .slot-outline {
+      position: absolute;
+      left: -3px;
+      top: -2.5px;
+      width: 122px;
+      height: 117px;
+      border-radius: 50%;
+      background: var(--unity-weapon-slot-outline);
+    }
+    .controller-slot.active .slot-outline {
+      background: var(--unity-weapon-slot-outline-selected);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+    }
+    /* Bg: size(116x112) Circle_512_0 tinted #ACFFFFFF */
+    .controller-slot .slot-bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 116px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--unity-weapon-slot-bg);
+    }
+    /* contoller: pos(1, 0) size(114x110) */
+    .controller-slot .slot-icon {
+      position: absolute;
+      left: 1px;
+      bottom: 0;
+      width: 114px;
+      height: 110px;
+      object-fit: contain;
+      z-index: 2;
+    }
+    /* LockedBar: size(116x112) tinted #572E2828 + Lock(36x54 at 0,16) + inner_bar(116x28 at bottom) + LvlDescription(#FF073544) */
+    .controller-slot .locked-overlay {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 116px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--unity-weapon-locked-overlay);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .controller-slot .locked-padlock {
+      position: absolute;
+      left: 40px;
+      top: 13px;
+      width: 36px;
+      height: 54px;
+      object-fit: contain;
+    }
+    .controller-slot .locked-inner-bar {
+      position: relative;
+      width: 116px;
+      height: 28px;
+      background: url('/assets/sprites/inner_bar.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--unity-weapon-locked-lvl-text);
+      font-size: 16px;
+      font-weight: 900;
+    }
+    /* Close: pos(0, 54) size(42x26) at bottom of Scroll View */
+    #weapon-scroll-close {
+      position: absolute;
+      bottom: 18px;
+      left: 42px;
+      width: 42px;
+      height: 26px;
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       3. OptionsCanvas -> SettingsPopUp (Frame-Base.png 874x991)
+       ========================================================================= */
+    #settings-popup {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: var(--unity-settings-backdrop);
+      z-index: 50;
+      pointer-events: auto;
+    }
+    /* BG: pos(0, -44) size(874x991) aMin(0.5, 0.5) => left: 540-437=103, top: 960+44-495.5=508.5 */
+    #settings-bg-frame {
+      position: absolute;
+      left: 103px;
+      top: 508px;
+      width: 874px;
+      height: 991px;
+      background: url('/assets/sprites/Frame-Base.png') center/100% 100% no-repeat;
+    }
+    /* Header: pos(0, -68) size(318x75) aMin(0.5, 1.0) => left: 437-159=278, top: 68-37.5=30.5 */
+    #settings-header-img {
+      position: absolute;
+      left: 278px;
+      top: 31px;
+      width: 318px;
+      height: 75px;
+      object-fit: contain;
+    }
+    /* CloseBtn: pos(-52, -51) size(58x58) aMin(1.0, 1.0) with UIMask.png + Close.png(48x48) */
+    #settings-close-btn {
+      position: absolute;
+      right: 23px;
+      top: 22px;
+      width: 58px;
+      height: 58px;
+      background: url('/assets/sprites/UIMask.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #settings-close-btn img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    /* Label selection area: pos(0, 251) size(785x218) aMin(0.5, 0.5) of BG (437, 495.5)
+       => left: 437-392.5=44.5, top: 495.5-251-109=135.5 */
+    #label-selection-area {
+      position: absolute;
+      left: 44px;
+      top: 135px;
+      width: 785px;
+      height: 218px;
+      background: url('/assets/sprites/Slot-1.png') center/100% 100% no-repeat;
+      z-index: 20;
+    }
+    /* aim: pos(-360, 55) size(50x50) */
+    #label-aim-icon {
+      position: absolute;
+      left: 16px;
+      top: 29px;
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+    /* Description: pos(20, 55) size(721x48) => "Who do you want to punch?" */
+    #label-desc-img {
+      position: absolute;
+      left: 72px;
+      top: 30px;
+      width: 690px;
+      height: 48px;
+      object-fit: contain;
+    }
+    /* Text DropDown: pos(12, -38) size(410x100) */
+    #target-dropdown-wrap {
+      position: absolute;
+      left: 199px;
+      top: 97px;
+      width: 410px;
+      height: 100px;
+    }
+    #target-dropdown-back {
+      position: relative;
+      width: 410px;
+      height: 100px;
+      background: url('/assets/sprites/Option-Btn.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #target-dropdown-text {
+      color: var(--unity-settings-dropdown-text);
+      font-size: 36px;
+      padding-left: 34px;
+      padding-right: 42px;
+    }
+    #target-dropdown-arrow {
+      position: absolute;
+      right: 26px;
+      top: 39px;
+      width: 35px;
+      height: 22px;
+      object-fit: contain;
+      transition: transform 0.2s;
+    }
+
+    /* OptionsObject: pos(0, -105) size(418x486) aMin(0.5, 1.0) => opens right below Option-Btn */
+    #target-options-object {
+      position: absolute;
+      left: -4px;
+      top: 102px;
+      width: 418px;
+      height: 486px;
+      background: url('/assets/sprites/DropDown-Base.png') center/100% 100% no-repeat;
+      z-index: 60;
+      padding-top: 112px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+      border-radius: 26px;
+    }
+    /* Radio Pointers inside top cyan strip of DropDown-Base: None(-127,-71), My(0,-71), Your(127,-71) */
+    .pronoun-radio-group {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 418px;
+      height: 110px;
+    }
+    .pronoun-item {
+      position: absolute;
+      top: 10px;
+      width: 110px;
+      height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+    .pronoun-item.p-none { left: 27px; }
+    .pronoun-item.p-my   { left: 154px; }
+    .pronoun-item.p-your { left: 281px; }
+    .pronoun-item .p-label {
+      color: var(--unity-settings-pronoun-text);
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    .pronoun-item .p-circle {
+      position: relative;
+      width: 53px;
+      height: 55px;
+      background: url('/assets/sprites/Pointer-Base.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pronoun-item .p-dot {
+      width: 22px;
+      height: 23px;
+      object-fit: contain;
+    }
+
+    #target-options-list {
+      width: 100%;
+      height: 356px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0 14px 0;
+      scrollbar-width: none;
+    }
+    #target-options-list::-webkit-scrollbar {
+      display: none;
+    }
+    /* TemplateOption: size(349x74) Name-Bar.png + Check.png(37x31) */
+    .target-option-row {
+      position: relative;
+      width: 349px;
+      height: 74px;
+      flex-shrink: 0;
+      background: url('/assets/sprites/Name-Bar.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .target-option-row .opt-check {
+      position: absolute;
+      left: 22px;
+      top: 21px;
+      width: 37px;
+      height: 31px;
+      object-fit: contain;
+    }
+    .target-option-row .opt-label {
+      color: var(--unity-settings-option-text);
+      font-size: 31px;
+    }
+
+    /* Other Settings: pos(0, -122) size(785x480) aMin(0.5, 0.5) of BG (437, 495.5) */
+    #other-settings-slot {
+      position: absolute;
+      left: 44px;
+      top: 377px;
+      width: 785px;
+      height: 480px;
+      background: url('/assets/sprites/Slot.png') center/100% 100% no-repeat;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 18px 46px;
+    }
+    .setting-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 92px;
+    }
+    .setting-row-name {
+      color: var(--unity-settings-row-text);
+      font-size: 42px;
+    }
+    /* Slider: size(188x64), Knob: size(81x81) at x=-53 (off) or x=+53 (on) */
+    .setting-slider {
+      position: relative;
+      width: 188px;
+      height: 64px;
+      cursor: pointer;
+    }
+    .setting-slider .slider-base {
+      width: 188px;
+      height: 64px;
+      object-fit: fill;
+    }
+    .setting-slider .slider-knob {
+      position: absolute;
+      top: -8.5px;
+      width: 81px;
+      height: 81px;
+      transition: left 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .setting-slider.off .slider-knob {
+      left: 0px;
+    }
+    .setting-slider.on .slider-knob {
+      left: 107px;
+    }
+    .setting-slider .knob-bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 81px;
+      height: 81px;
+    }
+    .setting-slider .knob-icon {
+      position: relative;
+      z-index: 2;
+      width: 39px;
+      height: 41px;
+      object-fit: contain;
+    }
+    .setting-slider .knob-icon.text-off {
+      width: 46px;
+      height: 21px;
+    }
+    .setting-slider .knob-icon.text-on {
+      width: 36px;
+      height: 21px;
+    }
+
+    /* PP at bottom of Settings BG: pos(0, -61) size(258x38) aMin(0.5, 0.0) */
+    #settings-pp-link {
+      position: absolute;
+      left: 308px;
+      bottom: 34px;
+      width: 258px;
+      height: 38px;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       4. SelectionCanvasWithSkins -> ShopPopup (Two-Column Weapon & Skin Shop)
+       ========================================================================= */
+    #shop-popup {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: url('/assets/sprites/BG_sa1_39.png') center/cover no-repeat;
+      z-index: 60;
+      pointer-events: auto;
+    }
+    /* BackBtn: pos(80, -80) size(114x92) aMin(0.0, 1.0) => left: 80-57=23, top: 80-46=34 */
+    #shop-back-btn {
+      position: absolute;
+      left: 23px;
+      top: 34px;
+      width: 114px;
+      height: 92px;
+      z-index: 10;
+    }
+    /* Scroll View: pos(0, -126) size(-66x-252) => GridLayoutGroup cellSize=(880,480), spacingY=5, paddingBottom=200 */
+    #shop-scroll-view {
+      position: absolute;
+      left: 33px;
+      top: 150px;
+      width: 1014px;
+      height: 1640px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 6px 0 200px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      scrollbar-width: none;
+    }
+    #shop-scroll-view::-webkit-scrollbar {
+      display: none;
+    }
+    /* Paired Row: Item .. Item (9) -> GridLayoutGroup cellSize=(880, 480) */
+    .shop-paired-row {
+      position: relative;
+      width: 880px;
+      height: 480px;
+      flex-shrink: 0;
+    }
+    /* Left Column: PunchItem-* pos(-157, 0) size(566x436) from center(440, 240) => left: 0, top: 22 */
+    .shop-weapon-card {
+      position: absolute;
+      left: 0;
+      top: 22px;
+      width: 566px;
+      height: 436px;
+      cursor: pointer;
+    }
+    .shop-weapon-card .weapon-scene-img {
+      width: 566px;
+      height: 436px;
+      object-fit: fill;
+    }
+    /* Selected Frame: pos(0, 0) size(566x436) ui_Slot-Frame.png */
+    .shop-weapon-card .weapon-selected-frame {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      width: 578px;
+      height: 448px;
+      object-fit: fill;
+      pointer-events: none;
+      z-index: 3;
+    }
+    /* tick: pos(77, 75) size(94x85) aMin(0,0) => left: 30, bottom: 32 */
+    .shop-weapon-card .weapon-tick {
+      position: absolute;
+      left: 30px;
+      bottom: 32px;
+      width: 94px;
+      height: 85px;
+      object-fit: contain;
+      z-index: 4;
+    }
+    /* Lock: pos(-63, -80) size(88x111) aMin(1,1) => right: 19, top: 24 */
+    .shop-weapon-card .weapon-lock {
+      position: absolute;
+      right: 19px;
+      top: 24px;
+      width: 88px;
+      height: 111px;
+      object-fit: contain;
+      z-index: 4;
+    }
+    /* Bar: pos(5, 54) size(175x74) aMin(0,0) => bottom-left tag ui_Bar.png */
+    .shop-weapon-card .weapon-bar {
+      position: absolute;
+      left: 5px;
+      bottom: 17px;
+      width: 175px;
+      height: 74px;
+      background: url('/assets/sprites/ui_Bar.png') left center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--unity-shop-bar-lvl-text);
+      font-size: 28px;
+      font-weight: 900;
+      z-index: 4;
+      padding-right: 10px;
+    }
+    .shop-weapon-card .weapon-bar img {
+      width: 41px;
+      height: 29px;
+      object-fit: contain;
+    }
+
+    /* Right Column: Skin-* pos(306, 13) size(209x470) from center(440, 240) => left: 641, top: 0 */
+    .shop-skin-card {
+      position: absolute;
+      left: 641px;
+      top: 0;
+      width: 209px;
+      height: 470px;
+      cursor: pointer;
+    }
+    /* slot: pos(0, 30) size(191x94) aMin(0.5, 0.0) => bottom pedestal Character-Base.png */
+    .shop-skin-card .skin-pedestal {
+      position: absolute;
+      left: 9px;
+      bottom: 30px;
+      width: 191px;
+      height: 94px;
+      object-fit: fill;
+      z-index: 1;
+    }
+    /* render: pos(0, 0) size(165x440) centered standing on pedestal */
+    .shop-skin-card .skin-render {
+      position: absolute;
+      left: 22px;
+      bottom: 42px;
+      width: 165px;
+      height: 410px;
+      object-fit: contain;
+      z-index: 2;
+    }
+    /* Lock: pos(0, 45) size(81x111) aMin(0.5, 0.5) */
+    .shop-skin-card .skin-lock {
+      position: absolute;
+      left: 64px;
+      top: 135px;
+      width: 81px;
+      height: 111px;
+      object-fit: contain;
+      z-index: 5;
+    }
+    /* Bar: pos(0, -2) size(203x65) aMin(0.5, 0.0) => Character-Bar.png */
+    .shop-skin-card .skin-bar {
+      position: absolute;
+      left: 3px;
+      bottom: 0;
+      width: 203px;
+      height: 65px;
+      background: url('/assets/sprites/Character-Bar.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      color: var(--unity-shop-skin-lvl-text);
+      font-size: 28px;
+      font-weight: 900;
+    }
+    /* tick (1): pos(24, 21) size(94x85) aMin(1,1) */
+    .shop-skin-card .skin-tick {
+      position: absolute;
+      right: -12px;
+      top: 12px;
+      width: 94px;
+      height: 85px;
+      object-fit: contain;
+      z-index: 6;
+    }
+
+    /* LowerBlurBar: pos(0, 0) size(0x260) aMin(0,0) aMax(1,0) sprite="Yeah.png" color="#D5347BC2" */
+    #shop-lower-blur-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 260px;
+      background: linear-gradient(180deg, rgba(52, 123, 194, 0) 0%, var(--unity-shop-lower-blur-tint) 75%);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* =========================================================================
+       5. LevelCompleteCanvas -> LevelCompleteUi (backdrop #E6000000)
+       ========================================================================= */
+    #level-complete-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: var(--unity-level-complete-backdrop);
+      z-index: 70;
+      pointer-events: auto;
+    }
+    #lc-banner {
+      position: absolute;
+      left: 206px;
+      top: 185px;
+      width: 667px;
+      height: 265px;
+      object-fit: contain;
+      animation: bannerDropBounce 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    @keyframes bannerDropBounce {
+      0% { transform: translateY(-220px) scale(0.4); opacity: 0; }
+      70% { transform: translateY(18px) scale(1.06); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    #lc-star-bar-wrap {
+      position: absolute;
+      left: 78px;
+      top: 525px;
+      width: 923px;
+      height: 181px;
+      background: url('/assets/sprites/ui_Star-Bar.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 38px;
+    }
+    .lc-star-item {
+      width: 117px;
+      height: 116px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(250, 204, 21, 0.8));
+      animation: starPopSpin 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+    }
+    .lc-star-item:nth-child(1) { animation-delay: 0.08s; }
+    .lc-star-item:nth-child(2) { animation-delay: 0.18s; }
+    .lc-star-item:nth-child(3) { animation-delay: 0.28s; }
+    .lc-star-item:nth-child(4) { animation-delay: 0.38s; }
+    .lc-star-item:nth-child(5) { animation-delay: 0.48s; }
+    @keyframes starPopSpin {
+      0% { transform: scale(0) rotate(-140deg); opacity: 0; }
+      75% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    #lc-success-img {
+      position: absolute;
+      left: 245px;
+      top: 793px;
+      width: 590px;
+      height: 148px;
+      object-fit: contain;
+      animation: stampSlam 0.5s cubic-bezier(0.2, 1.45, 0.4, 1) 0.45s backwards;
+    }
+    @keyframes stampSlam {
+      0% { transform: scale(2.4) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    #lc-mundi-preview {
+      position: absolute;
+      left: 395px;
+      top: 990px;
+      width: 290px;
+      height: 360px;
+      object-fit: contain;
+      animation: mundiBob 0.85s ease-in-out infinite alternate;
+    }
+    /* NextBtn: pos(0, 350) size(498x210) aMin(0.5, 0.0) => left: 540-249=291, top: 1920-350-105=1465 */
+    #lc-next-btn {
+      position: absolute;
+      left: 291px;
+      top: 1465px;
+      width: 498px;
+      height: 210px;
+      animation: playBtnPulse 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes popScale {
+      0% { transform: scale(0.2); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* =========================================================================
+       6. FeatureUnlockPanel (resources.assets: dark overlay #E6000000 + cyan glow #FF69D6FC)
+       ========================================================================= */
+    #feature-unlock-panel {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: linear-gradient(var(--unity-feature-unlock-backdrop), var(--unity-feature-unlock-backdrop)), url('/assets/sprites/BG_sa1_39.png') center/cover no-repeat;
+      z-index: 75;
+      pointer-events: auto;
+    }
+    /* BackBtn: pos(62, -82) size(114x92) aMin(0,1) => left: 5, top: 36 */
+    #unlock-back-btn {
+      position: absolute;
+      left: 5px;
+      top: 36px;
+      width: 114px;
+      height: 92px;
+      z-index: 10;
+    }
+    /* Glow: pos(-88, 46) size(996x1027) aMin(0.5, 0.5) tinted #FF69D6FC */
+    #unlock-bg-glow {
+      position: absolute;
+      left: -46px;
+      top: 312px;
+      width: 996px;
+      height: 1027px;
+      object-fit: contain;
+      filter: sepia(1) saturate(6) hue-rotate(155deg) brightness(1.08);
+      opacity: 0.92;
+      animation: spinSlow 10s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg) scale(0.96); }
+      50%  { transform: rotate(180deg) scale(1.06); }
+      to   { transform: rotate(360deg) scale(0.96); }
+    }
+    /* Frame_Rect: pos(0, 190) size(651x835) aMin(0.5, 0.5) => left: 214.5, top: 352.5 */
+    #unlock-frame-rect {
+      position: absolute;
+      left: 214px;
+      top: 352px;
+      width: 651px;
+      height: 835px;
+      z-index: 5;
+      overflow: hidden;
+      border-radius: 42px;
+      animation: popScale 0.45s cubic-bezier(0.2, 1.35, 0.4, 1);
+    }
+    #unlock-weapon-render {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      width: 639px;
+      height: 823px;
+      object-fit: cover;
+      border-radius: 36px;
+    }
+    #unlock-frame-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 651px;
+      height: 835px;
+      object-fit: fill;
+    }
+    /* Line-Color.png tinted #FF69D6FC */
+    #unlock-line-color {
+      position: absolute;
+      left: -3px;
+      top: -3px;
+      width: 657px;
+      height: 841px;
+      object-fit: fill;
+      filter: sepia(1) saturate(6) hue-rotate(155deg) brightness(1.08);
+    }
+    .unlock-shine {
+      position: absolute;
+      width: 150px;
+      height: 920px;
+      object-fit: fill;
+      pointer-events: none;
+      opacity: 0.75;
+      animation: shineSweep 2.4s ease-in-out infinite;
+    }
+    @keyframes shineSweep {
+      0% { transform: translateX(-380px) rotate(24deg); opacity: 0; }
+      35% { opacity: 0.85; }
+      75% { transform: translateX(760px) rotate(24deg); opacity: 0; }
+      100% { transform: translateX(760px) rotate(24deg); opacity: 0; }
+    }
+    /* AdBtn: pos(0, 644) size(525x122) aMin(0.5, 0.0) => left: 277.5, top: 1215 */
+    #unlock-ad-btn {
+      position: absolute;
+      left: 277px;
+      top: 1215px;
+      width: 525px;
+      height: 122px;
+      background: url('/assets/sprites/Unlock-Btn.png') center/100% 100% no-repeat;
+      z-index: 6;
+    }
+    #unlock-ad-count {
+      position: absolute;
+      right: 36px;
+      top: 30px;
+      font-size: 40px;
+    }
+    /* PlayNow: pos(0, 458) size(525x122) aMin(0.5, 0.0) => left: 277.5, top: 1401 */
+    #unlock-play-now-btn {
+      position: absolute;
+      left: 277px;
+      top: 1401px;
+      width: 525px;
+      height: 122px;
+      background: url('/assets/sprites/Play-Now-Btn.png') center/100% 100% no-repeat;
+      z-index: 6;
+    }
+    #unlock-play-count {
+      position: absolute;
+      right: 28px;
+      top: 34px;
+      font-size: 36px;
+    }
+
+    /* =========================================================================
+       7. RateUsCanvas -> RatePopup + ThanksPanel + NoAdPanel (backdrop #C8000000)
+       ========================================================================= */
+    #rate-us-canvas,
+    #thanks-panel,
+    #no-ad-panel {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: var(--unity-rate-us-backdrop);
+      z-index: 80;
+      pointer-events: auto;
+    }
+    /* Container: pos(0, -34) size(923x737) aMin(0.5, 0.5) => left: 78.5, top: 625.5 */
+    .modal-frame-923 {
+      position: absolute;
+      left: 78px;
+      top: 625px;
+      width: 923px;
+      height: 737px;
+      background: url('/assets/sprites/Frame-Base.png') center/100% 100% no-repeat;
+    }
+    #rate-header-img {
+      position: absolute;
+      left: 165px;
+      top: 39px;
+      width: 592px;
+      height: 180px;
+      object-fit: contain;
+    }
+    /* Image: pos(0, -68) size(923x181) Star-Bar */
+    #rate-star-bar {
+      position: absolute;
+      left: 0;
+      top: 346px;
+      width: 923px;
+      height: 181px;
+      background: url('/assets/sprites/ui_Star-Bar.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .rate-star-btn {
+      width: 117px;
+      height: 116px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .rate-star-btn.inactive {
+      filter: grayscale(1) opacity(0.35);
+    }
+    #rate-hand-pointer {
+      position: absolute;
+      right: 88px;
+      top: 454px;
+      width: 106px;
+      height: 104px;
+      object-fit: contain;
+      pointer-events: none;
+      animation: handTapAnim 0.8s ease-in-out infinite alternate;
+    }
+    #rate-submit-btn {
+      position: absolute;
+      left: 151px;
+      bottom: 35px;
+      width: 300px;
+      height: 136px;
+      background: url('/assets/sprites/ui_Okay-Btn.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+    #rate-later-btn {
+      position: absolute;
+      right: 151px;
+      bottom: 35px;
+      width: 300px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+    #rate-later-btn img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 136px;
+      object-fit: fill;
+      filter: sepia(1) saturate(8) hue-rotate(-35deg) brightness(0.95);
+    }
+    #rate-later-btn span {
+      position: relative;
+      z-index: 2;
+      color: var(--unity-rate-later-text);
+    }
+
+    /* ThanksPanel: Header(791x77 tinted #FFAE00), Description(695x156), ico(ui_Hand.png 282x252), Continue(352x122) */
+    #thanks-header {
+      position: absolute;
+      left: 66px;
+      top: 43px;
+      width: 791px;
+      height: 77px;
+      object-fit: contain;
+      filter: sepia(1) saturate(10) hue-rotate(-5deg) brightness(1.05);
+    }
+    #thanks-desc {
+      position: absolute;
+      left: 114px;
+      top: 150px;
+      width: 695px;
+      height: 156px;
+      object-fit: contain;
+    }
+    #thanks-ico {
+      position: absolute;
+      left: 320px;
+      top: 302px;
+      width: 282px;
+      height: 252px;
+      object-fit: contain;
+    }
+    #thanks-continue-btn {
+      position: absolute;
+      left: 285px;
+      bottom: 22px;
+      width: 352px;
+      height: 122px;
+      background: url('/assets/sprites/ui_Okay-Btn.png') center/100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+
+    /* NoAdPanel: Header(0,-70 607x60), Description(0,-182 459x52), ico(0,0 304x263), okBtn(0,93 322x156) */
+    #noad-header {
+      position: absolute;
+      left: 158px;
+      top: 40px;
+      width: 607px;
+      height: 60px;
+      object-fit: contain;
+    }
+    #noad-desc {
+      position: absolute;
+      left: 232px;
+      top: 156px;
+      width: 459px;
       height: 52px;
       object-fit: contain;
-      border-radius: 10px;
-      background: rgba(0,0,0,0.3);
-      padding: 3px;
     }
-    .mode-btn.active {
-      background: linear-gradient(135deg, #f43f5e, #be123c);
-      border-color: var(--secondary);
-      box-shadow: 0 6px 18px rgba(244,63,94,0.35);
-    }
-    .mode-btn small {
-      display: block;
-      font-family: 'LiberationSans', sans-serif;
-      font-size: 11px;
-      opacity: 0.9;
-      margin-top: 3px;
-    }
-
-    .tab-content { display: none; flex-direction: column; gap: 12px; }
-    .tab-content.active { display: flex; }
-
-    /* Arena Layout */
-    .arena-layout {
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: 12px;
-    }
-    @media (max-width: 920px) {
-      .arena-layout { grid-template-columns: 1fr; }
-    }
-    .arena-card {
-      background: var(--surface);
-      padding: 14px;
-      border-radius: 20px;
-      border: 2px solid rgba(244,63,94,0.4);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
-    }
-    .arena-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .hp-bar-wrap {
-      flex: 1;
-      min-width: 220px;
-      background: #120b16;
-      height: 28px;
-      border-radius: 999px;
-      overflow: hidden;
-      position: relative;
-      border: 2px solid rgba(250,204,21,0.5);
-    }
-    .hp-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #f43f5e, #facc15);
-      width: 100%;
-      transition: width 0.15s;
-    }
-    .hp-bar-text {
+    #noad-ico {
       position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      text-shadow: 0 1px 3px #000;
-    }
-
-    .canvas-container {
-      position: relative;
-      width: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid rgba(192,132,252,0.35);
-      background: #140c18;
-    }
-    canvas {
-      width: 100%;
-      height: 500px;
-      display: block;
-      cursor: none;
-    }
-
-    /* Authentic Weapon Toolbar Strip */
-    .quick-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 6px 2px;
-    }
-    .weapon-slot-btn {
-      flex: 0 0 auto;
-      width: 78px;
-      height: 86px;
-      border-radius: 14px;
-      background: url('assets/sprites/Slot-1.png') center/cover no-repeat, var(--bg);
-      border: 2px solid rgba(192,132,252,0.35);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 4px;
-      transition: transform 0.12s, border-color 0.12s;
-      color: var(--text);
-    }
-    .weapon-slot-btn:hover { transform: translateY(-3px); }
-    .weapon-slot-btn.active {
-      border-color: var(--secondary);
-      background-color: var(--primary);
-      box-shadow: 0 0 14px rgba(250,204,21,0.55);
-      transform: scale(1.06);
-    }
-    .weapon-slot-btn img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
-    }
-    .weapon-slot-btn span {
-      font-size: 10px;
-      text-align: center;
-      line-height: 1.1;
-      color: #fff;
-      text-shadow: 0 1px 2px #000;
-    }
-
-    /* Side Inspector Panel */
-    .side-panel {
-      background: var(--surface);
-      padding: 14px;
-      border-radius: 20px;
-      border: 2px solid rgba(192,132,252,0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .preview-box {
-      background: radial-gradient(circle, rgba(244,63,94,0.22) 0%, rgba(18,11,22,0.9) 80%);
-      border-radius: 14px;
-      padding: 10px;
-      border: 1px solid rgba(250,204,21,0.3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-align: center;
-    }
-    .preview-box img.render-card {
-      width: 100%;
-      max-height: 155px;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-    .skin-mini-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-    }
-    .skin-mini-btn {
-      background: var(--bg);
-      border: 2px solid rgba(192,132,252,0.25);
-      border-radius: 10px;
-      padding: 3px;
-      cursor: pointer;
-      height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .skin-mini-btn.active {
-      border-color: var(--secondary);
-      background: rgba(244,63,94,0.35);
-    }
-    .skin-mini-btn img {
-      max-width: 100%;
-      max-height: 44px;
+      left: 309px;
+      top: 237px;
+      width: 304px;
+      height: 263px;
       object-fit: contain;
     }
-
-    /* Grids for Armory, Skins, Levels */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--surface);
-      padding: 14px;
-      border-radius: 18px;
-      border: 2px solid rgba(192,132,252,0.25);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--secondary);
-    }
-    .card.active-card {
-      border-color: var(--secondary);
-      box-shadow: 0 0 18px rgba(244,63,94,0.4);
-    }
-    .card-art {
-      width: 100%;
-      height: 190px;
-      background: radial-gradient(circle, #382342 0%, #18101c 85%);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 8px;
-    }
-    .card-art img.main-art {
-      max-width: 100%;
-      max-height: 174px;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.65));
-    }
-    .card-art img.badge-icon {
+    #noad-ok-btn {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      width: 48px;
-      height: 48px;
+      left: 300px;
+      bottom: 15px;
+      width: 322px;
+      height: 156px;
       object-fit: contain;
-      background: rgba(24,16,28,0.85);
-      border-radius: 10px;
-      padding: 4px;
-      border: 1px solid var(--secondary);
-    }
-    .card h4 { color: var(--secondary); font-size: 16px; }
-    .card p { font-family: 'LiberationSans', sans-serif; font-size: 12px; color: #cbd5e1; line-height: 1.4; }
-    .btn {
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #f43f5e, #e11d48);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 10px rgba(244,63,94,0.35);
-    }
-    .btn.secondary {
-      background: var(--surface-elevated);
-      border: 1px solid var(--muted);
-      box-shadow: none;
-    }
-    .btn img { height: 22px; object-fit: contain; }
-
-    .bottom-nav {
-      display: flex;
-      gap: 8px;
-      background: rgba(43,27,51,0.96);
-      padding: 10px;
-      border-radius: 18px;
-      border: 2px solid rgba(192,132,252,0.35);
-      position: sticky;
-      bottom: 8px;
-      z-index: 20;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      flex: 1;
-      min-width: 130px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--text);
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .nav-btn img { width: 22px; height: 22px; object-fit: contain; }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #f43f5e, #be123c);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(244,63,94,0.4);
-    }
-    .ad-banner {
-      width: 100%;
-      text-align: center;
-      padding: 8px;
-      background: #120b16;
-      border-radius: 10px;
-      font-size: 11px;
-      color: var(--secondary);
-      border: 1px dashed rgba(250,204,21,0.4);
-      font-family: 'LiberationSans', sans-serif;
-    }
-    select.level-select {
-      background: var(--bg);
-      color: var(--secondary);
-      border: 1px solid var(--muted);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header with Real Extracted Icons & Audio Toggles -->
-    <header class="top-bar">
-      <div class="brand-row">
-        <div class="brand-icon">
-          <img src="assets/icons/app_icon.png" alt="NextAI Icon" />
-        </div>
-        <div>
-          <h2 style="font-size:19px; letter-spacing:0.3px;">NextAI Elastic Punch Sandbox</h2>
-          <small style="color:var(--muted); font-family:'LiberationSans',sans-serif;" id="apiStatus">
-            324 Extracted Sprites • 27 FSB5 WAVs • 500 Levels Loaded
-          </small>
-        </div>
-      </div>
 
-      <div class="currency-pills">
-        <span class="pill gold"><img src="assets/sprites/ui_Star.png" alt="Star" /> <span id="coinDisplay">1,850 Coins</span></span>
-        <span class="pill cyan"><img src="assets/sprites/ui_Energy-Icon.png" alt="Energy" /> <span id="gemDisplay">75 Gems</span></span>
-        <span class="pill green"><img src="assets/sprites/ui_Heart.png" alt="HP" /> <span id="stageDisplay">Level 1: Simple</span></span>
-      </div>
+  <!-- Quick Screen Jump Bar (outside/floating at top-right so user can inspect all 10 original screens anytime) -->
+  <div id="debug-screen-bar">
+    <div class="dbg-title">ORIGINAL UNITY SCREENS (XML)</div>
+    <button onclick="showOriginalScreen('splash')" id="dbg-splash">1. _Splash (Logo + Munddi)</button>
+    <button onclick="showOriginalScreen('age')" id="dbg-age">2. NeutralAgeScreen (Welcome)</button>
+    <button onclick="showOriginalScreen('gameplay')" id="dbg-gameplay" class="active">3. MainLevel (Gameplay HUD)</button>
+    <button onclick="showOriginalScreen('shop')" id="dbg-shop">4. ShopPopup (Weapons & Skins)</button>
+    <button onclick="showOriginalScreen('settings')" id="dbg-settings">5. SettingsPopUp (Target Title)</button>
+    <button onclick="showOriginalScreen('unlock')" id="dbg-unlock">6. FeatureUnlockPanel</button>
+    <button onclick="showOriginalScreen('complete')" id="dbg-complete">7. LevelCompleteCanvas</button>
+    <button onclick="showOriginalScreen('rate')" id="dbg-rate">8. RatePopup (5 Stars)</button>
+    <button onclick="showOriginalScreen('thanks')" id="dbg-thanks">9. ThanksPanel (Feedback)</button>
+    <button onclick="showOriginalScreen('noad')" id="dbg-noad">10. NoAdPanel (level0)</button>
+    <div style="display:flex; gap:4px; margin-top:4px;">
+      <button onclick="changeLevel(-1)" style="flex:1; text-align:center;">&#9664; Prev Lvl</button>
+      <button onclick="changeLevel(1)" style="flex:1; text-align:center;">Next Lvl &#9654;</button>
+    </div>
+    <button onclick="cycleCharacterPoseClip()" id="dbg-pose" style="margin-top:2px; background:#7c3aed; border-color:#c4b5fd;">🎬 Pose: AUTO (Level Clip)</button>
+  </div>
 
-      <div class="audio-toggles">
-        <button class="icon-btn active" id="btnSfxToggle" onclick="toggleSfx()">
-          <img src="assets/sprites/Icon-Sound.png" alt="SFX" /> SFX: ON
-        </button>
-        <button class="icon-btn" id="btnBgmToggle" onclick="toggleBgm()">
-          <img src="assets/sprites/Icon-Music.png" alt="BGM" /> BGM: OFF
-        </button>
-        <button class="icon-btn active" onclick="testAllWavs()">
-          <img src="assets/sprites/Icon-Haptic.png" alt="Test" /> 🔊 Test SFX
-        </button>
-      </div>
-    </header>
+  <!-- Exact 1080x1920 Unity Reference Portrait Canvas -->
+  <div id="viewport-wrapper">
 
-    <!-- TAB 1: BATTLE ARENA (3 Authentic Reconstructed Modes) -->
-    <section class="tab-content active" id="tab-arena">
-      <div class="mode-switcher">
-        <button class="mode-btn active" onclick="switchMode('UNCLE_RAGDOLL_PUNCH', this)">
-          <img src="assets/sprites/1.png" alt="Mode 1" />
-          <div>
-            🥊 Mode 1: Uncle Ragdoll Punch
-            <small>10 Full-Body Bosses • 10 Weapons • Speech Bubbles & Props</small>
-          </div>
-        </button>
-        <button class="mode-btn" onclick="switchMode('MECH_SPIDER_ATTACK', this)">
-          <img src="assets/sprites/6_sa1_118.png" alt="Mode 2" />
-          <div>
-            🕷️ Mode 2: Spider Web Boss Takedown
-            <small>Articulated Spider Boss • Sever 6 Legs & Web Trap</small>
-          </div>
-        </button>
-        <button class="mode-btn" onclick="switchMode('PUZZLE_FILL_BONUS', this)">
-          <img src="assets/sprites/Munddi.png" alt="Mode 3" />
-          <div>
-            🧃 Mode 3: ShapeFiller Liquid Bonus
-            <small>Authentic Liquid-Pouring Character Fill Mini-Game</small>
-          </div>
-        </button>
-      </div>
-
-      <div class="arena-layout">
-        <div class="arena-card">
-          <div class="arena-hud">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <img id="hudSkinIcon" src="assets/sprites/1_sa1_113.png" style="width:34px;height:34px;object-fit:contain;background:#120b16;border-radius:8px;padding:2px;" alt="Boss" />
-              <div>
-                <strong id="bossTitle" style="font-size:15px;">Viking Boss • Level 1 (Simple)</strong>
-                <div style="font-size:11px;color:var(--muted);font-family:'LiberationSans',sans-serif;" id="comboText">Combo: 0x | Knockouts: 0 | Weapon: Red Boxing Glove</div>
-              </div>
-            </div>
-
-            <div class="hp-bar-wrap">
-              <div class="hp-bar-fill" id="hpFill"></div>
-              <div class="hp-bar-text" id="hpText">260 / 260 HP</div>
-            </div>
-
-            <div style="display:flex; gap:6px; align-items:center;">
-              <select id="levelSelector" class="level-select" onchange="jumpToLevel(this.value)"></select>
-              <button class="btn" onclick="nextStage()" title="Next Stage" style="padding:6px 12px;">
-                <img src="assets/sprites/ui_BTN.png" alt="NEXT" style="height:26px;" />
-              </button>
-            </div>
-          </div>
-
-          <div class="canvas-container">
-            <canvas id="gameCanvas" width="900" height="500"></canvas>
-          </div>
-
-          <!-- All 10 Real Weapon Icon Slots -->
-          <div class="quick-strip" id="quickWeaponStrip"></div>
-        </div>
-
-        <!-- Right Side Live Asset Inspector & Stage Card Preview -->
-        <aside class="side-panel">
-          <div class="preview-box">
-            <div style="font-size:12px;color:var(--secondary);">ACTIVE WEAPON 3D RENDER</div>
-            <img id="sideWeaponRender" class="render-card" src="assets/sprites/PunchRender.png" alt="Weapon Render" />
-            <div id="sideWeaponName" style="font-size:14px;font-weight:bold;">🥊 Red Boxing Glove</div>
-            <small id="sideWeaponStats" style="color:var(--muted);font-family:'LiberationSans',sans-serif;">DMG: 45 • Force: 22 • SFX: Punch.wav</small>
-          </div>
-
-          <div class="preview-box">
-            <div style="font-size:12px;color:var(--secondary);">STAGE SCENE CARD & BACKGROUND</div>
-            <img id="sideStageCard" class="render-card" src="assets/sprites/1.png" alt="Stage Scene" />
-            <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap; justify-content:center;">
-              <button class="icon-btn" onclick="cycleBg(0)">BG 1</button>
-              <button class="icon-btn" onclick="cycleBg(1)">BG 2</button>
-              <button class="icon-btn" onclick="cycleBg(2)">BG 3</button>
-              <button class="icon-btn" onclick="cycleBg(3)">BG 4</button>
-            </div>
-          </div>
-
-          <div>
-            <div style="font-size:12px;color:var(--secondary);margin-bottom:6px;text-align:center;">QUICK BOSS SKIN SWITCHER (10)</div>
-            <div class="skin-mini-strip" id="quickSkinStrip"></div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- TAB 2: ARMORY (10 Authentic 3D Weapon Renders + Toolbar Icons + Audio) -->
-    <section class="tab-content" id="tab-armory">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h3>⚔️ NextAI Elastic Armory — All 10 Extracted 3D Weapon Renders & FSB5 Audio</h3>
-        <img src="assets/sprites/Unlock-Btn.png" style="height:38px;cursor:pointer;" onclick="unlockAllWeapons()" alt="Unlock All" />
-      </div>
-      <div class="grid" id="weaponsGrid"></div>
-    </section>
-
-    <!-- TAB 3: BOSS SKINS & STAGE CARDS (10 Full-Body Skins + 10 3D Stage Cards) -->
-    <section class="tab-content" id="tab-skins">
-      <h3>🎭 NextAI Boss Skins & 3D Stage Cards — All 10 Extracted Full-Body Characters</h3>
-      <div class="grid" id="skinsGrid"></div>
-    </section>
-
-    <!-- TAB 4: ALL 324 EXTRACTED SPRITES & 27 AUDIO GALLERY -->
-    <section class="tab-content" id="tab-gallery">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h3>🖼️ Complete Extracted Asset Verification Gallery (324 PNG Sprites + 27 FSB5 WAVs)</h3>
-        <div style="display:flex;gap:8px;">
-          <a class="btn secondary" href="/games_catalog/01_uncle_ragdoll_punch/index.html" target="_blank">Game #1: Ragdoll ↗</a>
-          <a class="btn secondary" href="/games_catalog/02_mech_spider_attack/index.html" target="_blank">Game #2: Spider ↗</a>
-          <a class="btn secondary" href="/games_catalog/03_puzzle_fill_bonus/index.html" target="_blank">Game #3: ShapeFiller ↗</a>
-        </div>
-      </div>
-      <div class="arena-card">
-        <h4 style="color:var(--secondary);margin-bottom:6px;">🔊 All 27 Decoded FSB5 Vorbis Audio Clips (`resources.resource`)</h4>
-        <div id="audioGalleryStrip" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      </div>
-      <div class="arena-card">
-        <h4 style="color:var(--secondary);margin-bottom:6px;">🎨 Extracted Sprite Atlas & Texture2D Showcase (Click any sprite to inspect)</h4>
-        <div id="spriteGalleryGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:520px;overflow-y:auto;padding:6px;"></div>
-      </div>
-    </section>
-
-    <!-- TAB 5: VIP SHOP & GOOGLE OFFICIAL TEST AD KEYS -->
-    <section class="tab-content" id="tab-shop">
-      <h3>💎 NextAI VIP Sandbox & Official Google AdMob Test Keys</h3>
-      <div class="grid">
-        <div class="card">
-          <div class="card-art">
-            <img class="main-art" src="assets/sprites/ui_No-Ad.png" alt="No Ads" />
-          </div>
-          <div>
-            <h4>🚫 Remove Ads Bundle (`remove_ads_punch`)</h4>
-            <p>Disables forced interstitials and grants +500 bonus coins via local `/api/v1/iap/verify` HMAC-SHA256 receipt verification.</p>
-          </div>
-          <button class="btn" onclick="verifyIap('remove_ads_punch')">
-            <img src="assets/sprites/Play-Now-Btn.png" alt="Buy" /> Sandbox Purchase ($2.99)
-          </button>
-        </div>
-
-        <div class="card">
-          <div class="card-art">
-            <img class="main-art" src="assets/sprites/Punch_Season.png" alt="VIP Season" />
-          </div>
-          <div>
-            <h4>👑 Premium Weapons & Skins Pass (`premium_weapons_controls`)</h4>
-            <p>Unlocks all 10 Elastic Weapons, all 10 Boss Skins, +2,500 Coins, and +120 Gems immediately.</p>
-          </div>
-          <button class="btn" onclick="verifyIap('premium_weapons_controls')">
-            <img src="assets/sprites/Unlock-Btn.png" alt="Unlock" /> Sandbox Purchase ($7.99)
-          </button>
-        </div>
-
-        <div class="card">
-          <div class="card-art">
-            <img class="main-art" src="assets/sprites/Do_You_Like_Our_Game.png" alt="Rate Game" />
-          </div>
-          <div>
-            <h4>🛡️ Google Official Test Ad Unit IDs (100% Verified)</h4>
-            <p>
-              App ID: <code>ca-app-pub-3940256099942544~3347511713</code><br/>
-              Banner: <code>ca-app-pub-3940256099942544/6300978111</code><br/>
-              Interstitial: <code>ca-app-pub-3940256099942544/1033173712</code><br/>
-              Rewarded: <code>ca-app-pub-3940256099942544/5224354917</code>
-            </p>
-          </div>
-          <button class="btn secondary" onclick="syncTelemetry()">📡 Sync Player & Telemetry to :4680</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="ad-banner">
-      [GOOGLE ADMOB OFFICIAL TEST BANNER: ca-app-pub-3940256099942544/6300978111] • 100% Clean NextAI Build (`global.nextai.punchgame`)
+    <!-- =======================================================================
+         SCREEN 1A: level0 -> Splash Canvas
+         ======================================================================= -->
+    <div id="splash-canvas" class="unity-canvas-layer interactive hidden" onclick="showOriginalScreen('age')">
+      <img id="splash-logo" src="/assets/sprites/Logo.png" alt="Logo" />
+      <img id="splash-mundi" src="/assets/sprites/Munddi.png" alt="Munddi" />
     </div>
 
-    <!-- Bottom Navigation with Real Extracted UI Icons -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" onclick="openTab('tab-arena', this)">
-        <img src="assets/sprites/punch.png" alt="Arena" /> Battle Arena
-      </button>
-      <button class="nav-btn" onclick="openTab('tab-armory', this)">
-        <img src="assets/sprites/canon.png" alt="Armory" /> Armory (10)
-      </button>
-      <button class="nav-btn" onclick="openTab('tab-skins', this)">
-        <img src="assets/sprites/6.png" alt="Skins" /> Boss Skins (10)
-      </button>
-      <button class="nav-btn" onclick="openTab('tab-gallery', this)">
-        <img src="assets/sprites/ui_Shop-Btn.png" alt="Gallery" /> All 324 Sprites & Audio
-      </button>
-      <button class="nav-btn" onclick="openTab('tab-shop', this)">
-        <img src="assets/sprites/ui_Settings-Btn.png" alt="VIP" /> VIP & Test Keys
-      </button>
-    </nav>
+    <!-- =======================================================================
+         SCREEN 1B: level0 -> NeutralAgeScreen (ShapeFiller Welcome)
+         ======================================================================= -->
+    <div id="neutral-age-screen" class="unity-canvas-layer interactive hidden">
+      <div id="age-character-wrap">
+        <img id="age-character-body" src="/assets/sprites/character.png" alt="Character" />
+        <img id="age-character-head" src="/assets/sprites/Munddi.png" alt="Munddi" />
+      </div>
+      <div id="age-text-board">
+        <img id="age-text-img" src="/assets/sprites/Text.png" alt="Welcome" />
+        <img id="age-terms-btn" class="u-btn" src="/assets/sprites/Terms.png" alt="Terms" onclick="playSfx('BtnPress')" />
+        <img id="age-pp-btn" class="u-btn" src="/assets/sprites/Privacy_Policy_.png" alt="Privacy Policy" onclick="playSfx('BtnPress')" />
+      </div>
+      <img id="age-play-btn" class="u-btn" src="/assets/sprites/Play-Btn.png" alt="Continue" onclick="playSfx('BtnPress'); showOriginalScreen('gameplay')" />
+    </div>
+
+    <!-- =======================================================================
+         SCREEN 2: level1 -> 2.5D/3D Room Gameplay Viewport + HUD Canvases
+         ======================================================================= -->
+    <canvas id="game-room-canvas" width="1080" height="1920"></canvas>
+
+    <!-- GameplayCanvas -->
+    <div id="gameplay-canvas" class="unity-canvas-layer">
+      <!-- levelCount (pos: 0, -119, size: 378x91) -->
+      <div id="level-count-box">
+        <div id="level-count-text" class="u-stroke-text">Level 1</div>
+      </div>
+
+      <!-- CountingBar (pos: -144, -139, size: 158x153): ONLY ui_Score-Bar.png + black KillCounter -->
+      <div id="counting-bar">
+        <img id="counting-bar-icon" src="/assets/sprites/ui_Score-Bar.png" alt="Score" />
+        <div id="kill-counter-text">0/1</div>
+      </div>
+    </div>
+
+    <!-- HelpTextCanvas (pos: 0, -548, size: 692x156) -->
+    <div id="help-text-canvas" class="unity-canvas-layer">
+      <div id="help-text-prompt" class="u-stroke-text">Tap To Hit</div>
+      <img id="tutorial-hand-icon" src="/assets/sprites/ui_Hand_1.png" alt="Hand" />
+    </div>
+
+    <!-- TargetCanvas -->
+    <div id="target-canvas" class="unity-canvas-layer">
+      <img id="crosshair-img" src="/assets/sprites/target.png" alt="Crosshair" />
+    </div>
+
+    <!-- OptionsCanvas (SettingsBtn, ShopBtn, ScrollSelectionInButton) -->
+    <div id="options-canvas" class="unity-canvas-layer">
+      <!-- SettingsBtn (pos: 98, -113, size: 128x128) -->
+      <div id="settings-btn" class="u-btn" onclick="playSfx('BtnPress'); toggleSettingsPopup(true)">
+        <img class="btn-main" src="/assets/sprites/ui_Settings-Btn.png" alt="Settings" />
+        <img class="btn-alert-badge" src="/assets/sprites/ui_Exclamation-Mark.png" alt="!" />
+      </div>
+
+      <!-- ShopBtn (pos: 98, -261, size: 128x128) -->
+      <div id="shop-btn" class="u-btn" onclick="playSfx('BtnPress'); toggleShopPopup(true)">
+        <img class="btn-main" src="/assets/sprites/ui_Shop-Btn.png" alt="Shop" />
+        <img class="btn-alert-badge" src="/assets/sprites/ui_Exclamation-Mark.png" alt="!" />
+      </div>
+
+      <!-- ScrollBtn (pos: 98, -319, size: 125x91) -->
+      <div id="scroll-toggle-btn" class="u-btn" onclick="playSfx('BtnPress'); toggleWeaponScroll()">
+        <img id="scroll-toggle-arrow" src="/assets/sprites/arrow.png" alt="Expand" />
+      </div>
+
+      <!-- ScrollSelectionInButton -> Scroll View (pos: 98, -261, size: 126x726) -->
+      <div id="weapon-scroll-view">
+        <div id="weapon-scroll-viewport"></div>
+        <img id="weapon-scroll-close" class="u-btn" src="/assets/sprites/arrow.png" alt="Close" onclick="playSfx('BtnPress'); toggleWeaponScroll(false)" />
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         SCREEN 3: OptionsCanvas -> SettingsPopUp (Frame-Base.png 874x991)
+         ======================================================================= -->
+    <div id="settings-popup" class="hidden">
+      <div id="settings-bg-frame">
+        <!-- Header: Settings.png (318x75) -->
+        <img id="settings-header-img" src="/assets/sprites/Settings.png" alt="Settings" />
+        <!-- CloseBtn: UIMask.png (58x58) + Close.png (48x48) -->
+        <div id="settings-close-btn" class="u-btn" onclick="playSfx('BtnPress'); toggleSettingsPopup(false)">
+          <img src="/assets/sprites/Close.png" alt="Close" />
+        </div>
+
+        <!-- Label selection area: Slot-1.png (785x218) -->
+        <div id="label-selection-area">
+          <img id="label-aim-icon" src="/assets/sprites/aim.png" alt="Aim" />
+          <img id="label-desc-img" src="/assets/sprites/Text_sa1_36.png" alt="Who do you want to punch?" />
+
+          <!-- Text DropDown: Option-Btn.png (410x100) -->
+          <div id="target-dropdown-wrap">
+            <div id="target-dropdown-back" class="u-btn" onclick="playSfx('BtnPress'); toggleTargetDropdown()">
+              <span id="target-dropdown-text">My Boss</span>
+              <img id="target-dropdown-arrow" src="/assets/sprites/Down-Arrow.png" alt="v" />
+            </div>
+
+            <!-- OptionsObject: DropDown-Base.png (418x486) -->
+            <div id="target-options-object" class="hidden">
+              <div class="pronoun-radio-group">
+                <div class="pronoun-item p-none" onclick="selectPronoun('')">
+                  <span class="p-label">None</span>
+                  <div class="p-circle"><img class="p-dot hidden" id="pdot-none" src="/assets/sprites/Selecting-Pointer.png" alt="*" /></div>
+                </div>
+                <div class="pronoun-item p-my" onclick="selectPronoun('My')">
+                  <span class="p-label">My</span>
+                  <div class="p-circle"><img class="p-dot" id="pdot-my" src="/assets/sprites/Selecting-Pointer.png" alt="*" /></div>
+                </div>
+                <div class="pronoun-item p-your" onclick="selectPronoun('Your')">
+                  <span class="p-label">Your</span>
+                  <div class="p-circle"><img class="p-dot hidden" id="pdot-your" src="/assets/sprites/Selecting-Pointer.png" alt="*" /></div>
+                </div>
+              </div>
+              <div id="target-options-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Settings: Slot.png (785x480) with 4 toggles -->
+        <div id="other-settings-slot">
+          <!-- 1. SafeMode -->
+          <div class="setting-toggle-row">
+            <span class="setting-row-name">Safe Mode</span>
+            <div id="toggle-safemode" class="setting-slider off" onclick="toggleSettingState('safeMode')">
+              <img class="slider-base" src="/assets/sprites/Toggle-Base-Off.png" alt="Base" />
+              <div class="slider-knob">
+                <img class="knob-bg" src="/assets/sprites/Toggle-Btn-Off.png" alt="Knob" />
+                <img class="knob-icon text-off" src="/assets/sprites/Toggle-Text-Off.png" alt="Off" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Vibration ("Haptic" in level1) -->
+          <div class="setting-toggle-row">
+            <span class="setting-row-name">Haptic</span>
+            <div id="toggle-vibration" class="setting-slider on" onclick="toggleSettingState('vibration')">
+              <img class="slider-base" src="/assets/sprites/Toggle-Base-On.png" alt="Base" />
+              <div class="slider-knob">
+                <img class="knob-bg" src="/assets/sprites/Toggle-Btn-On.png" alt="Knob" />
+                <img class="knob-icon" src="/assets/sprites/Icon-Haptic.png" alt="Haptic" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Music -->
+          <div class="setting-toggle-row">
+            <span class="setting-row-name">Music</span>
+            <div id="toggle-music" class="setting-slider on" onclick="toggleSettingState('music')">
+              <img class="slider-base" src="/assets/sprites/Toggle-Base-On.png" alt="Base" />
+              <div class="slider-knob">
+                <img class="knob-bg" src="/assets/sprites/Toggle-Btn-On.png" alt="Knob" />
+                <img class="knob-icon" src="/assets/sprites/Icon-Music.png" alt="Music" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Sound -->
+          <div class="setting-toggle-row">
+            <span class="setting-row-name">Sound</span>
+            <div id="toggle-sound" class="setting-slider on" onclick="toggleSettingState('sound')">
+              <img class="slider-base" src="/assets/sprites/Toggle-Base-On.png" alt="Base" />
+              <div class="slider-knob">
+                <img class="knob-bg" src="/assets/sprites/Toggle-Btn-On.png" alt="Knob" />
+                <img class="knob-icon" src="/assets/sprites/Icon-Sound.png" alt="Sound" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy Policy at bottom -->
+        <img id="settings-pp-link" class="u-btn" src="/assets/sprites/Privacy_Policy.png" alt="Privacy Policy" onclick="playSfx('BtnPress')" />
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         SCREEN 4: SelectionCanvasWithSkins -> ShopPopup (10 Paired Rows)
+         ======================================================================= -->
+    <div id="shop-popup" class="hidden">
+      <img id="shop-back-btn" class="u-btn" src="/assets/sprites/Back-Btn.png" alt="Back" onclick="playSfx('BtnPress'); toggleShopPopup(false)" />
+      <div id="shop-scroll-view"></div>
+      <div id="shop-lower-blur-bar"></div>
+    </div>
+
+    <!-- =======================================================================
+         SCREEN 5: LevelCompleteCanvas -> LevelCompleteUi
+         ======================================================================= -->
+    <div id="level-complete-canvas" class="hidden">
+      <img id="lc-banner" src="/assets/sprites/ui_Level_Complete.png" alt="Level Complete" />
+      <div id="lc-star-bar-wrap">
+        <img class="lc-star-item" src="/assets/sprites/ui_Star.png" alt="Star" />
+        <img class="lc-star-item" src="/assets/sprites/ui_Star.png" alt="Star" />
+        <img class="lc-star-item" src="/assets/sprites/ui_Star.png" alt="Star" />
+        <img class="lc-star-item" src="/assets/sprites/ui_Star.png" alt="Star" />
+        <img class="lc-star-item" src="/assets/sprites/ui_Star.png" alt="Star" />
+      </div>
+      <img id="lc-success-img" src="/assets/sprites/ui_SUCCESS.png" alt="SUCCESS" />
+      <img id="lc-mundi-preview" src="/assets/sprites/Munddi.png" alt="Munddi" />
+      <img id="lc-next-btn" class="u-btn" src="/assets/sprites/ui_BTN.png" alt="NEXT" onclick="playSfx('BtnPress'); onNextLevelButton()" />
+    </div>
+
+    <!-- =======================================================================
+         SCREEN 6: FeatureUnlockPanel (resources.assets)
+         ======================================================================= -->
+    <div id="feature-unlock-panel" class="hidden">
+      <img id="unlock-back-btn" class="u-btn" src="/assets/sprites/Back-Btn.png" alt="Back" onclick="playSfx('BtnPress'); showOriginalScreen('gameplay')" />
+      <img id="unlock-bg-glow" src="/assets/sprites/Bg-Glow.png" alt="Glow" />
+      <div id="unlock-frame-rect">
+        <img id="unlock-weapon-render" src="/assets/sprites/SpiderRender.png" alt="Weapon Render" />
+        <img id="unlock-frame-img" src="/assets/sprites/Frame.png" alt="Frame" />
+        <img id="unlock-line-color" src="/assets/sprites/Line-Color.png" alt="Line" />
+        <img class="unlock-shine" style="left:-45px; top:310px;" src="/assets/sprites/Shine.png" alt="Shine" />
+        <img class="unlock-shine" style="right:-45px; top:40px;" src="/assets/sprites/Shine.png" alt="Shine" />
+      </div>
+      <div id="unlock-ad-btn" class="u-btn" onclick="playSfx('Win'); unlockFeaturedWeapon()">
+        <span id="unlock-ad-count" class="u-stroke-text">0/12</span>
+      </div>
+      <div id="unlock-play-now-btn" class="u-btn" onclick="playSfx('BtnPress'); unlockFeaturedWeapon()">
+        <span id="unlock-play-count" class="u-stroke-text">75/100</span>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         SCREEN 7: RateUsCanvas -> RatePopup + ThanksPanel + NoAdPanel
+         ======================================================================= -->
+    <div id="rate-us-canvas" class="hidden">
+      <div class="modal-frame-923">
+        <img id="rate-header-img" src="/assets/sprites/Do_You_Like_Our_Game.png" alt="Do You Like Our Game" />
+        <div id="rate-star-bar">
+          <img class="rate-star-btn" src="/assets/sprites/ui_Star.png" onclick="setRatingStars(1)" alt="1" />
+          <img class="rate-star-btn" src="/assets/sprites/ui_Star.png" onclick="setRatingStars(2)" alt="2" />
+          <img class="rate-star-btn" src="/assets/sprites/ui_Star.png" onclick="setRatingStars(3)" alt="3" />
+          <img class="rate-star-btn" src="/assets/sprites/ui_Star.png" onclick="setRatingStars(4)" alt="4" />
+          <img class="rate-star-btn" src="/assets/sprites/ui_Star.png" onclick="setRatingStars(5)" alt="5" />
+        </div>
+        <img id="rate-hand-pointer" src="/assets/sprites/ui_Hand_2.png" alt="Hand" />
+        <div id="rate-submit-btn" class="u-btn u-stroke-text" onclick="playSfx('Win'); showOriginalScreen('thanks')">Submit</div>
+        <div id="rate-later-btn" class="u-btn" onclick="playSfx('BtnPress'); showOriginalScreen('gameplay')">
+          <img src="/assets/sprites/Btn.png" alt="Later" />
+          <span class="u-stroke-text">Later</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="thanks-panel" class="hidden">
+      <div class="modal-frame-923">
+        <img id="thanks-header" src="/assets/sprites/Thank_you_for_your_feedback_.png" alt="Thank you for your feedback!" />
+        <img id="thanks-desc" src="/assets/sprites/We_ve_received_your_feedback_and_will_work_hard_to_make_this_gam.png" alt="We've received your feedback" />
+        <img id="thanks-ico" src="/assets/sprites/ui_Hand.png" alt="Heart Hand" />
+        <div id="thanks-continue-btn" class="u-btn u-stroke-text" onclick="playSfx('BtnPress'); showOriginalScreen('gameplay')">Continue</div>
+      </div>
+    </div>
+
+    <div id="no-ad-panel" class="hidden">
+      <div class="modal-frame-923">
+        <img id="noad-header" src="/assets/sprites/ui_No_Ad_Available.png" alt="No Ad Available" />
+        <img id="noad-desc" src="/assets/sprites/ui_Please_Try_Again_.png" alt="Please Try Again!" />
+        <img id="noad-ico" src="/assets/sprites/ui_No-Ad.png" alt="No Ad" />
+        <img id="noad-ok-btn" class="u-btn" src="/assets/sprites/ui_Okay-Btn.png" alt="OKAY" onclick="playSfx('BtnPress'); showOriginalScreen('gameplay')" />
+      </div>
+    </div>
+
   </div>
 
   <script>
-    const API_BASE = window.location.port === '4680' ? '' : 'http://localhost:4680';
-
-    // 1. ALL 10 WEAPONS MAPPED TO REAL EXTRACTED SPRITES & REAL DECODED FSB5 WAVs
+    // =========================================================================
+    // 1. EXACT ORIGINAL UNITY DATA TABLES (Weapons, Skins, 500 Levels, Audio)
+    // =========================================================================
     const WEAPONS = [
       {
-        id: 'BOXING_GLOVE',
-        name: 'Red Boxing Glove',
-        icon: 'assets/sprites/punch.png',
-        render: 'assets/sprites/PunchRender.png',
-        stageCard: 'assets/sprites/1.png',
-        projectile: 'assets/sprites/punch.png',
-        handWrap: 'assets/sprites/hand_wraps_1.png',
-        dmg: 48,
-        force: 24,
-        color: '#f43f5e',
-        launchSfx: 'Punch.wav',
-        hitSfx: 'HitPerson.wav'
+        id: 'punch',
+        index: 0,
+        name: 'Boxing Glove',
+        icon: '/assets/sprites/punch.png',
+        shopCard: '/assets/sprites/1.png',
+        unlockRender: '/assets/sprites/PunchRender.png',
+        prompt: 'Tap To Hit',
+        crosshair: '/assets/sprites/target.png',
+        crosshairSize: 200,
+        unlockLvl: 1,
+        unlocked: true,
+        sfxLaunch: 'Punch',
+        sfxHit: 'HitPerson',
+        color: '#ef4444'
       },
       {
-        id: 'SPIDER_WEB',
-        name: 'Spider Web Shooter',
-        icon: 'assets/sprites/web.png',
-        render: 'assets/sprites/SpiderRender.png',
-        stageCard: 'assets/sprites/6_sa1_118.png',
-        projectile: 'assets/sprites/SpiderWeb.png',
-        handWrap: 'assets/sprites/web.png',
-        dmg: 54,
-        force: 22,
-        color: '#e2e8f0',
-        launchSfx: 'WebThrow.wav',
-        hitSfx: 'HitPerson.wav',
-        webTrap: true
+        id: 'spider',
+        index: 1,
+        name: 'Spider Web',
+        icon: '/assets/sprites/web.png',
+        shopCard: '/assets/sprites/6_sa1_118.png',
+        unlockRender: '/assets/sprites/SpiderRender.png',
+        prompt: 'Tap To Shoot',
+        crosshair: '/assets/sprites/SpiderWeb.png',
+        crosshairSize: 260,
+        unlockLvl: 2,
+        unlocked: true,
+        sfxLaunch: 'WebThrow',
+        sfxHit: 'BodyHit',
+        color: '#f8fafc'
       },
       {
-        id: 'ARROW_BOW',
-        name: 'Kinetic Bow & Arrow',
-        icon: 'assets/sprites/arrow_shot.png',
-        render: 'assets/sprites/ArrowRender.png',
-        stageCard: 'assets/sprites/3_sa1_106.png',
-        projectile: 'assets/sprites/arrow_1.png',
-        handWrap: 'assets/sprites/arrow_shot.png',
-        dmg: 62,
-        force: 26,
-        color: '#facc15',
-        launchSfx: 'ArrowThrow.wav',
-        hitSfx: 'BodyHit.wav',
-        stickProjectile: 'assets/sprites/arrow_1.png'
+        id: 'whip',
+        index: 2,
+        name: 'Whip Lash',
+        icon: '/assets/sprites/whip.png',
+        shopCard: '/assets/sprites/4_sa1_98.png',
+        unlockRender: '/assets/sprites/WhipLashRender.png',
+        prompt: 'Tap To Hit',
+        crosshair: '/assets/sprites/target-White.png',
+        crosshairSize: 160,
+        unlockLvl: 4,
+        unlocked: true,
+        sfxLaunch: 'WhipLash',
+        sfxHit: 'WhipCrack',
+        color: '#b45309'
       },
       {
-        id: 'HEAVY_CANNON',
-        name: 'Heavy Pirate Cannon',
-        icon: 'assets/sprites/canon.png',
-        render: 'assets/sprites/CanonRender.png',
-        stageCard: 'assets/sprites/2.png',
-        projectile: 'assets/sprites/Rusted_metal_ball.png',
-        handWrap: 'assets/sprites/canon.png',
-        dmg: 95,
-        force: 38,
-        color: '#f97316',
-        launchSfx: 'CanonThrow.wav',
-        hitSfx: 'barrelExplode.wav',
-        explosive: true
+        id: 'magic',
+        index: 3,
+        name: 'Magic Wand',
+        icon: '/assets/sprites/magic_wand.png',
+        shopCard: '/assets/sprites/10.png',
+        unlockRender: '/assets/sprites/MagicRender.png',
+        prompt: 'Tap to Curse',
+        crosshair: '/assets/sprites/target.png',
+        crosshairSize: 200,
+        unlockLvl: 6,
+        unlocked: true,
+        sfxLaunch: 'MagicWand',
+        sfxHit: 'Dissolve',
+        color: '#38bdf8'
       },
       {
-        id: 'THROWING_KNIFE',
-        name: 'Sharp Throwing Knife',
-        icon: 'assets/sprites/Layer_14.png',
-        render: 'assets/sprites/KnifeRender.png',
-        stageCard: 'assets/sprites/5.png',
-        projectile: 'assets/sprites/Layer_14.png',
-        handWrap: 'assets/sprites/Layer_14.png',
-        dmg: 72,
-        force: 25,
-        color: '#cbd5e1',
-        launchSfx: 'KnifeThrow.wav',
-        hitSfx: 'KnifeHit.wav',
-        stickProjectile: 'assets/sprites/Layer_14.png'
+        id: 'freezer',
+        index: 4,
+        name: 'Freeze Hand',
+        icon: '/assets/sprites/frozen_hand.png',
+        shopCard: '/assets/sprites/7.png',
+        unlockRender: '/assets/sprites/IceRender.png',
+        prompt: 'Tap To Freeze',
+        crosshair: '/assets/sprites/target.png',
+        crosshairSize: 200,
+        unlockLvl: 9,
+        unlocked: true,
+        sfxLaunch: 'FreezeHand',
+        sfxHit: 'FreezeExplode',
+        color: '#7dd3fc'
       },
       {
-        id: 'WHIP_LASH',
-        name: 'Bullwhip Lash',
-        icon: 'assets/sprites/whip.png',
-        render: 'assets/sprites/WhipLashRender.png',
-        stageCard: 'assets/sprites/4_sa1_98.png',
-        projectile: 'assets/sprites/whip.png',
-        handWrap: 'assets/sprites/whip.png',
-        dmg: 65,
-        force: 30,
-        color: '#d97706',
-        launchSfx: 'WhipLash.wav',
-        hitSfx: 'WhipCrack.wav'
+        id: 'acid',
+        index: 5,
+        name: 'Acid Hand',
+        icon: '/assets/sprites/acid_hand.png',
+        shopCard: '/assets/sprites/8.png',
+        unlockRender: '/assets/sprites/AcidRender.png',
+        prompt: 'Tap to Dissolve',
+        crosshair: '/assets/sprites/target.png',
+        crosshairSize: 200,
+        unlockLvl: 12,
+        unlocked: true,
+        sfxLaunch: 'AcidAttack',
+        sfxHit: 'BodyHit',
+        color: '#84cc16'
       },
       {
-        id: 'MAGIC_HAND',
-        name: 'Telekinetic Magic Wand',
-        icon: 'assets/sprites/magic_wand.png',
-        render: 'assets/sprites/MagicRender.png',
-        stageCard: 'assets/sprites/10.png',
-        projectile: 'assets/sprites/magic_orb2.png',
-        handWrap: 'assets/sprites/magic_wand.png',
-        dmg: 80,
-        force: 34,
-        color: '#a855f7',
-        launchSfx: 'MagicWand.wav',
-        hitSfx: 'Dissolve.wav',
-        lightning: true
+        id: 'slingshot',
+        index: 6,
+        name: 'Sling Shot',
+        icon: '/assets/sprites/sling_shot.png',
+        shopCard: '/assets/sprites/9.png',
+        unlockRender: '/assets/sprites/SlingShotRender.png',
+        prompt: 'Tap To Shoot',
+        crosshair: '/assets/sprites/target.png',
+        crosshairSize: 200,
+        unlockLvl: 15,
+        unlocked: false,
+        sfxLaunch: 'SlingShot',
+        sfxHit: 'ObjectHit',
+        color: '#f97316'
       },
       {
-        id: 'SLINGSHOT',
-        name: 'Hyper Slingshot',
-        icon: 'assets/sprites/sling_shot.png',
-        render: 'assets/sprites/SlingShotRender.png',
-        stageCard: 'assets/sprites/9.png',
-        projectile: 'assets/sprites/Rusted_metal_ball.png',
-        handWrap: 'assets/sprites/sling_shot.png',
-        dmg: 58,
-        force: 27,
-        color: '#fb923c',
-        launchSfx: 'SlingShot.wav',
-        hitSfx: 'ObjectHit.wav'
+        id: 'canon',
+        index: 7,
+        name: 'Cannon',
+        icon: '/assets/sprites/canon.png',
+        shopCard: '/assets/sprites/2.png',
+        unlockRender: '/assets/sprites/CanonRender.png',
+        prompt: 'Tap To Shoot',
+        crosshair: '/assets/sprites/target.png',
+        crosshairSize: 220,
+        unlockLvl: 18,
+        unlocked: false,
+        sfxLaunch: 'CanonThrow',
+        sfxHit: 'barrelExplode',
+        color: '#475569'
       },
       {
-        id: 'FREEZE_RAY',
-        name: 'Cryo Freeze Hand',
-        icon: 'assets/sprites/frozen_hand.png',
-        render: 'assets/sprites/IceRender.png',
-        stageCard: 'assets/sprites/7.png',
-        projectile: 'assets/sprites/frozen_hand.png',
-        handWrap: 'assets/sprites/frozen_hand.png',
-        dmg: 70,
-        force: 20,
-        color: '#38bdf8',
-        launchSfx: 'FreezeHand.wav',
-        hitSfx: 'FreezeExplode.wav',
-        freeze: true
+        id: 'arrow',
+        index: 8,
+        name: 'Bow & Arrow',
+        icon: '/assets/sprites/arrow_shot.png',
+        shopCard: '/assets/sprites/3_sa1_106.png',
+        unlockRender: '/assets/sprites/ArrowRender.png',
+        prompt: 'Tap To Shoot',
+        crosshair: '/assets/sprites/target.png',
+        crosshairSize: 190,
+        unlockLvl: 22,
+        unlocked: false,
+        sfxLaunch: 'ArrowThrow',
+        sfxHit: 'KnifeHit',
+        color: '#22c55e'
       },
       {
-        id: 'ACID_LIGHTNING',
-        name: 'Toxic Acid Hand',
-        icon: 'assets/sprites/acid_hand.png',
-        render: 'assets/sprites/AcidRender.png',
-        stageCard: 'assets/sprites/8.png',
-        projectile: 'assets/sprites/acid_hand.png',
-        handWrap: 'assets/sprites/acid_hand.png',
-        dmg: 110,
-        force: 36,
-        color: '#22c55e',
-        launchSfx: 'AcidAttack.wav',
-        hitSfx: 'Dissolve.wav',
-        acid: true
+        id: 'knife',
+        index: 9,
+        name: 'Throwing Knife',
+        icon: '/assets/sprites/Layer_14.png',
+        shopCard: '/assets/sprites/5.png',
+        unlockRender: '/assets/sprites/KnifeRender.png',
+        prompt: 'Tap To Throw',
+        crosshair: '/assets/sprites/target.png',
+        crosshairSize: 180,
+        unlockLvl: 25,
+        unlocked: false,
+        sfxLaunch: 'KnifeThrow',
+        sfxHit: 'KnifeHit',
+        color: '#94a3b8'
       }
     ];
 
-    // 2. ALL 10 BOSS CHARACTER SKINS MAPPED TO REAL EXTRACTED FULL-BODY PNG SPRITES
     const SKINS = [
-      { id: 'VIKING', name: 'Nordic Viking', sprite: 'assets/sprites/1_sa1_113.png', stageCard: 'assets/sprites/1.png', color: '#22c55e', mult: 1.0 },
-      { id: 'PIRATE', name: 'Dread Pirate', sprite: 'assets/sprites/2_sa1_101.png', stageCard: 'assets/sprites/2.png', color: '#f43f5e', mult: 1.1 },
-      { id: 'DOCTOR', name: 'Surgeon Medic', sprite: 'assets/sprites/3.png', stageCard: 'assets/sprites/3_sa1_106.png', color: '#38bdf8', mult: 1.1 },
-      { id: 'MICKEY', name: 'Funny Disguise', sprite: 'assets/sprites/4.png', stageCard: 'assets/sprites/4_sa1_98.png', color: '#ec4899', mult: 1.05 },
-      { id: 'SPEAKER', name: 'Loud Ringmaster', sprite: 'assets/sprites/5_sa1_56.png', stageCard: 'assets/sprites/5.png', color: '#a855f7', mult: 1.15 },
-      { id: 'KING', name: 'Royal Monarch', sprite: 'assets/sprites/6.png', stageCard: 'assets/sprites/6_sa1_118.png', color: '#eab308', mult: 1.2 },
-      { id: 'MUMMY', name: 'Pharaoh King', sprite: 'assets/sprites/7_sa1_112.png', stageCard: 'assets/sprites/7.png', color: '#f59e0b', mult: 1.2 },
-      { id: 'MAGICIAN', name: 'Mr. President', sprite: 'assets/sprites/President.png', stageCard: 'assets/sprites/8.png', color: '#8b5cf6', mult: 1.25 },
-      { id: 'ALIEN', name: 'UFO Invader', sprite: 'assets/sprites/9_sa1_59.png', stageCard: 'assets/sprites/9.png', color: '#10b981', mult: 1.3 },
-      { id: 'JAPANESE', name: 'Samurai Master', sprite: 'assets/sprites/10_sa1_72.png', stageCard: 'assets/sprites/10.png', color: '#f97316', mult: 1.35 }
+      { id: 'Skin-Simple',   name: 'Simple',   sprite: '/assets/sprites/Default.png',     unlockLvl: 1,  unlocked: true },
+      { id: 'Skin-Viking',   name: 'Viking',   sprite: '/assets/sprites/1_sa1_113.png',   unlockLvl: 3,  unlocked: true },
+      { id: 'Skin-Pirate',   name: 'Pirate',   sprite: '/assets/sprites/2_sa1_101.png',   unlockLvl: 5,  unlocked: true },
+      { id: 'Skin-Doctor',   name: 'Doctor',   sprite: '/assets/sprites/3.png',           unlockLvl: 8,  unlocked: true },
+      { id: 'Skin-Mickey',   name: 'Disguise', sprite: '/assets/sprites/4.png',           unlockLvl: 10, unlocked: true },
+      { id: 'Skin-Speaker',  name: 'Speaker',  sprite: '/assets/sprites/5_sa1_56.png',    unlockLvl: 14, unlocked: false },
+      { id: 'Skin-King',     name: 'King',     sprite: '/assets/sprites/6.png',           unlockLvl: 18, unlocked: false },
+      { id: 'Skin-Mummy',    name: 'Mummy',    sprite: '/assets/sprites/7_sa1_112.png',   unlockLvl: 22, unlocked: false },
+      { id: 'Skin-Magician', name: 'Magician', sprite: '/assets/sprites/10_sa1_72.png',   unlockLvl: 26, unlocked: false },
+      { id: 'Skin-Alien',    name: 'Alien',    sprite: '/assets/sprites/9_sa1_59.png',    unlockLvl: 30, unlocked: false }
     ];
 
-    const BACKGROUNDS = [
-      'assets/sprites/Punch-Me-Level.png',
-      'assets/sprites/BG_sa1_39.png',
-      'assets/sprites/Bg_res_159.png',
-      'assets/sprites/BG_1.png'
+    const TARGET_NAMES = ['Boss', 'Uncle', 'Ex', 'Teacher', 'Neighbor', 'Friend', 'Brother', 'Sister', 'Hater'];
+    const TAUNT_SPRITES = [
+      '/assets/sprites/Really_.png',
+      '/assets/sprites/You_Again__.png',
+      '/assets/sprites/You_Suck_Text.png'
     ];
 
-    const CALLOUT_SPRITES = [
-      'assets/sprites/You_are_so_annoying.png',
-      'assets/sprites/You_Again__.png',
-      'assets/sprites/Really_.png',
-      'assets/sprites/You_Suck_Text.png',
-      'assets/sprites/Yeah.png',
-      'assets/sprites/Mommy.png',
-      'assets/sprites/Mama.png',
-      'assets/sprites/Mom.png',
-      'assets/sprites/Mother.png'
-    ];
+    let levelSequence = ['Simple', 'Angel', 'Skibidi', 'DancingOnTable', 'MrBeanCar', 'merryGoRound', 'Gymnast', 'Selfie'];
+    let currentLevelIndex = 0; // 0-based -> LEVEL 1
+    let activeWeaponIndex = 0;
+    let activeSkinIndex = 0;
+    let pendingUnlockWeaponIndex = 6;
 
-    const ALL_27_AUDIOS = [
-      'Punch.wav', 'HitPerson.wav', 'BodyHit.wav', 'WebThrow.wav', 'ArrowCharge.wav',
-      'ArrowThrow.wav', 'CanonThrow.wav', 'barrelExplode.wav', 'KnifeThrow.wav', 'KnifeHit.wav',
-      'KnifeHitDown.wav', 'WhipLash.wav', 'WhipCrack.wav', 'MagicWand.wav', 'Dissolve.wav',
-      'SlingShot.wav', 'ObjectHit.wav', 'FreezeHand.wav', 'FreezeExplode.wav', 'Glass_Break_Sound.wav',
-      'AcidAttack.wav', 'Balloon.wav', 'woodenCrateBreak.wav', 'Win.wav', 'BtnPress.wav', 'BG.wav'
-    ];
-
-    // Image Cache Loader
-    const IMG_CACHE = {};
-    function getImg(src) {
-      if (!src) return null;
-      if (!IMG_CACHE[src]) {
-        const img = new Image();
-        img.src = src;
-        IMG_CACHE[src] = img;
-      }
-      return IMG_CACHE[src];
-    }
-
-    // Preload core sprites immediately
-    WEAPONS.forEach(w => { getImg(w.icon); getImg(w.render); getImg(w.stageCard); getImg(w.projectile); getImg(w.handWrap); });
-    SKINS.forEach(s => { getImg(s.sprite); getImg(s.stageCard); });
-    BACKGROUNDS.forEach(b => getImg(b));
-    CALLOUT_SPRITES.forEach(c => getImg(c));
-    [
-      'assets/sprites/SpeechBubble.png', 'assets/sprites/target.png', 'assets/sprites/aim.png',
-      'assets/sprites/G_Line.png', 'assets/sprites/Floor.png', 'assets/sprites/Wall.png',
-      'assets/sprites/Apple.png', 'assets/sprites/Glass.png', 'assets/sprites/Bus.png',
-      'assets/sprites/Fastfood.png', 'assets/sprites/Freez.png', 'assets/sprites/IceForProps.png',
-      'assets/sprites/AcidForProps.png', 'assets/sprites/SpiderWeb.png', 'assets/sprites/Lightning2.png',
-      'assets/sprites/explosion_round_3x3.png', 'assets/sprites/Wound_002.png', 'assets/sprites/Munddi.png',
-      'assets/sprites/character.png', 'assets/sprites/ui_Liquid-1.png', 'assets/sprites/ui_Liquid-2.png',
-      'assets/sprites/ui_Glass.png', 'assets/sprites/ui_Level_Complete.png', 'assets/sprites/ui_SUCCESS.png',
-      'assets/sprites/ui_Star-Bar.png', 'assets/sprites/ui_Star.png', 'assets/sprites/confetti.png',
-      'assets/sprites/Old_spiderman.png', 'assets/sprites/Web_trap.png', 'assets/sprites/ui_Hand.png'
-    ].forEach(p => getImg(p));
-
-    let levelNames = ['Simple', 'Angel', 'Skibidi', 'DancingOnTable', 'MrBeanCar', 'Scolding', 'BoxingRing', 'JohnWick', 'SpidermanMeme', 'Punch'];
-
-    let state = {
-      mode: 'UNCLE_RAGDOLL_PUNCH',
-      stage: 1,
-      bgIndex: 0,
-      coins: 1850,
-      gems: 75,
-      combo: 0,
-      knockouts: 0,
-      weapon: WEAPONS[0],
-      skin: SKINS[0],
-      hp: 260,
-      maxHp: 260,
-      sfxEnabled: true,
-      bgmEnabled: false,
-      pointerX: 580,
-      pointerY: 220,
-      winBannerTimer: 0,
-      fillLevel: 0,
-      isPouring: false
+    let settingsState = {
+      safeMode: false,
+      vibration: true,
+      music: true,
+      sound: true,
+      pronoun: 'My',
+      targetNoun: 'Boss'
     };
 
-    const bgmAudio = new Audio('assets/audio/BG.wav');
-    bgmAudio.loop = true;
-    bgmAudio.volume = 0.38;
+    // Audio Cache
+    const audioCache = {};
+    let bgAudio = null;
 
-    function playSfx(file) {
-      if (!state.sfxEnabled || !file) return;
+    function playSfx(name) {
+      if (!settingsState.sound) return;
       try {
-        const a = new Audio(`assets/audio/${file}`);
-        a.volume = 0.65;
-        a.play().catch(() => {});
+        if (!audioCache[name]) {
+          audioCache[name] = new Audio(`/assets/audio/${name}.wav`);
+        }
+        const clone = audioCache[name].cloneNode();
+        clone.volume = 0.75;
+        clone.play().catch(() => {});
       } catch (e) {}
     }
 
-    function toggleSfx() {
-      state.sfxEnabled = !state.sfxEnabled;
-      const btn = document.getElementById('btnSfxToggle');
-      btn.classList.toggle('active', state.sfxEnabled);
-      btn.innerHTML = `<img src="assets/sprites/Icon-Sound.png" alt="SFX" /> SFX: ${state.sfxEnabled ? 'ON' : 'OFF'}`;
-      if (state.sfxEnabled) playSfx('BtnPress.wav');
+    function updateBgMusic() {
+      try {
+        if (!bgAudio) {
+          bgAudio = new Audio('/assets/audio/BG.wav');
+          bgAudio.loop = true;
+          bgAudio.volume = 0.32;
+        }
+        if (settingsState.music) {
+          bgAudio.play().catch(() => {});
+        } else {
+          bgAudio.pause();
+        }
+      } catch (e) {}
     }
 
-    function toggleBgm() {
-      state.bgmEnabled = !state.bgmEnabled;
-      const btn = document.getElementById('btnBgmToggle');
-      btn.classList.toggle('active', state.bgmEnabled);
-      btn.innerHTML = `<img src="assets/sprites/Icon-Music.png" alt="BGM" /> BGM: ${state.bgmEnabled ? 'ON' : 'OFF'}`;
-      if (state.bgmEnabled) {
-        bgmAudio.play().catch(() => {});
-      } else {
-        bgmAudio.pause();
+    // =========================================================================
+    // 2. RESPONSIVE 1080x1920 SCALING
+    // =========================================================================
+    function fitViewport() {
+      const wrapper = document.getElementById('viewport-wrapper');
+      const scaleX = window.innerWidth / 1080;
+      const scaleY = window.innerHeight / 1920;
+      const scale = Math.min(scaleX, scaleY);
+      wrapper.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitViewport);
+    fitViewport();
+
+    // Load LevelSequenceData0.json
+    fetch('/assets/data/LevelSequenceData0.json')
+      .then(r => r.json())
+      .then(data => {
+        if (data && Array.isArray(data.levelNames) && data.levelNames.length > 0) {
+          levelSequence = data.levelNames;
+          updateLevelHud();
+        }
+      })
+      .catch(() => {});
+
+    // Load Master XML Design Specification (/assets/data/ui_design_spec.xml) so Designer edits apply automatically
+    function argbHexToCss(hex) {
+      if (!hex || !hex.startsWith('#')) return hex;
+      if (hex.length === 9) {
+        const a = (parseInt(hex.slice(1, 3), 16) / 255).toFixed(3);
+        const r = parseInt(hex.slice(3, 5), 16);
+        const g = parseInt(hex.slice(5, 7), 16);
+        const b = parseInt(hex.slice(7, 9), 16);
+        return `rgba(${r}, ${g}, ${b}, ${a})`;
+      }
+      return hex;
+    }
+
+    fetch('/assets/data/ui_design_spec.xml')
+      .then(r => r.text())
+      .then(xmlText => {
+        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+        doc.querySelectorAll('ColorPalette > Color').forEach(node => {
+          const name = node.getAttribute('name');
+          const hex = node.getAttribute('hex');
+          if (name && hex) {
+            const cssVar = '--' + name.replace(/_/g, '-');
+            document.documentElement.style.setProperty(cssVar, argbHexToCss(hex));
+          }
+        });
+        doc.querySelectorAll('WeaponsCatalog > Weapon').forEach((node, idx) => {
+          if (WEAPONS[idx]) {
+            WEAPONS[idx].name = node.getAttribute('name') || WEAPONS[idx].name;
+            WEAPONS[idx].icon = '/assets/sprites/' + (node.getAttribute('hudIcon') || 'punch.png');
+            WEAPONS[idx].shopCard = '/assets/sprites/' + (node.getAttribute('shopCard') || '1.png');
+            WEAPONS[idx].unlockRender = '/assets/sprites/' + (node.getAttribute('unlockRender') || 'PunchRender.png');
+            WEAPONS[idx].prompt = node.getAttribute('prompt') || WEAPONS[idx].prompt;
+            WEAPONS[idx].crosshair = '/assets/sprites/' + (node.getAttribute('crosshair') || 'target.png');
+            WEAPONS[idx].unlockLvl = parseInt(node.getAttribute('unlockLevel') || WEAPONS[idx].unlockLvl, 10);
+          }
+        });
+        doc.querySelectorAll('SkinsCatalog > Skin').forEach((node, idx) => {
+          if (SKINS[idx]) {
+            SKINS[idx].name = node.getAttribute('name') || SKINS[idx].name;
+            SKINS[idx].sprite = '/assets/sprites/' + (node.getAttribute('sprite') || 'Default.png');
+            SKINS[idx].unlockLvl = parseInt(node.getAttribute('unlockLevel') || SKINS[idx].unlockLvl, 10);
+          }
+        });
+        renderWeaponScrollBar();
+        renderShopPopup();
+      })
+      .catch(() => {});
+
+    // =========================================================================
+    // 3. BUILD ORIGINAL LEFT-SIDE VERTICAL WEAPON SCROLL BAR & TWO-COLUMN SHOP
+    // =========================================================================
+    function renderWeaponScrollBar() {
+      const viewport = document.getElementById('weapon-scroll-viewport');
+      viewport.innerHTML = '';
+      WEAPONS.forEach((w, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'controller-slot u-btn' + (idx === activeWeaponIndex ? ' active' : '');
+        slot.onclick = () => {
+          playSfx('BtnPress');
+          if (!w.unlocked) {
+            pendingUnlockWeaponIndex = idx;
+            openFeatureUnlockPanel(idx);
+            return;
+          }
+          selectWeapon(idx);
+        };
+
+        let lockedHtml = '';
+        if (!w.unlocked) {
+          lockedHtml = `
+            <div class="locked-overlay">
+              <img class="locked-padlock" src="/assets/sprites/lock.png" alt="Lock" />
+              <div class="locked-inner-bar">Lvl ${w.unlockLvl}</div>
+            </div>
+          `;
+        }
+
+        slot.innerHTML = `
+          <div class="slot-outline"></div>
+          <div class="slot-bg"></div>
+          <img class="slot-icon" src="${w.icon}" alt="${w.name}" />
+          ${lockedHtml}
+        `;
+        viewport.appendChild(slot);
+      });
+    }
+
+    function renderShopPopup() {
+      const container = document.getElementById('shop-scroll-view');
+      container.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const w = WEAPONS[i];
+        const s = SKINS[i];
+        const row = document.createElement('div');
+        row.className = 'shop-paired-row';
+
+        // Left Weapon Card (566x436) with authentic ui_Slot-Frame.png when selected
+        const wEquipped = (i === activeWeaponIndex);
+        const wCard = document.createElement('div');
+        wCard.className = 'shop-weapon-card u-btn' + (wEquipped ? ' equipped' : '');
+        wCard.onclick = () => {
+          playSfx('BtnPress');
+          w.unlocked = true;
+          selectWeapon(i);
+          renderShopPopup();
+          renderWeaponScrollBar();
+        };
+        wCard.innerHTML = `
+          <img class="weapon-scene-img" src="${w.shopCard}" alt="${w.name}" />
+          ${wEquipped ? `<img class="weapon-selected-frame" src="/assets/sprites/ui_Slot-Frame.png" alt="Selected" />` : ''}
+          ${wEquipped ? `<img class="weapon-tick" src="/assets/sprites/ui_Check.png" alt="Equipped" />` : ''}
+          ${!w.unlocked ? `<img class="weapon-lock" src="/assets/sprites/ui_Lock_29.png" alt="Locked" />` : ''}
+          <div class="weapon-bar">
+            <img src="/assets/sprites/ui_AD-Icon.png" alt="AD" />
+            <span>Lvl ${w.unlockLvl}</span>
+          </div>
+        `;
+
+        // Right Character Skin Pedestal (209x470)
+        const sEquipped = (i === activeSkinIndex);
+        const sCard = document.createElement('div');
+        sCard.className = 'shop-skin-card u-btn';
+        sCard.onclick = () => {
+          playSfx('BtnPress');
+          s.unlocked = true;
+          activeSkinIndex = i;
+          loadSkinSprite(s.sprite);
+          renderShopPopup();
+        };
+        sCard.innerHTML = `
+          <img class="skin-pedestal" src="/assets/sprites/Character-Base.png" alt="Base" />
+          <img class="skin-render" src="${s.sprite}" alt="${s.name}" />
+          ${!s.unlocked ? `<img class="skin-lock" src="/assets/sprites/ui_Lock_29.png" alt="Locked" />` : ''}
+          <div class="skin-bar">
+            <span>Lvl ${s.unlockLvl}</span>
+          </div>
+          ${sEquipped ? `<img class="skin-tick" src="/assets/sprites/ui_Check.png" alt="Selected" />` : ''}
+        `;
+
+        row.appendChild(wCard);
+        row.appendChild(sCard);
+        container.appendChild(row);
       }
     }
 
-    function testAllWavs() {
-      playSfx('Punch.wav');
-      setTimeout(() => playSfx('HitPerson.wav'), 180);
-      setTimeout(() => playSfx('Win.wav'), 420);
+    function selectWeapon(idx) {
+      activeWeaponIndex = idx;
+      const w = WEAPONS[idx];
+      document.getElementById('help-text-prompt').textContent = w.prompt;
+      const ch = document.getElementById('crosshair-img');
+      ch.src = w.crosshair;
+      ch.style.width = w.crosshairSize + 'px';
+      ch.style.height = w.crosshairSize + 'px';
+      loadWeaponSprite(w.icon);
+      renderWeaponScrollBar();
     }
 
-    function cycleBg(idx) {
-      playSfx('BtnPress.wav');
-      state.bgIndex = idx % BACKGROUNDS.length;
+    let weaponScrollOpen = true;
+    function toggleWeaponScroll(force) {
+      weaponScrollOpen = typeof force === 'boolean' ? force : !weaponScrollOpen;
+      const view = document.getElementById('weapon-scroll-view');
+      view.classList.toggle('collapsed', !weaponScrollOpen);
     }
 
-    const canvas = document.getElementById('gameCanvas');
+    // =========================================================================
+    // 4. SETTINGS POPUP & TARGET TITLE DROPDOWN
+    // =========================================================================
+    function getFullTargetTitle() {
+      if (!settingsState.pronoun) return settingsState.targetNoun;
+      return `${settingsState.pronoun} ${settingsState.targetNoun}`;
+    }
+
+    function renderTargetOptionsList() {
+      const list = document.getElementById('target-options-list');
+      list.innerHTML = '';
+      TARGET_NAMES.forEach(noun => {
+        const selected = (noun === settingsState.targetNoun);
+        const row = document.createElement('div');
+        row.className = 'target-option-row u-btn';
+        row.onclick = () => {
+          playSfx('BtnPress');
+          settingsState.targetNoun = noun;
+          updateTargetDropdownUi();
+          renderTargetOptionsList();
+          toggleTargetDropdown(false);
+        };
+        row.innerHTML = `
+          ${selected ? `<img class="opt-check" src="/assets/sprites/Check.png" alt="Check" />` : ''}
+          <span class="opt-label">${noun}</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function selectPronoun(p) {
+      playSfx('BtnPress');
+      settingsState.pronoun = p;
+      document.getElementById('pdot-none').classList.toggle('hidden', p !== '');
+      document.getElementById('pdot-my').classList.toggle('hidden', p !== 'My');
+      document.getElementById('pdot-your').classList.toggle('hidden', p !== 'Your');
+      updateTargetDropdownUi();
+    }
+
+    function updateTargetDropdownUi() {
+      document.getElementById('target-dropdown-text').textContent = getFullTargetTitle();
+    }
+
+    function toggleTargetDropdown(force) {
+      const obj = document.getElementById('target-options-object');
+      const isHidden = obj.classList.contains('hidden');
+      const show = typeof force === 'boolean' ? force : isHidden;
+      obj.classList.toggle('hidden', !show);
+    }
+
+    function toggleSettingState(key) {
+      settingsState[key] = !settingsState[key];
+      const on = settingsState[key];
+      const elMap = {
+        safeMode: 'toggle-safemode',
+        vibration: 'toggle-vibration',
+        music: 'toggle-music',
+        sound: 'toggle-sound'
+      };
+      const el = document.getElementById(elMap[key]);
+      el.classList.toggle('on', on);
+      el.classList.toggle('off', !on);
+      el.querySelector('.slider-base').src = on ? '/assets/sprites/Toggle-Base-On.png' : '/assets/sprites/Toggle-Base-Off.png';
+      el.querySelector('.knob-bg').src = on ? '/assets/sprites/Toggle-Btn-On.png' : '/assets/sprites/Toggle-Btn-Off.png';
+      if (key === 'safeMode') {
+        const iconEl = el.querySelector('.knob-icon');
+        iconEl.src = on ? '/assets/sprites/Toggle-Text-On.png' : '/assets/sprites/Toggle-Text-Off.png';
+        iconEl.classList.toggle('text-on', on);
+        iconEl.classList.toggle('text-off', !on);
+      }
+      if (key === 'music') updateBgMusic();
+      playSfx('BtnPress');
+    }
+
+    function toggleSettingsPopup(show) {
+      document.getElementById('settings-popup').classList.toggle('hidden', !show);
+      if (show) renderTargetOptionsList();
+    }
+
+    function toggleShopPopup(show) {
+      document.getElementById('shop-popup').classList.toggle('hidden', !show);
+      if (show) renderShopPopup();
+    }
+
+    function openFeatureUnlockPanel(idx) {
+      const w = WEAPONS[idx] || WEAPONS[1];
+      document.getElementById('unlock-weapon-render').src = w.unlockRender;
+      showOriginalScreen('unlock');
+    }
+
+    function unlockFeaturedWeapon() {
+      const w = WEAPONS[pendingUnlockWeaponIndex];
+      if (w) {
+        w.unlocked = true;
+        selectWeapon(pendingUnlockWeaponIndex);
+      }
+      showOriginalScreen('gameplay');
+    }
+
+    function setRatingStars(count) {
+      playSfx('BtnPress');
+      const stars = document.querySelectorAll('#rate-star-bar .rate-star-btn');
+      stars.forEach((s, i) => s.classList.toggle('inactive', i >= count));
+    }
+
+    function toggleNoAdPanel(show) {
+      document.getElementById('rate-us-canvas').classList.add('hidden');
+      document.getElementById('no-ad-panel').classList.toggle('hidden', !show);
+    }
+
+    // =========================================================================
+    // 5. SCREEN SWITCHER FOR ALL 10 ORIGINAL UNITY SCREENS
+    // =========================================================================
+    function showOriginalScreen(screen) {
+      const ids = [
+        'splash-canvas',
+        'neutral-age-screen',
+        'settings-popup',
+        'shop-popup',
+        'level-complete-canvas',
+        'feature-unlock-panel',
+        'rate-us-canvas',
+        'thanks-panel',
+        'no-ad-panel'
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
+      document.querySelectorAll('#debug-screen-bar button').forEach(b => b.classList.remove('active'));
+      const dbgBtn = document.getElementById('dbg-' + screen);
+      if (dbgBtn) dbgBtn.classList.add('active');
+
+      if (screen === 'splash') {
+        document.getElementById('splash-canvas').classList.remove('hidden');
+      } else if (screen === 'age') {
+        document.getElementById('neutral-age-screen').classList.remove('hidden');
+      } else if (screen === 'shop') {
+        renderShopPopup();
+        document.getElementById('shop-popup').classList.remove('hidden');
+      } else if (screen === 'settings') {
+        renderTargetOptionsList();
+        document.getElementById('settings-popup').classList.remove('hidden');
+      } else if (screen === 'unlock') {
+        document.getElementById('feature-unlock-panel').classList.remove('hidden');
+      } else if (screen === 'complete') {
+        document.getElementById('level-complete-canvas').classList.remove('hidden');
+      } else if (screen === 'rate') {
+        document.getElementById('rate-us-canvas').classList.remove('hidden');
+      } else if (screen === 'thanks') {
+        document.getElementById('thanks-panel').classList.remove('hidden');
+      } else if (screen === 'noad') {
+        document.getElementById('no-ad-panel').classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. FULL-SCREEN 1080x1920 ROOM GAMEPLAY & FULL ANIMATION ENGINE
+    //    (Articulated 6-Slice Ragdoll + 8 Pose Clips + 10 Weapon Animations + VFX)
+    // =========================================================================
+    const canvas = document.getElementById('game-room-canvas');
     const ctx = canvas.getContext('2d');
 
-    // Articulated Character & Physics Entities
-    let bossEntity = {
-      x: 610, y: 270, baseX: 610, baseY: 270,
-      vx: 0, vy: 0, angle: 0, vAngle: 0,
-      scaleX: 1, scaleY: 1,
-      frozen: false, acid: false, webbed: false,
-      bruises: [], stuckItems: [],
-      calloutImg: CALLOUT_SPRITES[0],
-      calloutTimer: 120
+    function loadImg(src) {
+      const im = new Image();
+      im.src = src;
+      return im;
+    }
+
+    const imgRoomWall  = loadImg('/assets/sprites/Wall.png');
+    const imgRoomFloor = loadImg('/assets/sprites/Floor.png');
+    const imgCarpet    = loadImg('/assets/sprites/Carpet.png');
+    const imgPoster1   = loadImg('/assets/sprites/Poster_1.png');
+    const imgPoster2   = loadImg('/assets/sprites/Poster_2.png');
+    const imgPoster3   = loadImg('/assets/sprites/Poster_3.png');
+    const imgCensored  = loadImg('/assets/sprites/ui_cencered_EffectGreen.png');
+    const imgNeonSign  = loadImg('/assets/sprites/Punch-Me-Level.png');
+    const imgMunddi    = loadImg('/assets/sprites/Munddi.png');
+    const imgSkin      = loadImg(SKINS[0].sprite);
+    const imgWeapon    = loadImg(WEAPONS[0].icon);
+    const imgBubble    = loadImg('/assets/sprites/SpeechBubble.png');
+    const imgNameBub   = loadImg('/assets/sprites/Speech-Bubble.png');
+    const imgTaunt     = loadImg(TAUNT_SPRITES[0]);
+    const imgPropApple = loadImg('/assets/sprites/Apple.png');
+    const imgPropGlass = loadImg('/assets/sprites/Glass.png');
+    const imgConfetti  = loadImg('/assets/sprites/confetti.png');
+
+    // Original Unity VFX, Projectile & Decal Sprites from sharedassets1 & resources
+    const imgLightning1 = loadImg('/assets/sprites/Lightning1.png');
+    const imgLightning2 = loadImg('/assets/sprites/Lightning2.png');
+    const imgMagicOrb   = loadImg('/assets/sprites/magic_orb2.png');
+    const imgIceBlock   = loadImg('/assets/sprites/Ice.png');
+    const imgIceShard   = loadImg('/assets/sprites/Ice_2.png');
+    const imgFreezeOv   = loadImg('/assets/sprites/Freez.png');
+    const imgAcidSplash = loadImg('/assets/sprites/Acid_1.png');
+    const imgAcidDecal  = loadImg('/assets/sprites/AcidForProps.png');
+    const imgSpiderWeb  = loadImg('/assets/sprites/SpiderWeb.png');
+    const imgWebTrap    = loadImg('/assets/sprites/Web_trap.png');
+    const imgMuzzle     = loadImg('/assets/sprites/Muzzle8.png');
+    const imgMetalBall  = loadImg('/assets/sprites/Rusted_metal_ball.png');
+    const imgFire       = loadImg('/assets/sprites/Fire21.png');
+    const imgSmoke      = loadImg('/assets/sprites/Smoke17.png');
+    const imgShockwave  = loadImg('/assets/sprites/DistortionRing6.png');
+    const imgSparks     = loadImg('/assets/sprites/Sparks4.png');
+    const imgArrowProj  = loadImg('/assets/sprites/arrow_1.png');
+    const imgBowWeapon  = loadImg('/assets/sprites/Bow_and_arrow.png');
+    const imgKnifeProj  = loadImg('/assets/sprites/KnifeRender.png');
+    const imgWound      = loadImg('/assets/sprites/Wound_002.png');
+    const imgStar       = loadImg('/assets/sprites/Star.png');
+    const imgHeart      = loadImg('/assets/sprites/Heart.png');
+    const imgMusicNote  = loadImg('/assets/sprites/musical-note.png');
+    const imgGlowRing   = loadImg('/assets/sprites/glowyring.png');
+
+    function loadSkinSprite(src) { imgSkin.src = src; }
+    function loadWeaponSprite(src) { imgWeapon.src = src; }
+
+    // 8 Original Character Pose / Scenario Clips (from resources.assets)
+    const POSE_CLIPS = [
+      { id: 'BoxingIdle',   label: 'Boxing Idle (Weave)' },
+      { id: 'GangnamDance', label: 'NeckDance / Gangnam' },
+      { id: 'MoonWalk',     label: 'Moon Walk Glide' },
+      { id: 'SelfiePose',   label: 'Taking Selfies' },
+      { id: 'DodgeWeave',   label: 'Dodge Left / Right' },
+      { id: 'OfficeTyping', label: 'Manager / Office Pose' },
+      { id: 'GuitarRock',   label: 'Guitar / Piano Jam' },
+      { id: 'TauntWave',    label: 'IdleForSlap / Taunt' }
+    ];
+    let forcedPoseIndex = -1; // -1 = Auto per level
+
+    function cycleCharacterPoseClip() {
+      playSfx('BtnPress');
+      forcedPoseIndex = (forcedPoseIndex + 2) % (POSE_CLIPS.length + 1) - 1;
+      const btn = document.getElementById('dbg-pose');
+      if (forcedPoseIndex === -1) {
+        btn.textContent = '🎬 Pose: AUTO (Level Clip)';
+      } else {
+        btn.textContent = `🎬 Pose: ${POSE_CLIPS[forcedPoseIndex].label}`;
+      }
+    }
+
+    function getActivePoseClip() {
+      if (forcedPoseIndex >= 0) return POSE_CLIPS[forcedPoseIndex];
+      return POSE_CLIPS[currentLevelIndex % POSE_CLIPS.length];
+    }
+
+    let targetsKnocked = 0;
+    let targetsTotal = 1;
+    let cameraShake = 0;
+    let pointerAimX = 540;
+    let pointerAimY = 720;
+
+    // Articulated 6-Slice Ragdoll State + Stuck Projectiles & Decals
+    let ragdoll = {
+      x: 540,
+      y: 860,
+      vx: 0,
+      vy: 0,
+      angle: 0,
+      vAngle: 0,
+      hp: 3,
+      maxHp: 3,
+      knockedOut: false,
+      spawnDropY: 0,
+      frozen: 0,
+      acid: 0,
+      webbed: 0,
+      levitate: 0,
+      hitFlash: 0,
+      tauntTimer: 0,
+      // 6 vertical body slices (0=Head, 1=Shoulders/Chest, 2=MidTorso, 3=Hips, 4=Thighs, 5=Feet)
+      sliceOffsetX: [0, 0, 0, 0, 0, 0],
+      sliceVelX:    [0, 0, 0, 0, 0, 0],
+      sliceRot:     [0, 0, 0, 0, 0, 0],
+      stuckItems:   [] // { type: 'arrow'|'knife'|'wound'|'web'|'acid', lx, ly, angle, scale }
     };
 
-    let props = [];
-    let spider = { x: 580, y: 210, t: 0, legs: [], webbedVictims: [] };
-    let fist = { x: 170, y: 420, tx: 170, ty: 420, active: false, timer: 0, impactTimer: 0, impactX: 0, impactY: 0 };
-    let particles = [];
-    let floatingTexts = [];
+    // Desk Props Physics (Apple.png & Glass.png)
+    let deskProps = [
+      { id: 'apple', img: imgPropApple, x: 312, y: 1040, baseX: 312, baseY: 1040, w: 85, h: 92, vx: 0, vy: 0, angle: 0, vAngle: 0, flying: false },
+      { id: 'glass', img: imgPropGlass, x: 766, y: 1025, baseX: 766, baseY: 1025, w: 72, h: 122, vx: 0, vy: 0, angle: 0, vAngle: 0, flying: false }
+    ];
 
-    function resetStageEntities() {
-      state.maxHp = Math.round((240 + state.stage * 35) * state.skin.mult);
-      state.hp = state.maxHp;
-      state.fillLevel = 0;
+    // First-person weapon animation & active projectiles/shockwaves
+    let armState = {
+      active: false,
+      t: 0,
+      targetX: 540,
+      targetY: 720,
+      hitDone: false,
+      recoil: 0
+    };
 
-      bossEntity = {
-        x: 610, y: 265, baseX: 610, baseY: 265,
-        vx: 0, vy: 0, angle: 0, vAngle: 0,
-        scaleX: 1, scaleY: 1,
-        frozen: false, acid: false, webbed: false,
-        bruises: [], stuckItems: [],
-        calloutImg: CALLOUT_SPRITES[state.stage % CALLOUT_SPRITES.length],
-        calloutTimer: 180
-      };
+    let projectiles = []; // { type, x, y, vx, vy, tx, ty, angle, spin, scale, progress }
+    let shockwaves  = []; // { x, y, r, maxR, alpha, color, sprite }
+    let particles   = []; // { x, y, vx, vy, size, color, life, maxLife, img, angle, vAngle, gravity }
+    let floatingTexts = []; // { x, y, vy, text, color, life, scale }
 
-      props = [
-        { name: 'Apple', sprite: 'assets/sprites/Apple.png', x: 430, y: 345, w: 64, h: 70, vx: 0, vy: 0, broken: false, sfx: 'ObjectHit.wav' },
-        { name: 'Glass', sprite: 'assets/sprites/Glass.png', x: 495, y: 340, w: 62, h: 95, vx: 0, vy: 0, broken: false, sfx: 'Glass_Break_Sound.wav' },
-        { name: 'Fastfood', sprite: 'assets/sprites/Fastfood.png', x: 755, y: 345, w: 84, h: 84, vx: 0, vy: 0, broken: false, sfx: 'woodenCrateBreak.wav' },
-        { name: 'BusProp', sprite: 'assets/sprites/Bus.png', x: 340, y: 355, w: 125, h: 64, vx: 0, vy: 0, broken: false, sfx: 'barrelExplode.wav' }
-      ];
-
-      spider = {
-        x: 575, y: 205, t: 0,
-        legs: [-1, 1].flatMap(side => [0, 1, 2].map(idx => ({
-          side, idx, hp: 85, severed: false, kx: 0, ky: 0, fx: 0, fy: 0
-        })))
-      };
-
-      refreshHud();
+    function resetLevelState() {
+      const lvlNum = currentLevelIndex + 1;
+      targetsTotal = (lvlNum % 2 === 0) ? 2 : 1;
+      targetsKnocked = 0;
+      resetRagdollEntity();
+      resetDeskProps();
+      updateLevelHud();
     }
 
-    function refreshHud() {
-      const lvlName = levelNames[(state.stage - 1) % levelNames.length] || `Stage ${state.stage}`;
-      document.getElementById('coinDisplay').textContent = `${state.coins.toLocaleString()} Coins`;
-      document.getElementById('gemDisplay').textContent = `${state.gems} Gems`;
-      document.getElementById('stageDisplay').textContent = `Lv.${state.stage}: ${lvlName}`;
-      document.getElementById('bossTitle').textContent = `${state.skin.name} • Lv.${state.stage} (${lvlName})`;
-      document.getElementById('comboText').textContent = `Combo: ${state.combo}x | KOs: ${state.knockouts} | Weapon: ${state.weapon.name}`;
-      document.getElementById('hudSkinIcon').src = state.skin.sprite;
-
-      document.getElementById('sideWeaponRender').src = state.weapon.render;
-      document.getElementById('sideWeaponName').textContent = state.weapon.name;
-      document.getElementById('sideWeaponStats').textContent = `DMG: ${state.weapon.dmg} • Force: ${state.weapon.force} • SFX: ${state.weapon.launchSfx}`;
-      document.getElementById('sideStageCard').src = state.weapon.stageCard || state.skin.stageCard;
-
-      const pct = Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100));
-      document.getElementById('hpFill').style.width = `${pct}%`;
-      document.getElementById('hpText').textContent = `${state.hp} / ${state.maxHp} HP` + (state.hp === 0 ? ' — LEVEL COMPLETE!' : '');
+    function resetDeskProps() {
+      deskProps.forEach(p => {
+        p.x = p.baseX;
+        p.y = p.baseY;
+        p.vx = 0;
+        p.vy = 0;
+        p.angle = 0;
+        p.vAngle = 0;
+        p.flying = false;
+      });
     }
 
+    function resetRagdollEntity() {
+      ragdoll.x = 540;
+      ragdoll.y = 860;
+      ragdoll.vx = 0;
+      ragdoll.vy = 0;
+      ragdoll.angle = 0;
+      ragdoll.vAngle = 0;
+      ragdoll.hp = 3;
+      ragdoll.maxHp = 3;
+      ragdoll.knockedOut = false;
+      ragdoll.spawnDropY = -280; // Drop-in bounce animation (`GettingUp`)
+      ragdoll.frozen = 0;
+      ragdoll.acid = 0;
+      ragdoll.webbed = 0;
+      ragdoll.levitate = 0;
+      ragdoll.hitFlash = 0;
+      ragdoll.sliceOffsetX = [0, 0, 0, 0, 0, 0];
+      ragdoll.sliceVelX    = [0, 0, 0, 0, 0, 0];
+      ragdoll.sliceRot     = [0, 0, 0, 0, 0, 0];
+      ragdoll.stuckItems   = [];
+      imgTaunt.src = TAUNT_SPRITES[Math.floor(Math.random() * TAUNT_SPRITES.length)];
+    }
+
+    function updateLevelHud() {
+      const lvlNum = currentLevelIndex + 1;
+      const lvlName = levelSequence[currentLevelIndex % levelSequence.length] || 'Simple';
+      document.getElementById('level-count-text').textContent = `Level ${lvlNum}`;
+      document.getElementById('level-count-text').title = `Scene: ${lvlName}`;
+      document.getElementById('kill-counter-text').textContent = `${targetsKnocked}/${targetsTotal}`;
+      // Pop animation on CountingBar
+      const cb = document.getElementById('counting-bar');
+      cb.style.transition = 'transform 0.14s cubic-bezier(0.2, 1.5, 0.4, 1)';
+      cb.style.transform = 'scale(1.26)';
+      setTimeout(() => { cb.style.transform = 'scale(1)'; }, 150);
+    }
+
+    function changeLevel(delta) {
+      playSfx('BtnPress');
+      currentLevelIndex = (currentLevelIndex + delta + levelSequence.length) % levelSequence.length;
+      resetLevelState();
+    }
+
+    function onNextLevelButton() {
+      document.getElementById('level-complete-canvas').classList.add('hidden');
+      currentLevelIndex = (currentLevelIndex + 1) % levelSequence.length;
+      resetLevelState();
+      if ((currentLevelIndex + 1) % 3 === 0) {
+        openFeatureUnlockPanel((currentLevelIndex % 9) + 1);
+      }
+    }
+
+    // Track pointer hover/move for DodgeWeave pose & crosshair
     canvas.addEventListener('pointermove', (e) => {
       const rect = canvas.getBoundingClientRect();
-      state.pointerX = (e.clientX - rect.left) * (canvas.width / rect.width);
-      state.pointerY = (e.clientY - rect.top) * (canvas.height / rect.height);
+      pointerAimX = (e.clientX - rect.left) * (1080 / rect.width);
+      pointerAimY = (e.clientY - rect.top) * (1920 / rect.height);
     });
 
-    canvas.addEventListener('pointerup', () => {
-      state.isPouring = false;
-    });
-
+    // Handle pointer tap inside 1080x1920 room canvas
     canvas.addEventListener('pointerdown', (e) => {
       const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-      state.pointerX = x;
-      state.pointerY = y;
+      const scaleX = 1080 / rect.width;
+      const scaleY = 1920 / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
+      pointerAimX = x;
+      pointerAimY = y;
 
-      // Click on Next button when Win Banner is visible
-      if (state.winBannerTimer > 0 && x > 340 && x < 560 && y > 340 && y < 440) {
-        playSfx('BtnPress.wav');
-        state.winBannerTimer = 0;
-        nextStage();
-        return;
-      }
+      // Move crosshair with scale pulse
+      const ch = document.getElementById('crosshair-img');
+      ch.style.left = x + 'px';
+      ch.style.top = y + 'px';
+      ch.style.transform = 'translate(-50%, -50%) scale(1.28)';
+      setTimeout(() => { ch.style.transform = 'translate(-50%, -50%) scale(1.0)'; }, 120);
 
-      fist.tx = x;
-      fist.ty = y;
-      fist.active = true;
-      fist.timer = 14;
-      playSfx(state.weapon.launchSfx);
+      // Hide tutorial hand after first punch
+      document.getElementById('tutorial-hand-icon').classList.add('hidden');
 
-      if (state.mode === 'UNCLE_RAGDOLL_PUNCH') {
-        // Check Interactive Props
-        props.forEach(p => {
-          if (!p.broken && Math.hypot(p.x - x, p.y - y) < 62) {
-            p.broken = true;
-            playSfx(p.sfx);
-            state.coins += 25;
-            state.hp = Math.max(0, state.hp - 55);
-            fist.impactX = p.x; fist.impactY = p.y; fist.impactTimer = 14;
-            floatingTexts.push({ x: p.x, y: p.y - 20, text: `SMASHED ${p.name.toUpperCase()}! -55`, color: '#38bdf8', life: 40 });
-            for (let i = 0; i < 16; i++) {
-              particles.push({ x: p.x, y: p.y, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.8) * 14, c: '#facc15', life: 32, size: 7 });
-            }
-          }
+      // Launch Weapon Attack or Projectile!
+      const w = WEAPONS[activeWeaponIndex];
+      playSfx(w.sfxLaunch);
+      armState.active = true;
+      armState.t = 0;
+      armState.targetX = x;
+      armState.targetY = y;
+      armState.hitDone = false;
+
+      // For ranged projectile weapons (slingshot, canon, arrow, knife), spawn in-flight projectile
+      if (['slingshot', 'canon', 'arrow', 'knife'].includes(w.id)) {
+        armState.recoil = 48;
+        projectiles.push({
+          type: w.id,
+          x: 580,
+          y: 1480,
+          sx: 580,
+          sy: 1480,
+          tx: x,
+          ty: y,
+          progress: 0,
+          speed: w.id === 'canon' ? 0.085 : 0.095,
+          angle: Math.atan2(y - 1480, x - 580),
+          spin: 0
         });
-
-        // Check Boss Hit (Head vs Torso)
-        const dx = x - bossEntity.x;
-        const dy = y - bossEntity.y;
-        if (Math.abs(dx) < 95 && Math.abs(dy) < 165) {
-          const isHeadshot = dy < -30;
-          const mult = isHeadshot ? 1.6 : 1.0;
-          const dmg = Math.round(state.weapon.dmg * mult);
-          const prevHp = state.hp;
-          state.hp = Math.max(0, state.hp - dmg);
-          state.combo++;
-          state.coins += isHeadshot ? 45 : 25;
-
-          setTimeout(() => playSfx(state.weapon.hitSfx), 70);
-
-          // Apply Physics Impulse
-          const dir = x < bossEntity.x ? 1 : -1;
-          bossEntity.vx += dir * state.weapon.force * 0.85;
-          bossEntity.vy -= state.weapon.force * 0.65;
-          bossEntity.vAngle += dir * (isHeadshot ? 0.28 : 0.15);
-          bossEntity.scaleX = 1.28;
-          bossEntity.scaleY = 0.76;
-
-          fist.impactX = x;
-          fist.impactY = y;
-          fist.impactTimer = 16;
-
-          // Weapon status effects
-          if (state.weapon.freeze) bossEntity.frozen = true;
-          if (state.weapon.acid) bossEntity.acid = true;
-          if (state.weapon.webTrap) bossEntity.webbed = true;
-          if (state.weapon.stickProjectile && bossEntity.stuckItems.length < 8) {
-            bossEntity.stuckItems.push({
-              img: state.weapon.stickProjectile,
-              ox: dx * 0.5,
-              oy: dy * 0.5,
-              angle: (Math.random() - 0.5) * 0.6
-            });
-          }
-          if (bossEntity.bruises.length < 6) {
-            bossEntity.bruises.push({ ox: dx * 0.45, oy: dy * 0.45 });
-          }
-
-          // Reaction Speech Bubble Callout
-          bossEntity.calloutImg = CALLOUT_SPRITES[Math.floor(Math.random() * CALLOUT_SPRITES.length)];
-          bossEntity.calloutTimer = 110;
-
-          floatingTexts.push({
-            x, y: y - 25,
-            text: isHeadshot ? `HEADSHOT! -${dmg} HP` : `POW! -${dmg} HP`,
-            color: isHeadshot ? '#facc15' : '#f43f5e',
-            life: 42
-          });
-
-          for (let i = 0; i < 18; i++) {
+        // Muzzle flash & smoke for cannon
+        if (w.id === 'canon') {
+          cameraShake = 18;
+          shockwaves.push({ x: 580, y: 1420, r: 20, maxR: 220, alpha: 0.95, sprite: imgMuzzle });
+          for (let i = 0; i < 12; i++) {
             particles.push({
-              x, y,
-              vx: (Math.random() - 0.5) * 16,
-              vy: (Math.random() - 0.8) * 15,
-              c: state.weapon.color,
-              life: 34,
-              size: isHeadshot ? 8 : 6
+              x: 580 + (Math.random() - 0.5) * 60,
+              y: 1420 + (Math.random() - 0.5) * 40,
+              vx: (Math.random() - 0.5) * 14,
+              vy: -4 - Math.random() * 12,
+              size: 55 + Math.random() * 55,
+              color: '#94a3b8',
+              life: 28,
+              maxLife: 28,
+              img: imgSmoke,
+              angle: Math.random() * 6.28,
+              vAngle: (Math.random() - 0.5) * 0.1,
+              gravity: -0.15
             });
           }
-
-          if (prevHp > 0 && state.hp === 0) {
-            state.knockouts++;
-            state.coins += 200;
-            state.winBannerTimer = 180;
-            setTimeout(() => playSfx('Win.wav'), 240);
-          }
-        }
-      } else if (state.mode === 'MECH_SPIDER_ATTACK') {
-        spider.legs.forEach(l => {
-          if (!l.severed && (Math.hypot(l.fx - x, l.fy - y) < 46 || Math.hypot(l.kx - x, l.ky - y) < 46)) {
-            l.hp -= state.weapon.dmg;
-            playSfx('ObjectHit.wav');
-            fist.impactX = x; fist.impactY = y; fist.impactTimer = 14;
-            if (l.hp <= 0) {
-              l.severed = true;
-              state.hp = Math.max(0, state.hp - 45);
-              playSfx('barrelExplode.wav');
-              floatingTexts.push({ x, y, text: 'SPIDER LEG SEVERED! -45', color: '#38bdf8', life: 40 });
-            }
-          }
-        });
-        if (Math.hypot(spider.x - x, spider.y - y) < 80) {
-          const allSevered = spider.legs.every(l => l.severed);
-          const dmg = Math.round(state.weapon.dmg * (allSevered ? 2.2 : 1.0));
-          const prevHp = state.hp;
-          state.hp = Math.max(0, state.hp - dmg);
-          state.combo++;
-          state.coins += 40;
-          playSfx(state.weapon.hitSfx);
-          fist.impactX = x; fist.impactY = y; fist.impactTimer = 16;
-          floatingTexts.push({ x, y, text: allSevered ? `CRITICAL CORE HIT! -${dmg}` : `SPIDER HIT! -${dmg}`, color: '#facc15', life: 40 });
-          if (prevHp > 0 && state.hp === 0) {
-            state.knockouts++;
-            state.winBannerTimer = 180;
-            setTimeout(() => playSfx('Win.wav'), 220);
-          }
-        }
-      } else if (state.mode === 'PUZZLE_FILL_BONUS') {
-        state.isPouring = true;
-        playSfx('Balloon.wav');
-        state.fillLevel = Math.min(100, state.fillLevel + 18);
-        state.hp = Math.max(0, Math.round(state.maxHp * (1 - state.fillLevel / 100)));
-        floatingTexts.push({ x, y, text: `+18% LIQUID FILL! (${state.fillLevel}%)`, color: '#22c55e', life: 36 });
-        if (state.fillLevel >= 100 && state.winBannerTimer === 0) {
-          state.coins += 250;
-          state.knockouts++;
-          state.winBannerTimer = 180;
-          playSfx('Win.wav');
         }
       }
-
-      refreshHud();
     });
 
-    function drawImageCentered(imgSrc, cx, cy, w, h, angle = 0, alpha = 1) {
-      const img = getImg(imgSrc);
-      if (!img || !img.complete || img.naturalWidth === 0) return false;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.translate(cx, cy);
-      if (angle) ctx.rotate(angle);
-      ctx.drawImage(img, -w / 2, -h / 2, w, h);
-      ctx.restore();
-      return true;
+    function triggerRagdollImpact(tx, ty) {
+      const w = WEAPONS[activeWeaponIndex];
+      playSfx(w.sfxHit);
+      cameraShake = (w.id === 'canon' || w.id === 'punch') ? 22 : 12;
+
+      // 1. Shockwave Ring (glowyring.png)
+      shockwaves.push({
+        x: tx,
+        y: ty,
+        r: 24,
+        maxR: w.id === 'canon' ? 340 : 210,
+        alpha: 0.92,
+        sprite: imgGlowRing
+      });
+
+      // 2. Weapon-specific VFX Burst
+      const pCount = w.id === 'canon' ? 32 : 20;
+      for (let i = 0; i < pCount; i++) {
+        let pImg = null;
+        if (w.id === 'magic') pImg = (i % 2 === 0) ? imgMagicOrb : imgStar;
+        else if (w.id === 'spider') pImg = imgSpiderWeb;
+
+        particles.push({
+          x: tx,
+          y: ty,
+          vx: (Math.random() - 0.5) * 32,
+          vy: (Math.random() - 0.65) * 30,
+          size: 20 + Math.random() * 28,
+          color: settingsState.safeMode ? '#38bdf8' : w.color,
+          life: 26 + Math.floor(Math.random() * 14),
+          maxLife: 40,
+          img: pImg,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.35,
+          gravity: w.id === 'magic' ? -0.2 : 0.85
+        });
+      }
+
+      // 3. Check impact on Desk Props (Apple.png & Glass.png)
+      deskProps.forEach(p => {
+        if (Math.hypot(tx - p.x, ty - p.y) < 220) {
+          p.flying = true;
+          p.vx = (p.x - tx) * 0.22 + (Math.random() - 0.5) * 24;
+          p.vy = -18 - Math.random() * 14;
+          p.vAngle = (Math.random() - 0.5) * 0.45;
+          if (p.id === 'glass') {
+            for (let k = 0; k < 10; k++) {
+              particles.push({
+                x: p.x, y: p.y,
+                vx: (Math.random() - 0.5) * 20, vy: -8 - Math.random() * 14,
+                size: 20 + Math.random() * 18, color: '#7dd3fc',
+                life: 24, maxLife: 24, img: imgIceShard,
+                angle: Math.random() * 6, vAngle: 0.3, gravity: 0.9
+              });
+            }
+          }
+        }
+      });
+
+      // 4. Check impact on Articulated Ragdoll Character
+      const charCenterY = ragdoll.y - 85;
+      const dx = tx - ragdoll.x;
+      const dy = ty - charCenterY;
+      if (Math.hypot(dx, dy) < 310 && !ragdoll.knockedOut) {
+        // Determine which of the 6 body slices (0=Head .. 5=Feet) was struck!
+        const relY = (ty - (ragdoll.y - 320)) / 480; // 0..1 from top of head to feet
+        const hitSlice = Math.max(0, Math.min(5, Math.floor(relY * 6)));
+        const dir = dx >= 0 ? -1 : 1;
+
+        // Apply localized whip impulse to the struck slice and propagate along spine
+        for (let s = 0; s < 6; s++) {
+          const dist = Math.abs(s - hitSlice);
+          const factor = Math.max(0.2, 1 - dist * 0.22);
+          ragdoll.sliceVelX[s] += dir * (36 + Math.random() * 16) * factor;
+          ragdoll.sliceRot[s]  += dir * 0.28 * factor;
+        }
+
+        ragdoll.vx = dir * (16 + Math.random() * 14) - dx * 0.12;
+        ragdoll.vy = w.id === 'canon' ? -34 : -22;
+        ragdoll.vAngle = dir * (0.18 + Math.random() * 0.22);
+        ragdoll.hitFlash = 14;
+
+        // Attach persistent weapon decals / stuck projectiles onto character body!
+        const localX = Math.max(-75, Math.min(75, tx - ragdoll.x));
+        const localY = Math.max(-440, Math.min(-60, ty - (ragdoll.y + 160)));
+        if (w.id === 'arrow') {
+          ragdoll.stuckItems.push({ type: 'arrow', lx: localX, ly: localY, angle: (Math.random() - 0.5) * 0.5 - 0.3, scale: 1.0 });
+        } else if (w.id === 'knife') {
+          ragdoll.stuckItems.push({ type: 'knife', lx: localX, ly: localY, angle: (Math.random() - 0.5) * 0.6 + 0.4, scale: 1.0 });
+        } else if (w.id === 'spider') {
+          ragdoll.webbed = 120;
+          ragdoll.stuckItems.push({ type: 'web', lx: localX * 0.5, ly: localY, angle: Math.random() * 3.14, scale: 1.2 });
+        } else if (w.id === 'acid') {
+          ragdoll.acid = 120;
+          ragdoll.stuckItems.push({ type: 'acid', lx: localX, ly: localY, angle: Math.random() * 3.14, scale: 1.0 });
+        } else if (w.id === 'freezer') {
+          ragdoll.frozen = 130;
+        } else if (w.id === 'magic') {
+          ragdoll.levitate = 95;
+          ragdoll.vy = -28;
+          ragdoll.vAngle = 0.48;
+        } else if (!settingsState.safeMode) {
+          ragdoll.stuckItems.push({ type: 'wound', lx: localX, ly: localY, angle: Math.random() * 3.14, scale: 0.9 });
+        }
+
+        // Floating Comic Hit Word ("POW!", "WHAM!", "FREEZE!", "ZAP!", "BULLSEYE!")
+        const hitWords = {
+          punch: 'POW!', spider: 'THWIP!', whip: 'CRACK!', magic: 'ZAP!',
+          freezer: 'FROZEN!', acid: 'SIZZLE!', slingshot: 'BONK!', canon: 'BOOM!',
+          arrow: 'BULLSEYE!', knife: 'SLASH!'
+        };
+        floatingTexts.push({
+          x: tx,
+          y: ty - 40,
+          vy: -4.5,
+          text: hitWords[w.id] || 'BAM!',
+          color: '#facc15',
+          life: 36,
+          scale: 1.35
+        });
+
+        // Cycle comic taunt sprite on hit
+        imgTaunt.src = TAUNT_SPRITES[Math.floor(Math.random() * TAUNT_SPRITES.length)];
+
+        // Knock desk props when ragdoll flails
+        deskProps.forEach(p => {
+          if (!p.flying && Math.random() < 0.65) {
+            p.flying = true;
+            p.vx = (Math.random() - 0.5) * 26;
+            p.vy = -14 - Math.random() * 10;
+            p.vAngle = (Math.random() - 0.5) * 0.4;
+          }
+        });
+
+        ragdoll.hp -= 1;
+        if (ragdoll.hp <= 0) {
+          ragdoll.knockedOut = true;
+          ragdoll.vy = -38;
+          ragdoll.vx = dir * 28;
+          ragdoll.vAngle = dir * 0.42;
+          targetsKnocked++;
+          updateLevelHud();
+
+          // Spawn celebration confetti & stars on KO
+          for (let c = 0; c < 28; c++) {
+            particles.push({
+              x: ragdoll.x + (Math.random() - 0.5) * 180,
+              y: ragdoll.y - 180,
+              vx: (Math.random() - 0.5) * 24,
+              vy: -12 - Math.random() * 18,
+              size: 28 + Math.random() * 24,
+              color: '#facc15',
+              life: 48,
+              maxLife: 48,
+              img: (c % 3 === 0) ? imgStar : imgConfetti,
+              angle: Math.random() * 6.28,
+              vAngle: (Math.random() - 0.5) * 0.25,
+              gravity: 0.45
+            });
+          }
+
+          setTimeout(() => {
+            if (targetsKnocked >= targetsTotal) {
+              playSfx('Win');
+              showOriginalScreen('complete');
+            } else {
+              resetRagdollEntity();
+              resetDeskProps();
+            }
+          }, 950);
+        }
+      }
     }
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Draw Articulated 6-Slice Character with Active Level Pose Clip + Spine Whip + Stuck Decals
+    function drawArticulatedCharacter(nowSec) {
+      if (!imgSkin.complete || imgSkin.naturalWidth === 0) return;
 
-      // 1. Draw Authentic Extracted Stage Background & Floor
-      const bgImg = getImg(BACKGROUNDS[state.bgIndex]);
-      if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
-        // Tile/cover the background cleanly across the 900x500 canvas
-        ctx.drawImage(bgImg, 0, 0, 320, canvas.height);
-        ctx.drawImage(bgImg, 300, 0, 320, canvas.height);
-        ctx.drawImage(bgImg, 600, 0, 320, canvas.height);
-        ctx.fillStyle = 'rgba(18, 11, 22, 0.32)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else {
-        ctx.fillStyle = '#1d1128';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
+      const pose = getActivePoseClip().id;
+      const sw = imgSkin.naturalWidth;
+      const sh = imgSkin.naturalHeight;
+      const drawW = 260;
+      const drawH = 500;
+      const sliceCount = 6;
+      const sliceSrcH = sh / sliceCount;
+      const sliceDstH = drawH / sliceCount;
 
-      const floorImg = getImg('assets/sprites/Floor.png');
-      if (floorImg && floorImg.complete && floorImg.naturalWidth > 0) {
-        ctx.drawImage(floorImg, 0, 390, 460, 110);
-        ctx.drawImage(floorImg, 450, 390, 460, 110);
-      }
+      ctx.save();
+      ctx.translate(ragdoll.x, ragdoll.y + 160 + ragdoll.spawnDropY);
+      ctx.rotate(ragdoll.angle);
 
-      // Small Picture-in-Picture Stage Scene Reference Card in Top-Left of Canvas
-      const sceneCard = getImg(state.weapon.stageCard || state.skin.stageCard);
-      if (sceneCard && sceneCard.complete && sceneCard.naturalWidth > 0) {
+      if (ragdoll.frozen > 0) ctx.filter = 'hue-rotate(175deg) saturate(2.4) brightness(1.25)';
+      else if (ragdoll.acid > 0) ctx.filter = 'hue-rotate(78deg) saturate(3.0) contrast(1.15)';
+      else if (ragdoll.levitate > 0) ctx.filter = 'drop-shadow(0 0 24px #a855f7) brightness(1.18)';
+      else if (ragdoll.hitFlash > 0) ctx.filter = 'brightness(1.9) contrast(1.2)';
+
+      // Draw each of the 6 body slices from feet (5) up to head (0)
+      for (let s = sliceCount - 1; s >= 0; s--) {
+        // Compute procedural pose animation offset for slice s (0=Head .. 5=Feet)
+        let poseX = 0;
+        let poseY = 0;
+        let poseRot = 0;
+        let poseScaleX = 1.0;
+
+        if (!ragdoll.knockedOut && ragdoll.frozen <= 0) {
+          const weightUpper = (5 - s) / 5; // 1.0 at head, 0.0 at feet
+          const smoothW = weightUpper * weightUpper;
+          if (pose === 'BoxingIdle') {
+            poseX = Math.sin(nowSec * 6.5 + s * 0.25) * 18 * smoothW;
+            poseY = Math.abs(Math.cos(nowSec * 6.5)) * 12 * smoothW;
+            poseRot = Math.sin(nowSec * 6.5) * 0.07 * smoothW;
+          } else if (pose === 'GangnamDance') {
+            const hipCurve = Math.sin((s / 5) * Math.PI);
+            poseX = Math.sin(nowSec * 10.0) * 20 * hipCurve;
+            poseY = Math.abs(Math.sin(nowSec * 10.0)) * -16 * weightUpper;
+            poseRot = Math.cos(nowSec * 10.0) * 0.09 * hipCurve;
+          } else if (pose === 'MoonWalk') {
+            poseX = Math.sin(nowSec * 3.2) * 52 + Math.sin(nowSec * 9.5 + s * 0.45) * 8 * smoothW;
+            poseRot = -0.09 * smoothW * Math.cos(nowSec * 3.2);
+          } else if (pose === 'SelfiePose') {
+            poseX = Math.sin(nowSec * 4.0) * 14 * smoothW;
+            poseRot = (s === 0 ? 0.14 * Math.sin(nowSec * 4.0) : 0.05 * smoothW);
+            poseScaleX = 1.0 + Math.sin(nowSec * 8.0) * 0.03 * smoothW;
+          } else if (pose === 'DodgeWeave') {
+            const awayDir = (ragdoll.x >= pointerAimX) ? 1 : -1;
+            poseX = (awayDir * 26 + Math.sin(nowSec * 9.0) * 14) * smoothW;
+            poseRot = awayDir * 0.11 * smoothW;
+          } else if (pose === 'OfficeTyping') {
+            poseY = Math.sin(nowSec * 14.0 + s * 0.4) * 5 * smoothW;
+            poseX = Math.cos(nowSec * 7.0) * 10 * smoothW;
+          } else if (pose === 'GuitarRock') {
+            poseX = Math.sin(nowSec * 11.0) * 20 * smoothW;
+            poseY = Math.abs(Math.cos(nowSec * 11.0)) * 14 * smoothW;
+            poseRot = (s <= 1 ? Math.sin(nowSec * 22.0) * 0.12 * smoothW : 0);
+          } else {
+            // TauntWave
+            poseX = Math.sin(nowSec * 7.5 - s * 0.35) * 18 * smoothW;
+            poseRot = Math.sin(nowSec * 7.5) * 0.09 * smoothW;
+          }
+        } else if (ragdoll.frozen > 0) {
+          // Shivering animation when frozen
+          poseX = Math.sin(nowSec * 45 + s * 0.5) * 3;
+        }
+
+        const totalSliceX = ragdoll.sliceOffsetX[s] + poseX;
+        const totalSliceY = -drawH + s * sliceDstH + poseY;
+        const totalSliceRot = ragdoll.sliceRot[s] + poseRot;
+
         ctx.save();
-        ctx.fillStyle = 'rgba(24,16,28,0.85)';
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 2;
+        ctx.translate(totalSliceX, totalSliceY + sliceDstH * 0.5);
+        ctx.rotate(totalSliceRot);
+        ctx.scale(poseScaleX, 1.0);
+        ctx.drawImage(
+          imgSkin,
+          0, s * sliceSrcH, sw, sliceSrcH,
+          -drawW / 2, -sliceDstH * 0.5, drawW, sliceDstH + 1.5
+        );
+        ctx.restore();
+      }
+
+      // Draw Freeze Crystal Prism Overlay when frozen
+      if (ragdoll.frozen > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(0.55, ragdoll.frozen / 70);
+        ctx.fillStyle = '#38bdf8';
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.roundRect(14, 14, 154, 118, 10);
+        ctx.moveTo(0, -490);
+        ctx.lineTo(130, -340);
+        ctx.lineTo(115, -30);
+        ctx.lineTo(-115, -30);
+        ctx.lineTo(-130, -340);
+        ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        ctx.drawImage(sceneCard, 18, 18, 146, 110);
         ctx.restore();
       }
 
-      // 2. Render Active Game Mode with Authentic Sprites
-      if (state.mode === 'UNCLE_RAGDOLL_PUNCH') {
-        // Draw Interactive Destructible Props
-        props.forEach(p => {
-          if (p.broken) return;
-          drawImageCentered(p.sprite, p.x, p.y, p.w, p.h);
-        });
-
-        // Update Boss Physics (Spring-Damper Articulated Ragdoll)
-        if (state.hp > 0) {
-          bossEntity.vx += (bossEntity.baseX - bossEntity.x) * 0.085;
-          bossEntity.vy += (bossEntity.baseY - bossEntity.y) * 0.085;
-          bossEntity.vAngle += (0 - bossEntity.angle) * 0.09;
-        } else {
-          // Knocked out ragdoll gravity tumble
-          bossEntity.vy += 0.85;
-          bossEntity.vAngle += 0.04;
-        }
-        bossEntity.vx *= 0.84;
-        bossEntity.vy *= 0.84;
-        bossEntity.vAngle *= 0.82;
-        bossEntity.x += bossEntity.vx;
-        bossEntity.y += bossEntity.vy;
-        bossEntity.angle += bossEntity.vAngle;
-        bossEntity.scaleX += (1 - bossEntity.scaleX) * 0.18;
-        bossEntity.scaleY += (1 - bossEntity.scaleY) * 0.18;
-
-        if (bossEntity.y > 370) {
-          bossEntity.y = 370;
-          bossEntity.vy *= -0.55;
-        }
-
-        // Draw Boss Character Platform Base
-        drawImageCentered('assets/sprites/Character-Base.png', bossEntity.baseX, 412, 195, 72);
-
-        // Draw Full-Body Boss Character Sprite with Squash/Stretch & Rotation
+      // Draw Spider Web Cocoon Overlay (SpiderWeb.png) when webbed
+      if (ragdoll.webbed > 0) {
         ctx.save();
-        ctx.translate(bossEntity.x, bossEntity.y);
-        ctx.rotate(bossEntity.angle);
-        ctx.scale(bossEntity.scaleX, bossEntity.scaleY);
-
-        const skinImg = getImg(state.skin.sprite);
-        if (skinImg && skinImg.complete && skinImg.naturalWidth > 0) {
-          const aspect = skinImg.naturalWidth / skinImg.naturalHeight;
-          const charH = 290;
-          const charW = charH * aspect;
-          ctx.drawImage(skinImg, -charW / 2, -charH / 2, charW, charH);
-        }
-
-        // Draw Bruises (Wound_002.png)
-        bossEntity.bruises.forEach(b => {
-          drawImageCentered('assets/sprites/Wound_002.png', b.ox, b.oy, 42, 42, 0, 0.85);
-        });
-
-        // Draw Stuck Arrows / Knives
-        bossEntity.stuckItems.forEach(st => {
-          drawImageCentered(st.img, st.ox, st.oy, 68, 68, st.angle);
-        });
-
-        // Draw Status Overlays (Web Trap, Cryo Freeze Ice Block, Acid Melt)
-        if (bossEntity.webbed) {
-          drawImageCentered('assets/sprites/SpiderWeb.png', 0, 10, 210, 210, 0, 0.88);
-        }
-        if (bossEntity.frozen) {
-          drawImageCentered('assets/sprites/Freez.png', 0, 0, 175, 310, 0, 0.78);
-        }
-        if (bossEntity.acid) {
-          drawImageCentered('assets/sprites/AcidForProps.png', 0, 0, 185, 285, 0, 0.75);
+        ctx.globalAlpha = Math.min(0.92, ragdoll.webbed / 50);
+        if (imgSpiderWeb.complete && imgSpiderWeb.naturalWidth > 0) {
+          ctx.drawImage(imgSpiderWeb, -145, -420, 290, 290);
         }
         ctx.restore();
+      }
 
-        // Draw Authentic Comic Speech Bubble & Taunt Callout Above Boss
-        if (bossEntity.calloutTimer > 0 && state.hp > 0) {
-          bossEntity.calloutTimer--;
-          const bx = Math.min(770, Math.max(260, bossEntity.x - 135));
-          const by = Math.max(70, bossEntity.y - 175);
-          drawImageCentered('assets/sprites/SpeechBubble.png', bx, by, 230, 105);
-          drawImageCentered(bossEntity.calloutImg, bx, by - 6, 165, 62);
+      // Draw Stuck Projectiles & Decals (Arrows, Knives, Wounds, Acid, Webs) attached to character
+      ragdoll.stuckItems.forEach(item => {
+        const sliceIdx = Math.max(0, Math.min(5, Math.floor(((item.ly + 480) / 480) * 6)));
+        const sx = item.lx + ragdoll.sliceOffsetX[sliceIdx];
+        const sy = item.ly;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(item.angle);
+        if (item.type === 'arrow' && imgArrowProj.complete && imgArrowProj.naturalWidth > 0) {
+          ctx.drawImage(imgArrowProj, -95, -18, 130, 36);
+        } else if (item.type === 'knife' && imgKnifeProj.complete && imgKnifeProj.naturalWidth > 0) {
+          ctx.drawImage(imgKnifeProj, -65, -45, 110, 90);
+        } else if (item.type === 'wound' && imgWound.complete && imgWound.naturalWidth > 0) {
+          ctx.globalAlpha = 0.85;
+          ctx.drawImage(imgWound, -38, -38, 76, 76);
+        } else if (item.type === 'acid' && imgAcidDecal.complete && imgAcidDecal.naturalWidth > 0) {
+          ctx.globalAlpha = 0.88;
+          ctx.drawImage(imgAcidDecal, -55, -55, 110, 110);
+        } else if (item.type === 'web' && imgSpiderWeb.complete && imgSpiderWeb.naturalWidth > 0) {
+          ctx.globalAlpha = 0.90;
+          ctx.drawImage(imgSpiderWeb, -70, -70, 140, 140);
         }
-      } else if (state.mode === 'MECH_SPIDER_ATTACK') {
-        spider.t += 0.04;
-        if (state.hp > 0 && spider.legs.some(l => !l.severed)) {
-          spider.x = 575 + Math.sin(spider.t) * 95;
-          spider.y = 200 + Math.cos(spider.t * 1.4) * 28;
-        }
-        // Draw Background Web Trap
-        drawImageCentered('assets/sprites/SpiderWeb.png', 575, 220, 390, 360, 0, 0.35);
+        ctx.restore();
+      });
 
-        // Draw Articulated Spider Legs
-        spider.legs.forEach(l => {
-          l.kx = spider.x + l.side * (78 + l.idx * 26);
-          l.ky = spider.y - 30 + l.idx * 18;
-          l.fx = spider.x + l.side * (140 + l.idx * 32) + Math.sin(spider.t * 2.2 + l.idx) * 18;
-          l.fy = spider.y + 88 + l.idx * 24;
-          ctx.strokeStyle = l.severed ? 'rgba(148,163,184,0.28)' : '#f43f5e';
-          ctx.lineWidth = l.severed ? 4 : 11;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(spider.x, spider.y);
-          ctx.lineTo(l.kx, l.ky);
-          if (!l.severed) ctx.lineTo(l.fx, l.fy);
-          ctx.stroke();
-
-          if (!l.severed) {
-            drawImageCentered('assets/sprites/target.png', l.fx, l.fy, 34, 34);
-          }
-        });
-
-        // Draw Spider Boss Core using SpiderRender.png & Old_spiderman.png
-        drawImageCentered('assets/sprites/Old_spiderman.png', spider.x, spider.y, 165, 195, Math.sin(spider.t) * 0.08);
-        drawImageCentered('assets/sprites/web.png', spider.x, spider.y + 20, 72, 72);
-      } else if (state.mode === 'PUZZLE_FILL_BONUS') {
-        // Mode 3: Authentic ShapeFiller Liquid-Pouring Character Fill Bonus Mode
-        if (state.isPouring && state.fillLevel < 100) {
-          state.fillLevel = Math.min(100, state.fillLevel + 0.45);
-          state.hp = Math.max(0, Math.round(state.maxHp * (1 - state.fillLevel / 100)));
-          refreshHud();
-          if (state.fillLevel >= 100 && state.winBannerTimer === 0) {
-            state.winBannerTimer = 180;
-            playSfx('Win.wav');
+      // Draw KO / Stunned Orbiting Dizzy Stars Halo around Character's Head
+      if (ragdoll.knockedOut || ragdoll.hp === 1) {
+        const headX = ragdoll.sliceOffsetX[0];
+        const headY = -475;
+        for (let k = 0; k < 4; k++) {
+          const a = nowSec * 5.5 + (k * Math.PI / 2);
+          const ox = headX + Math.cos(a) * 95;
+          const oy = headY + Math.sin(a) * 26;
+          if (imgStar.complete && imgStar.naturalWidth > 0) {
+            ctx.drawImage(imgStar, ox - 22, oy - 22, 44, 44);
           }
         }
-
-        const cx = 560, cy = 275, cw = 220, ch = 290;
-        // Draw Character Silhouette Container
-        drawImageCentered('assets/sprites/character.png', cx, cy, cw, ch, 0, 0.35);
-
-        // Clip and fill with animated Liquid-1.png / Liquid-2.png according to state.fillLevel
-        ctx.save();
-        const fillH = (state.fillLevel / 100) * ch;
-        const fillTop = (cy + ch / 2) - fillH;
-        ctx.beginPath();
-        ctx.rect(cx - cw / 2, fillTop, cw, fillH);
-        ctx.clip();
-        drawImageCentered('assets/sprites/character.png', cx, cy, cw, ch, 0, 1.0);
-        drawImageCentered('assets/sprites/ui_Liquid-1.png', cx + Math.sin(Date.now() * 0.005) * 20, fillTop + 18, cw + 60, 55);
-        drawImageCentered('assets/sprites/ui_Liquid-2.png', cx - Math.cos(Date.now() * 0.005) * 20, fillTop + 26, cw + 60, 55);
-        ctx.restore();
-
-        // Draw Uncle Head (Munddi.png) on top of the ShapeFiller body
-        drawImageCentered('assets/sprites/Munddi.png', cx, cy - 125, 105, 138);
-
-        // Draw Pouring Glass & Score Bar
-        drawImageCentered('assets/sprites/ui_Glass.png', 360, 145, 92, 92, 0.45);
-        drawImageCentered('assets/sprites/ui_Score-Bar.png', 760, 120, 110, 105);
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold 20px TruenoRoundBd, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`${Math.round(state.fillLevel)}%`, 760, 128);
-
-        drawImageCentered('assets/sprites/ui_Hand.png', cx + 95, cy + 40 + Math.sin(Date.now() * 0.008) * 12, 64, 84);
       }
 
-      // 3. Draw Trajectory Guide Line (G_Line.png) & Cubic Bezier Elastic Arm
-      if (fist.timer > 0) {
-        fist.x += (fist.tx - fist.x) * 0.42;
-        fist.y += (fist.ty - fist.y) * 0.42;
-        fist.timer--;
-      } else {
-        fist.x += (165 - fist.x) * 0.22;
-        fist.y += (425 - fist.y) * 0.22;
-      }
+      ctx.restore();
+    }
 
-      // Dotted trajectory preview from arm base to pointer
-      const angleToPointer = Math.atan2(state.pointerY - 430, state.pointerX - 130);
-      const distToPointer = Math.hypot(state.pointerX - 130, state.pointerY - 430);
-      drawImageCentered(
-        'assets/sprites/G_Line.png',
-        (130 + state.pointerX) * 0.5,
-        (430 + state.pointerY) * 0.5,
-        Math.min(360, distToPointer * 0.75),
-        26,
-        angleToPointer,
-        0.45
-      );
+    // Main 60 FPS Render Loop
+    function renderLoop(nowMs) {
+      const nowSec = (nowMs || performance.now()) * 0.001;
+      ctx.clearRect(0, 0, 1080, 1920);
 
-      // Elastic Arm Bezier Curve
       ctx.save();
-      ctx.strokeStyle = state.weapon.color;
-      ctx.lineWidth = 22;
-      ctx.lineCap = 'round';
+      // Apply Camera Shake on heavy impact
+      if (cameraShake > 0.4) {
+        const sx = (Math.random() - 0.5) * cameraShake * 2.2;
+        const sy = (Math.random() - 0.5) * cameraShake * 2.2;
+        ctx.translate(sx, sy);
+        cameraShake *= 0.84;
+      } else {
+        cameraShake = 0;
+      }
+
+      // 1. Authentic Texture-Mapped 3D Room Wall, Floor, Carpet & Posters (from sharedassets1.assets)
+      const ROOM_TINTS = [
+        { wall: 'rgba(110,198,245,0.42)', floor: 'rgba(56,161,219,0.45)', deskTop: '#B45309', deskLeg: '#78350F' },
+        { wall: 'rgba(99,102,241,0.45)',  floor: 'rgba(49,46,129,0.52)',  deskTop: '#475569', deskLeg: '#1E293B' },
+        { wall: 'rgba(245,158,11,0.42)',  floor: 'rgba(180,83,9,0.48)',   deskTop: '#92400E', deskLeg: '#451A03' },
+        { wall: 'rgba(16,185,129,0.40)',  floor: 'rgba(6,95,70,0.48)',    deskTop: '#64748B', deskLeg: '#334155' },
+        { wall: 'rgba(236,72,153,0.40)',  floor: 'rgba(131,24,67,0.48)',  deskTop: '#A21CAF', deskLeg: '#4A044E' }
+      ];
+      const rTheme = ROOM_TINTS[currentLevelIndex % ROOM_TINTS.length];
+
+      if (imgRoomWall.complete && imgRoomWall.naturalWidth > 0) {
+        ctx.drawImage(imgRoomWall, 0, 0, 1080, 1240);
+      } else {
+        ctx.fillStyle = '#5bc0eb';
+        ctx.fillRect(0, 0, 1080, 1240);
+      }
+      ctx.fillStyle = rTheme.wall;
+      ctx.fillRect(0, 0, 1080, 1240);
+
+      // Perspective room corner lines
+      ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(120, 455);
-      ctx.bezierCurveTo(165, 290, (120 + fist.x) * 0.5, (455 + fist.y) * 0.45, fist.x, fist.y);
+      ctx.moveTo(110, 0); ctx.lineTo(110, 1220);
+      ctx.moveTo(970, 0); ctx.lineTo(970, 1220);
+      ctx.moveTo(0, 1380); ctx.lineTo(110, 1220);
+      ctx.moveTo(1080, 1380); ctx.lineTo(970, 1220);
       ctx.stroke();
 
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 4;
-      ctx.globalAlpha = 0.35;
+      // Floor with Floor.png texture + Carpet.png
+      if (imgRoomFloor.complete && imgRoomFloor.naturalWidth > 0) {
+        ctx.drawImage(imgRoomFloor, 0, 1220, 1080, 700);
+      }
+      ctx.fillStyle = rTheme.floor;
+      ctx.beginPath();
+      ctx.moveTo(110, 1220);
+      ctx.lineTo(970, 1220);
+      ctx.lineTo(1080, 1920);
+      ctx.lineTo(0, 1920);
+      ctx.closePath();
+      ctx.fill();
+
+      if (imgCarpet.complete && imgCarpet.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.85;
+        ctx.drawImage(imgCarpet, 190, 1290, 700, 320);
+        ctx.restore();
+      }
+
+      // Authentic Wall Posters (Poster_1.png, Poster_2.png, Poster_3.png) + Punch-Me-Level.png
+      const leftPoster = (currentLevelIndex % 2 === 0) ? imgPoster1 : imgPoster2;
+      if (leftPoster.complete && leftPoster.naturalWidth > 0) {
+        ctx.drawImage(leftPoster, 150, 290, 175, 235);
+      }
+      if (imgPoster3.complete && imgPoster3.naturalWidth > 0) {
+        ctx.drawImage(imgPoster3, 755, 290, 175, 235);
+      }
+      if (imgNeonSign.complete && imgNeonSign.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.90 + Math.sin(nowSec * 6.0) * 0.08;
+        ctx.drawImage(imgNeonSign, 370, 195, 340, 290);
+        ctx.restore();
+      }
+
+      // Desk / Table
+      ctx.fillStyle = rTheme.deskTop;
+      ctx.fillRect(220, 1080, 640, 34);
+      ctx.fillStyle = rTheme.deskLeg;
+      ctx.fillRect(260, 1114, 36, 170);
+      ctx.fillRect(784, 1114, 36, 170);
+
+      // Update & Draw Interactive Physics Desk Props (Apple.png & Glass.png)
+      deskProps.forEach(p => {
+        if (p.flying) {
+          p.vy += 1.15;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+          if (p.x < 140 || p.x > 940) { p.vx *= -0.75; p.x = Math.max(140, Math.min(940, p.x)); }
+          if (p.y > 1340) {
+            p.y = 1340;
+            p.vy *= -0.58;
+            p.vx *= 0.82;
+            p.vAngle *= 0.8;
+          }
+        }
+        if (p.img.complete && p.img.naturalWidth > 0) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.drawImage(p.img, -p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+      });
+
+      // 2. Ragdoll Multi-Slice & Room Collision Physics Update
+      if (ragdoll.spawnDropY < 0) {
+        ragdoll.spawnDropY *= 0.78;
+        if (ragdoll.spawnDropY > -1.5) ragdoll.spawnDropY = 0;
+      }
+
+      if (!ragdoll.knockedOut) {
+        if (ragdoll.levitate > 0) {
+          ragdoll.levitate--;
+          const targetLevY = 670 + Math.sin(nowSec * 8) * 35;
+          ragdoll.vy += (targetLevY - ragdoll.y) * 0.14;
+          ragdoll.vy *= 0.84;
+          ragdoll.y += ragdoll.vy;
+          ragdoll.angle += 0.26; // Head Spinning!
+        } else {
+          const springX = (540 - ragdoll.x) * 0.12;
+          const springY = (860 - ragdoll.y) * 0.12;
+          ragdoll.vx = (ragdoll.vx + springX) * 0.82;
+          ragdoll.vy = (ragdoll.vy + springY) * 0.82;
+          ragdoll.x += ragdoll.vx;
+          ragdoll.y += ragdoll.vy;
+          ragdoll.vAngle = (ragdoll.vAngle - ragdoll.angle * 0.14) * 0.82;
+          ragdoll.angle += ragdoll.vAngle;
+        }
+      } else {
+        // Knocked out flight with wall & ceiling bounce
+        ragdoll.vy += 1.45;
+        ragdoll.x += ragdoll.vx;
+        ragdoll.y += ragdoll.vy;
+        ragdoll.angle += ragdoll.vAngle;
+        if (ragdoll.x < 170 || ragdoll.x > 910) {
+          ragdoll.vx *= -0.78;
+          ragdoll.x = Math.max(170, Math.min(910, ragdoll.x));
+          cameraShake = 12;
+        }
+        if (ragdoll.y < 380) {
+          ragdoll.vy *= -0.72;
+          ragdoll.y = 380;
+        }
+      }
+
+      // Update per-slice spring-damper spine physics
+      for (let s = 0; s < 6; s++) {
+        const springSlice = -ragdoll.sliceOffsetX[s] * 0.18;
+        ragdoll.sliceVelX[s] = (ragdoll.sliceVelX[s] + springSlice) * 0.78;
+        ragdoll.sliceOffsetX[s] += ragdoll.sliceVelX[s];
+        ragdoll.sliceRot[s] *= 0.82;
+      }
+
+      if (ragdoll.hitFlash > 0) ragdoll.hitFlash--;
+      if (ragdoll.frozen > 0) ragdoll.frozen--;
+      if (ragdoll.acid > 0) ragdoll.acid--;
+      if (ragdoll.webbed > 0) ragdoll.webbed--;
+
+      // Ambient pose particles (musical notes when dancing, hearts when taking selfie)
+      const poseId = getActivePoseClip().id;
+      if (!ragdoll.knockedOut && Math.random() < 0.08) {
+        if (poseId === 'GangnamDance' || poseId === 'GuitarRock') {
+          particles.push({
+            x: ragdoll.x + (Math.random() - 0.5) * 160,
+            y: ragdoll.y - 260,
+            vx: (Math.random() - 0.5) * 4,
+            vy: -3.5 - Math.random() * 2,
+            size: 38, color: '#facc15', life: 42, maxLife: 42,
+            img: imgMusicNote, angle: (Math.random() - 0.5) * 0.4, vAngle: 0.03, gravity: -0.04
+          });
+        } else if (poseId === 'SelfiePose') {
+          particles.push({
+            x: ragdoll.x + (Math.random() - 0.5) * 140,
+            y: ragdoll.y - 260,
+            vx: (Math.random() - 0.5) * 4,
+            vy: -3.5,
+            size: 36, color: '#f43f5e', life: 40, maxLife: 40,
+            img: imgHeart, angle: 0, vAngle: 0.02, gravity: -0.04
+          });
+        }
+      }
+
+      // Draw Articulated Character Ragdoll
+      drawArticulatedCharacter(nowSec);
+
+      // 3. Custom Target Name Bubble & Animated Comic Taunt Bubble above Uncle's Head
+      if (!ragdoll.knockedOut) {
+        const bobBubble = Math.sin(nowSec * 4.5) * 8;
+        const bx = ragdoll.x - 245 + ragdoll.sliceOffsetX[0] * 0.4;
+        const by = ragdoll.y - 435 + bobBubble + ragdoll.spawnDropY;
+        if (imgNameBub.complete && imgNameBub.naturalWidth > 0) {
+          ctx.drawImage(imgNameBub, bx, by, 215, 158);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 28px TruenoRoundBd, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(getFullTargetTitle(), bx + 107, by + 80);
+        }
+
+        // Comic Taunt SpeechBubble on the right with subtle pulse (tint white text sprite dark!)
+        const tx = ragdoll.x + 68 + ragdoll.sliceOffsetX[0] * 0.4;
+        const ty = ragdoll.y - 415 - bobBubble * 0.7 + ragdoll.spawnDropY;
+        if (imgBubble.complete && imgBubble.naturalWidth > 0) {
+          ctx.drawImage(imgBubble, tx, ty, 310, 128);
+          if (imgTaunt.complete && imgTaunt.naturalWidth > 0) {
+            ctx.save();
+            if (!imgTaunt.src.includes('You_Suck_Text')) {
+              ctx.filter = 'brightness(0.12)';
+            }
+            ctx.drawImage(imgTaunt, tx + 35, ty + 20, 240, 68);
+            ctx.restore();
+          }
+        }
+      }
+
+      // 4. Update & Render In-Flight Projectiles (Slingshot Rock, Cannonball, Arrow, Spinning Knife)
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const pr = projectiles[i];
+        pr.progress += pr.speed;
+        const t = Math.min(1, pr.progress);
+        // Parabolic arc height
+        const arcLift = Math.sin(t * Math.PI) * (pr.type === 'canon' ? -90 : -130);
+        const prevX = pr.x;
+        const prevY = pr.y;
+        pr.x = pr.sx + (pr.tx - pr.sx) * t;
+        pr.y = pr.sy + (pr.ty - pr.sy) * t + arcLift;
+        pr.angle = Math.atan2(pr.y - prevY, pr.x - prevX);
+        pr.spin += 0.48;
+
+        // Motion trail line
+        ctx.save();
+        ctx.strokeStyle = pr.type === 'canon' ? 'rgba(251,146,60,0.65)' : 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = pr.type === 'canon' ? 18 : 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(prevX, prevY);
+        ctx.lineTo(pr.x, pr.y);
+        ctx.stroke();
+
+        // Projectile sprite with perspective scaling
+        const sc = 1.35 - 0.45 * t;
+        ctx.translate(pr.x, pr.y);
+        ctx.scale(sc, sc);
+        if (pr.type === 'canon' && imgMetalBall.complete && imgMetalBall.naturalWidth > 0) {
+          ctx.rotate(pr.spin);
+          ctx.drawImage(imgMetalBall, -65, -65, 130, 130);
+        } else if (pr.type === 'slingshot' && imgMetalBall.complete && imgMetalBall.naturalWidth > 0) {
+          ctx.rotate(pr.spin);
+          ctx.drawImage(imgMetalBall, -42, -42, 84, 84);
+        } else if (pr.type === 'arrow' && imgArrowProj.complete && imgArrowProj.naturalWidth > 0) {
+          ctx.rotate(pr.angle);
+          ctx.drawImage(imgArrowProj, -75, -22, 150, 44);
+        } else if (pr.type === 'knife' && imgKnifeProj.complete && imgKnifeProj.naturalWidth > 0) {
+          ctx.rotate(pr.spin * 1.4);
+          ctx.drawImage(imgKnifeProj, -70, -55, 140, 110);
+        }
+        ctx.restore();
+
+        if (pr.progress >= 1.0) {
+          triggerRagdollImpact(pr.tx, pr.ty);
+          projectiles.splice(i, 1);
+        }
+      }
+
+      // 5. Update & Render Expanding Shockwave Rings
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.r += (sw.maxR - sw.r) * 0.24;
+        sw.alpha -= 0.065;
+        if (sw.alpha <= 0) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sw.alpha);
+        if (sw.sprite && sw.sprite.complete && sw.sprite.naturalWidth > 0) {
+          ctx.drawImage(sw.sprite, sw.x - sw.r, sw.y - sw.r, sw.r * 2, sw.r * 2);
+        } else {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 6. Update & Render Sprite / Color Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += (p.gravity !== undefined ? p.gravity : 0.85);
+        p.angle = (p.angle || 0) + (p.vAngle || 0);
+        p.life--;
+        const lifeRatio = Math.max(0, p.life / (p.maxLife || 32));
+
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, lifeRatio * 1.3);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        const curSize = p.size * (0.4 + 0.6 * lifeRatio);
+        if (p.img && p.img.complete && p.img.naturalWidth > 0) {
+          ctx.drawImage(p.img, -curSize / 2, -curSize / 2, curSize, curSize);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, curSize * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      // 7. Floating Comic Impact Texts ("POW!", "CRACK!", "FROZEN!")
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y += ft.vy;
+        ft.life--;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ft.life / 18);
+        ctx.translate(ft.x, ft.y);
+        ctx.scale(ft.scale, ft.scale);
+        ctx.font = '900 54px TruenoRoundBd, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = '#000000';
+        ctx.strokeText(ft.text, 0, 0);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, 0, 0);
+        ctx.restore();
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+      }
+
+      // 8. First-Person Weapon Arm / Beam / Whip / Bow / Slingshot at Bottom Center
+      const w = WEAPONS[activeWeaponIndex];
+      const isRanged = ['slingshot', 'canon', 'arrow', 'knife'].includes(w.id);
+      const isBeam   = ['magic', 'freezer', 'acid'].includes(w.id);
+      const startX = 620;
+      const startY = 1890;
+      let fistX = 580 + Math.sin(nowSec * 2.8) * 12;
+      let fistY = 1525 + Math.cos(nowSec * 3.8) * 16;
+      let weaponScale = 1.0;
+
+      if (armState.recoil > 0.5) {
+        fistY += armState.recoil;
+        armState.recoil *= 0.78;
+      } else {
+        armState.recoil = 0;
+      }
+
+      if (armState.active) {
+        armState.t += isRanged ? 0.11 : 0.13;
+        const t = Math.min(1, armState.t);
+
+        if (isRanged) {
+          // Ranged weapon load & release animation (SlingShot_Load/Shoot, BowLoad/BowAnim, Throw, TankFire)
+          const pullPhase = t < 0.35 ? (t / 0.35) : (1 - (t - 0.35) / 0.65);
+          fistX = 580 + (armState.targetX - 580) * 0.12 * pullPhase;
+          fistY = 1525 + 42 * pullPhase;
+          weaponScale = 1.0 + 0.16 * pullPhase;
+        } else if (isBeam) {
+          // Beam / Stream weapon (MagicHandController, FreezeHand, AcidAttack)
+          const aimPhase = Math.sin(t * Math.PI);
+          fistX = 580 + (armState.targetX - 580) * 0.28 * aimPhase;
+          fistY = 1525 + (armState.targetY - 1525) * 0.25 * aimPhase;
+
+          // Draw live continuous Beam / Lightning / Frost / Acid stream from hand to target!
+          ctx.save();
+          if (w.id === 'magic') {
+            ctx.strokeStyle = '#c084fc';
+            ctx.lineWidth = 14;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(fistX, fistY);
+            for (let b = 1; b <= 8; b++) {
+              const u = b / 8;
+              const jx = fistX + (armState.targetX - fistX) * u + (b < 8 ? (Math.random() - 0.5) * 65 : 0);
+              const jy = fistY + (armState.targetY - fistY) * u + (b < 8 ? (Math.random() - 0.5) * 35 : 0);
+              ctx.lineTo(jx, jy);
+            }
+            ctx.stroke();
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+          } else if (w.id === 'freezer' || w.id === 'acid') {
+            // Stream cone of frost crystals or acid globules
+            for (let b = 0; b < 9; b++) {
+              const frac = ((nowSec * 3.5 + b / 9) % 1);
+              const bx = fistX + (armState.targetX - fistX) * frac + Math.sin(nowSec * 18 + b) * 34 * frac;
+              const by = fistY + (armState.targetY - fistY) * frac;
+              const bRad = 14 + frac * 34;
+              ctx.globalAlpha = 0.85 * (1 - frac * 0.45);
+              ctx.fillStyle = w.id === 'freezer' ? '#bae6fd' : '#a3e635';
+              ctx.beginPath();
+              ctx.arc(bx, by, bRad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+
+          if (t >= 0.42 && !armState.hitDone) {
+            armState.hitDone = true;
+            triggerRagdollImpact(armState.targetX, armState.targetY);
+          }
+        } else if (w.id === 'whip') {
+          // Travelling 16-node sinusoidal bullwhip crack animation!
+          const phase = Math.sin(t * Math.PI);
+          ctx.save();
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 22;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(fistX, fistY);
+          const segs = 16;
+          for (let s = 1; s <= segs; s++) {
+            const u = (s / segs) * Math.min(1, t * 1.45);
+            const wx = fistX + (armState.targetX - fistX) * u + Math.sin(u * 10 - t * 18) * 65 * (1 - u) * phase;
+            const wy = fistY + (armState.targetY - fistY) * u;
+            ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          if (t >= 0.50 && !armState.hitDone) {
+            armState.hitDone = true;
+            triggerRagdollImpact(armState.targetX, armState.targetY);
+          }
+        } else {
+          // Punch & Spider Web Elastic Strike with wind-up pullback & 3D perspective foreshortening!
+          let reach = 0;
+          if (t < 0.18) {
+            // Wind-up pullback
+            reach = -(t / 0.18) * 0.08;
+            weaponScale = 1.08;
+          } else {
+            const p = (t - 0.18) / 0.82;
+            reach = Math.sin(p * Math.PI);
+            weaponScale = 1.0 + Math.sin(p * Math.PI) * 0.58;
+          }
+          fistX = 580 + (armState.targetX - 580) * reach;
+          fistY = 1525 + (armState.targetY - 1525) * reach;
+
+          if (w.id === 'spider' && reach > 0.1) {
+            // Shoot spider web strand ahead of hand
+            ctx.save();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.moveTo(fistX, fistY);
+            ctx.lineTo(armState.targetX, armState.targetY);
+            ctx.stroke();
+            if (imgSpiderWeb.complete && imgSpiderWeb.naturalWidth > 0) {
+              ctx.drawImage(imgSpiderWeb, armState.targetX - 85, armState.targetY - 85, 170, 170);
+            }
+            ctx.restore();
+          }
+
+          if (t >= 0.52 && !armState.hitDone) {
+            armState.hitDone = true;
+            triggerRagdollImpact(armState.targetX, armState.targetY);
+          }
+        }
+
+        if (armState.t >= 1.0) {
+          armState.active = false;
+        }
+      }
+
+      // Draw Cubic Bezier Elastic Arm connecting shoulder(620,1890) to hand(fistX,fistY)
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      const cp1x = startX - 90;
+      const cp1y = startY - (startY - fistY) * 0.35;
+      const cp2x = fistX + (fistX - 540) * 0.35;
+      const cp2y = fistY + (startY - fistY) * 0.35;
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, fistX, fistY);
+      ctx.lineCap = 'round';
+      ctx.lineWidth = (w.id === 'spider' || w.id === 'whip') ? 22 : 68;
+      ctx.strokeStyle = (w.id === 'spider') ? '#ef4444' : (w.id === 'freezer' ? '#38bdf8' : (w.id === 'acid' ? '#84cc16' : '#fbbf24'));
+      ctx.stroke();
+      ctx.lineWidth = (w.id === 'spider' || w.id === 'whip') ? 12 : 54;
+      ctx.strokeStyle = (w.id === 'spider') ? '#dc2626' : (w.id === 'freezer' ? '#7dd3fc' : (w.id === 'acid' ? '#a3e635' : '#f59e0b'));
       ctx.stroke();
       ctx.restore();
 
-      // Draw Weapon Wrist Wrap at origin & Weapon / Projectile Sprite at Fist Tip
-      drawImageCentered('assets/sprites/hand_wraps_1.png', 130, 440, 88, 88, -0.3);
-      const fistAngle = Math.atan2(fist.y - 350, fist.x - 140) + 0.4;
-      drawImageCentered(state.weapon.projectile || state.weapon.icon, fist.x, fist.y, 92, 92, fistAngle);
-
-      // 4. Draw Impact Explosion / Lightning Flash on Hit
-      if (fist.impactTimer > 0) {
-        fist.impactTimer--;
-        if (state.weapon.explosive) {
-          drawImageCentered('assets/sprites/explosion_round_3x3.png', fist.impactX, fist.impactY, 150, 150);
-        } else if (state.weapon.lightning) {
-          drawImageCentered('assets/sprites/Lightning2.png', fist.impactX, fist.impactY, 160, 160);
-        } else {
-          drawImageCentered('assets/sprites/Glow4.png', fist.impactX, fist.impactY, 110, 110, 0, 0.75);
-        }
-      }
-
-      // 5. Particles & Floating Combat Text
-      particles = particles.filter(pt => pt.life > 0);
-      particles.forEach(pt => {
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.vy += 0.38;
-        pt.life--;
-        ctx.fillStyle = pt.c;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, pt.size || 5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      floatingTexts = floatingTexts.filter(ft => ft.life > 0);
-      floatingTexts.forEach(ft => {
-        ft.y -= 1.2;
-        ft.life--;
+      // Draw Slingshot Elastic Bands or Bowstring tension when aiming/loading
+      if (w.id === 'slingshot' && armState.active && armState.t < 0.45) {
         ctx.save();
-        ctx.font = 'bold 18px TruenoRoundBd, sans-serif';
-        ctx.fillStyle = ft.color;
-        ctx.strokeStyle = '#000';
-        ctx.lineWidth = 4;
-        ctx.textAlign = 'center';
-        ctx.strokeText(ft.text, ft.x, ft.y);
-        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(fistX - 65, fistY - 55);
+        ctx.lineTo(fistX, fistY + 60);
+        ctx.lineTo(fistX + 65, fistY - 55);
+        ctx.stroke();
         ctx.restore();
-      });
-
-      // 6. Level Complete Overlay Banner (Using Authentic Extracted UI Sprites)
-      if (state.winBannerTimer > 0) {
-        state.winBannerTimer--;
-        ctx.fillStyle = 'rgba(15, 9, 19, 0.68)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        drawImageCentered('assets/sprites/confetti.png', 280, 180, 220, 220);
-        drawImageCentered('assets/sprites/confetti.png', 620, 180, 220, 220);
-        drawImageCentered('assets/sprites/ui_Level_Complete.png', 450, 130, 380, 150);
-        drawImageCentered('assets/sprites/ui_Star-Bar.png', 450, 245, 340, 70);
-        drawImageCentered('assets/sprites/ui_Star.png', 375, 242, 48, 48);
-        drawImageCentered('assets/sprites/ui_Star.png', 450, 236, 56, 56);
-        drawImageCentered('assets/sprites/ui_Star.png', 525, 242, 48, 48);
-        drawImageCentered('assets/sprites/ui_SUCCESS.png', 450, 315, 260, 65);
-        drawImageCentered('assets/sprites/ui_BTN.png', 450, 392, 210, 88);
+      } else if (w.id === 'arrow' && armState.active && armState.t < 0.45) {
+        ctx.save();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(fistX - 80, fistY - 70);
+        ctx.lineTo(fistX, fistY + 55);
+        ctx.lineTo(fistX + 80, fistY - 70);
+        ctx.stroke();
+        ctx.restore();
       }
 
-      // 7. Authentic Target Reticle at Cursor
-      drawImageCentered('assets/sprites/target.png', state.pointerX, state.pointerY, 54, 54);
-      drawImageCentered('assets/sprites/aim.png', state.pointerX, state.pointerY, 22, 22);
-
-      requestAnimationFrame(animate);
-    }
-
-    function renderSelectors() {
-      const strip = document.getElementById('quickWeaponStrip');
-      const skinStrip = document.getElementById('quickSkinStrip');
-      const wGrid = document.getElementById('weaponsGrid');
-      const sGrid = document.getElementById('skinsGrid');
-      strip.innerHTML = '';
-      skinStrip.innerHTML = '';
-      wGrid.innerHTML = '';
-      sGrid.innerHTML = '';
-
-      WEAPONS.forEach(w => {
-        // Bottom Arena Weapon Toolbar Slot
-        const slotBtn = document.createElement('button');
-        slotBtn.className = 'weapon-slot-btn' + (state.weapon.id === w.id ? ' active' : '');
-        slotBtn.innerHTML = `<img src="${w.icon}" alt="${w.name}" /><span>${w.name.split(' ').slice(-2).join(' ')}</span>`;
-        slotBtn.onclick = () => {
-          state.weapon = w;
-          playSfx('BtnPress.wav');
-          playSfx(w.launchSfx);
-          renderSelectors();
-          refreshHud();
-        };
-        strip.appendChild(slotBtn);
-
-        // Armory Tab Full Card with 3D Render + Badge Icon
-        const card = document.createElement('div');
-        card.className = 'card' + (state.weapon.id === w.id ? ' active-card' : '');
-        card.innerHTML = `
-          <div class="card-art">
-            <img class="main-art" src="${w.render}" alt="${w.name}" />
-            <img class="badge-icon" src="${w.icon}" alt="Icon" />
-          </div>
-          <div>
-            <h4>${w.name}</h4>
-            <p>Damage: <b>${w.dmg}</b> • Force: <b>${w.force}</b><br/>Launch SFX: <code>${w.launchSfx}</code> • Hit: <code>${w.hitSfx}</code></p>
-          </div>
-        `;
-        const btn = document.createElement('button');
-        btn.className = 'btn';
-        btn.innerHTML = state.weapon.id === w.id
-          ? `<img src="assets/sprites/Check.png" alt="Equipped" /> Equipped`
-          : `<img src="assets/sprites/Play-Btn.png" alt="Equip" /> Equip Weapon`;
-        btn.onclick = () => {
-          state.weapon = w;
-          playSfx(w.launchSfx);
-          renderSelectors();
-          refreshHud();
-        };
-        card.appendChild(btn);
-        wGrid.appendChild(card);
-      });
-
-      SKINS.forEach(s => {
-        // Mini Skin Switcher in Right Panel
-        const miniBtn = document.createElement('button');
-        miniBtn.className = 'skin-mini-btn' + (state.skin.id === s.id ? ' active' : '');
-        miniBtn.title = s.name;
-        miniBtn.innerHTML = `<img src="${s.sprite}" alt="${s.name}" />`;
-        miniBtn.onclick = () => {
-          state.skin = s;
-          playSfx('BtnPress.wav');
-          resetStageEntities();
-          renderSelectors();
-        };
-        skinStrip.appendChild(miniBtn);
-
-        // Boss Skins Tab Full Card with Full-Body Sprite + Stage Card Badge
-        const card = document.createElement('div');
-        card.className = 'card' + (state.skin.id === s.id ? ' active-card' : '');
-        card.innerHTML = `
-          <div class="card-art">
-            <img class="main-art" src="${s.sprite}" alt="${s.name}" />
-            <img class="badge-icon" src="${s.stageCard}" alt="Stage Card" style="width:68px;height:54px;" />
-          </div>
-          <div>
-            <h4>${s.name}</h4>
-            <p>Armor Multiplier: <b>${s.mult}x</b> • Sprite: <code>${s.sprite.split('/').pop()}</code></p>
-          </div>
-        `;
-        const btn = document.createElement('button');
-        btn.className = 'btn';
-        btn.innerHTML = state.skin.id === s.id
-          ? `<img src="assets/sprites/Check.png" alt="Active" /> Active Boss`
-          : `<img src="assets/sprites/Play-Btn.png" alt="Select" /> Spawn Boss`;
-        btn.onclick = () => {
-          state.skin = s;
-          playSfx('BtnPress.wav');
-          resetStageEntities();
-          renderSelectors();
-        };
-        card.appendChild(btn);
-        sGrid.appendChild(card);
-      });
-    }
-
-    async function loadLevelsAndGallery() {
-      // Load 500 level names from LevelSequenceData0.json
-      try {
-        const res = await fetch('assets/data/LevelSequenceData0.json');
-        const data = await res.json();
-        if (Array.isArray(data.levelSequenceData) && data.levelSequenceData.length > 0) {
-          levelNames = data.levelSequenceData;
-        }
-      } catch (e) {}
-
-      const sel = document.getElementById('levelSelector');
-      sel.innerHTML = '';
-      levelNames.slice(0, 120).forEach((name, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx + 1;
-        opt.textContent = `Lv.${idx + 1}: ${name}`;
-        sel.appendChild(opt);
-      });
-
-      // Populate Audio Gallery (All 27 FSB5 WAVs)
-      const audioStrip = document.getElementById('audioGalleryStrip');
-      audioStrip.innerHTML = '';
-      ALL_27_AUDIOS.forEach(wav => {
-        const b = document.createElement('button');
-        b.className = 'icon-btn';
-        b.innerHTML = `▶️ ${wav}`;
-        b.onclick = () => playSfx(wav);
-        audioStrip.appendChild(b);
-      });
-
-      // Populate Sprite Gallery from assets_manifest.json
-      try {
-        const res = await fetch('assets/sprites/assets_manifest.json');
-        const manifest = await res.json();
-        const grid = document.getElementById('spriteGalleryGrid');
-        grid.innerHTML = '';
-        manifest.textures.forEach(tex => {
-          const item = document.createElement('div');
-          item.style.cssText = 'background:#120b16;border:1px solid rgba(192,132,252,0.25);border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;';
-          item.innerHTML = `
-            <img src="assets/sprites/${tex.file}" loading="lazy" style="width:72px;height:72px;object-fit:contain;" alt="${tex.name}" />
-            <span style="font-size:10px;color:#cbd5e1;word-break:break-all;">${tex.name}</span>
-            <small style="font-size:9px;color:#c084fc;">${tex.width}x${tex.height}</small>
-          `;
-          grid.appendChild(item);
-        });
-      } catch (e) {}
-
-      refreshHud();
-    }
-
-    function jumpToLevel(lvl) {
-      state.stage = parseInt(lvl, 10) || 1;
-      state.skin = SKINS[(state.stage - 1) % SKINS.length];
-      playSfx('BtnPress.wav');
-      resetStageEntities();
-      renderSelectors();
-    }
-
-    function switchMode(mode, btn) {
-      state.mode = mode;
-      playSfx('BtnPress.wav');
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      resetStageEntities();
-    }
-
-    function nextStage() {
-      state.stage++;
-      state.skin = SKINS[(state.stage - 1) % SKINS.length];
-      state.bgIndex = (state.stage - 1) % BACKGROUNDS.length;
-      document.getElementById('levelSelector').value = ((state.stage - 1) % 120) + 1;
-      playSfx('Win.wav');
-      resetStageEntities();
-      renderSelectors();
-    }
-
-    function unlockAllWeapons() {
-      playSfx('Win.wav');
-      state.coins += 1000;
-      refreshHud();
-    }
-
-    function openTab(id, btn) {
-      playSfx('BtnPress.wav');
-      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
-    async function verifyIap(sku) {
-      playSfx('BtnPress.wav');
-      try {
-        const res = await fetch(`${API_BASE}/api/v1/iap/verify`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ playerId: 'USR-9001', sku, sandboxToken: 'NEXTAI-SANDBOX-TOKEN' })
-        });
-        const data = await res.json();
-        state.coins += sku.includes('premium') ? 2500 : 500;
-        state.gems += sku.includes('premium') ? 120 : 25;
-        playSfx('Win.wav');
-        refreshHud();
-        alert(`Sandbox IAP Verified: ${data.sku || sku} — Signature: ${data.signature || 'HMAC-OK'}`);
-      } catch (e) {
-        state.coins += 500;
-        refreshHud();
+      // Draw First-Person Weapon Glove/Hand at end of Bezier arm
+      if (imgWeapon.complete && imgWeapon.naturalWidth > 0) {
+        ctx.save();
+        ctx.translate(fistX, fistY);
+        const angle = Math.atan2(pointerAimY - startY, pointerAimX - startX) + Math.PI / 2;
+        ctx.rotate(angle * 0.38);
+        ctx.scale(weaponScale, weaponScale);
+        ctx.drawImage(imgWeapon, -145, -145, 290, 290);
+        ctx.restore();
       }
+
+      // Draw Safe Mode Censored Effect (ui_cencered_EffectGreen.png) when Safe Mode ON & KO
+      if (settingsState.safeMode && ragdoll.knockedOut && imgCensored.complete && imgCensored.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.90;
+        ctx.drawImage(imgCensored, ragdoll.x - 160, ragdoll.y - 380, 320, 220);
+        ctx.restore();
+      }
+
+      // Draw Freeze Screen Frost Overlay (Freez.png) when character is frozen
+      if (ragdoll.frozen > 0 && imgFreezeOv.complete && imgFreezeOv.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(0.65, ragdoll.frozen / 90);
+        ctx.drawImage(imgFreezeOv, 0, 0, 1080, 1920);
+        ctx.restore();
+      }
+
+      ctx.restore(); // End camera shake transform
+      requestAnimationFrame(renderLoop);
     }
 
-    async function syncTelemetry() {
-      playSfx('BtnPress.wav');
-      try {
-        const res = await fetch(`${API_BASE}/api/v1/telemetry`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ playerId: 'USR-9001', eventName: 'WEB_HUB_SYNC', mode: state.mode, stage: state.stage })
-        });
-        const data = await res.json();
-        alert(`Telemetry Synced to :4680! Total Events: ${data.totalEvents}`);
-      } catch (e) {}
-    }
-
-    async function checkBackend() {
-      try {
-        const res = await fetch(`${API_BASE}/api/v1/health`);
-        const data = await res.json();
-        document.getElementById('apiStatus').textContent = `🟢 Live API (${data.service} :${data.port}) • 324 Sprites • 27 FSB5 WAVs • 500 Levels`;
-      } catch (e) {}
-    }
-
-    renderSelectors();
-    resetStageEntities();
-    loadLevelsAndGallery();
-    checkBackend();
-    animate();
+    // Initialize UI & Start Loop
+    renderWeaponScrollBar();
+    renderShopPopup();
+    renderTargetOptionsList();
+    updateTargetDropdownUi();
+    resetLevelState();
+    requestAnimationFrame(renderLoop);
   </script>
 </body>
 </html>

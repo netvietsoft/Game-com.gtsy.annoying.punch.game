@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  =============================================================================
+  UI DESIGN & ASSET SPECIFICATION (100% ORIGINAL UNITY 1080x1920 GROUND TRUTH)
+  =============================================================================
+  HƯỚNG DẪN DÀNH CHO DESIGNER KHI REDESIGN:
+  1. Thay thế trực tiếp Asset (Zero-Code):
+     - Chỉ cần xuất file PNG mới đúng tên `sprite` và đúng kích thước `nativeSize`
+       (ghi rõ ở từng node bên dưới) rồi chép đè vào:
+       + Android: `CONVERT/apps/android/app/src/main/assets/sprites/`
+       + Web:     `CONVERT/apps/web/assets/sprites/`
+  2. Chỉnh Màu sắc, Kích thước & Bố cục bằng XML:
+     - Chỉnh màu tại `res/values/colors.xml` hoặc thuộc tính `colorHex` tại file này.
+     - Chỉnh kích thước/tọa độ tại `res/values/dimens.xml` hoặc `sizeDelta`/`anchoredPos`.
+     - Chỉnh bố cục Android Studio trực quan tại `res/layout/*.xml`.
+  =============================================================================
+-->
+<UiDesignSpecification
+    version="2.1.0"
+    referenceWidthPx="1080"
+    referenceHeightPx="1920"
+    androidBaseWidthDp="360"
+    androidBaseHeightDp="640"
+    pxToDpScale="0.33333334">
+
+    <!-- =================================================================== -->
+    <!-- 1. BẢNG MÀU CHUẨN GỐC UNITY (36 MÃ MÀU RGBA HEX)                    -->
+    <!-- =================================================================== -->
+    <ColorPalette>
+        <Color id="unity_ads_break_overlay" hex="#C9000000" unitySource="level0:Canvas(AdsUI)/Container" />
+        <Color id="unity_splash_age_overlay" hex="#D2000000" unitySource="level0:NeutralAgeScreen/BlackBg" />
+        <Color id="unity_noad_overlay" hex="#59000000" unitySource="level0:NoAdPanel" />
+        <Color id="unity_level_complete_overlay" hex="#9F000000" unitySource="level1:LevelCompleteCanvas/LevelCompleteUi" />
+        <Color id="unity_settings_overlay" hex="#AA000000" unitySource="level1:OptionsCanvas/SettingsPopUp" />
+        <Color id="unity_dropdown_modal_overlay" hex="#C0000000" unitySource="level1:SettingsPopUp/OptionsObject/Black overlay bg" />
+        <Color id="unity_rate_overlay" hex="#9A000000" unitySource="level1:RateUsCanvas/RatePopup" />
+        <Color id="unity_feature_unlock_overlay" hex="#E6000000" unitySource="resources.assets:FeatureUnlockPanel" />
+
+        <Color id="unity_hud_level_text" hex="#FFFFFFFF" unitySource="level1:GameplayCanvas/levelCount" />
+        <Color id="unity_hud_level_outline" hex="#FF000000" unitySource="level1:GameplayCanvas/levelCount" />
+        <Color id="unity_hud_kill_counter_text" hex="#FF000000" unitySource="level1:GameplayCanvas/CountingBar/KillCounter" />
+        <Color id="unity_hud_help_prompt_text" hex="#FFFFFFFF" unitySource="level1:HelpTextCanvas/*Text" />
+        <Color id="unity_weapon_bar_pill_bg" hex="#50000000" unitySource="level1:OptionsCanvas/ScrollSelectionInButton/Scroll View" />
+        <Color id="unity_weapon_slot_outline" hex="#FF000000" unitySource="level1:ControllerContent/Outline" />
+        <Color id="unity_weapon_slot_bg" hex="#ACFFFFFF" unitySource="level1:ControllerContent/Bg" />
+        <Color id="unity_weapon_slot_selected_bg" hex="#FFFFE066" unitySource="level1:ControllerContent/Bg(Selected)" />
+        <Color id="unity_weapon_slot_locked_overlay" hex="#572E2828" unitySource="level1:ControllerContent/LockedBar" />
+        <Color id="unity_weapon_slot_lvl_text" hex="#FF073544" unitySource="level1:ControllerContent/LockedBar/LvlDescription" />
+
+        <Color id="unity_crosshair_normal_tint" hex="#D4FFFFFF" unitySource="level1:TargetCanvas/normalCrossHair" />
+        <Color id="unity_crosshair_whip_tint" hex="#FF89581A" unitySource="level1:TargetCanvas/WhipLashCrossHair" />
+        <Color id="unity_crosshair_spider_tint" hex="#74FFFFFF" unitySource="level1:TargetCanvas/SpiderCrossHair" />
+
+        <Color id="unity_shop_viewport_mask" hex="#4EFFFFFF" unitySource="level1:ShopPopup/Scroll View/Viewport" />
+        <Color id="unity_shop_unlock_lvl_text" hex="#FFFFFFFF" unitySource="level1:ShopPopup/Item/*/Bar/unlockingLevel" />
+        <Color id="unity_shop_lower_blur_tint" hex="#D5347BC2" unitySource="level1:ShopPopup/LowerBlurBar" />
+
+        <Color id="unity_settings_row_label" hex="#FF3E7DA6" unitySource="level1:SettingsPopUp/Other Settings/Controls/*/Name" />
+        <Color id="unity_dropdown_selected_text" hex="#FF4281A9" unitySource="level1:SettingsPopUp/Text DropDown/Back/TargetText" />
+        <Color id="unity_dropdown_radio_label" hex="#FF2E78AD" unitySource="level1:SettingsPopUp/OptionsObject/None|My|Your/Label" />
+        <Color id="unity_dropdown_item_bg_tint" hex="#FFFDFDFD" unitySource="level1:SettingsPopUp/OptionsObject/TemplateOption" />
+        <Color id="unity_dropdown_check_tint" hex="#FFE5F1FF" unitySource="level1:SettingsPopUp/OptionsObject/TemplateOption/Selected" />
+        <Color id="unity_dropdown_scrollbar_track" hex="#FF8AD7F4" unitySource="level1:SettingsPopUp/OptionsObject/Scrollbar" />
+        <Color id="unity_dropdown_scrollbar_handle" hex="#FF33ADCF" unitySource="level1:SettingsPopUp/OptionsObject/Scrollbar/Handle" />
+
+        <Color id="unity_unlock_bg_glow_tint" hex="#FF69D6FC" unitySource="resources.assets:FeatureUnlockPanel/Glow" />
+        <Color id="unity_unlock_line_color_tint" hex="#FF69D6FC" unitySource="resources.assets:FeatureUnlockPanel/Frame_Rect/frame/LineColor" />
+        <Color id="unity_unlock_counter_text" hex="#FFFFFFFF" unitySource="resources.assets:FeatureUnlockPanel/AdBtn|PlayNow" />
+
+        <Color id="unity_rate_title_text" hex="#FF329EFF" unitySource="level1:RateUsCanvas/RatePopup/Container/Text (4)" />
+        <Color id="unity_rate_subtitle_text" hex="#FF444444" unitySource="level1:RateUsCanvas/RatePopup/Container/Text (5)" />
+        <Color id="unity_thanks_container_tint" hex="#FFDBFFFF" unitySource="level1:RateUsCanvas/ThanksPanel/Container" />
+        <Color id="unity_thanks_title_text" hex="#FF2FA0FF" unitySource="level1:RateUsCanvas/ThanksPanel/Container/Text (3)" />
+        <Color id="unity_thanks_subtitle_text" hex="#FF404040" unitySource="level1:RateUsCanvas/ThanksPanel/Container/Text (4)" />
+    </ColorPalette>
+
+    <!-- =================================================================== -->
+    <!-- 2. DANH SÁCH 9-SLICE SPRITES (CÓ BORDER CO GIÃN KHÔNG BIẾN DẠNG)     -->
+    <!-- =================================================================== -->
+    <NineSliceSprites>
+        <Sprite name="Score-Bar" file="ui_Score-Bar.png" nativeSize="158x153" borderLBRT="20,20,20,20" />
+        <Sprite name="Slot-Frame" file="ui_Slot-Frame.png" nativeSize="395x512" borderLBRT="70,83,70,70" />
+        <Sprite name="Heart" file="ui_Heart.png" nativeSize="68x60" borderLBRT="7,12,11,18" />
+        <Sprite name="Circle_512_0" file="Circle_512_sa1_116.png" nativeSize="512x512" borderLBRT="255,255,255,255" />
+        <Sprite name="circle_512_1" file="circle_512.png" nativeSize="512x512" borderLBRT="247,238,249,239" />
+        <Sprite name="UISprite" file="UISprite.png" nativeSize="32x32" borderLBRT="10,10,10,10" />
+        <Sprite name="Background" file="Background.png" nativeSize="32x32" borderLBRT="10,10,10,10" />
+        <Sprite name="UIMask" file="UIMask.png" nativeSize="32x32" borderLBRT="10,10,10,10" />
+    </NineSliceSprites>
+
+    <!-- =================================================================== -->
+    <!-- 3. CẤU TRÚC CHI TIẾT TỪNG MÀN HÌNH & POPUP (11 MÀN HÌNH CHUẨN)       -->
+    <!-- =================================================================== -->
+    <Screens>
+        <!-- SCREEN 1A: _Splash.unity -> Canvas -->
+        <Screen id="SplashScreen" androidLayout="@layout/screen_splash" unityScene="_Splash.unity">
+            <Node id="BG" sprite="BG.png" nativeSize="144x256" anchor="0,0..1,1" pos="0,0" size="1080,1920" color="#FFFFFFFF" scaleMode="Crop" />
+            <Node id="logo" sprite="Logo.png" nativeSize="512x343" anchor="0.5,0.5" pos="0,14" size="792,531" color="#FFFFFFFF" scaleMode="Fit" />
+            <Node id="mundi" sprite="Munddi.png" nativeSize="290x403" anchor="0.5,0.5" pos="0,14" size="290,403" color="#FFFFFFFF" scaleMode="Fit" />
+        </Screen>
+
+        <!-- SCREEN 1B: _Splash.unity -> NeutralAgeScreen -->
+        <Screen id="NeutralAgeScreen" androidLayout="@layout/screen_neutral_age" unityScene="_Splash.unity">
+            <Node id="BlackBg" anchor="0,0..1,1" pos="0,0" size="1080,1920" colorRef="@color/unity_splash_age_overlay" color="#D2000000" />
+            <Node id="Character" sprite="character.png" nativeSize="775x1024" anchor="0.5,0.5" pos="0,915" size="980,1283" color="#FFFFFFFF" scaleMode="Fit" />
+            <Node id="Text" sprite="Text.png" nativeSize="949x1024" anchor="0.5,0.5" pos="0,0" size="1014,1093" color="#FFFFFFFF" scaleMode="Fit">
+                <Node id="Terms" sprite="Terms.png" nativeSize="170x53" anchor="0.5,0.5" pos="169,-93" size="170,53" color="#FFFFFFFF" scaleMode="Fit" />
+                <Node id="PP" sprite="Privacy_Policy_.png" nativeSize="379x59" anchor="0.5,0.5" pos="71,-164" size="379,59" color="#FFFFFFFF" scaleMode="Fit" />
+            </Node>
+            <Node id="PlayBtn" sprite="Play-Btn.png" nativeSize="456x196" anchor="0.5,0" pos="0,585" size="456,196" color="#FFFFFFFF" scaleMode="Fit" />
+        </Screen>
+
+        <!-- SCREEN 1C: _Splash.unity -> NoAdPanel -->
+        <Screen id="NoAdPanel" androidLayout="@layout/dialog_no_ad" unityScene="_Splash.unity">
+            <Node id="Backdrop" anchor="0,0..1,1" pos="0,0" size="1080,1920" colorRef="@color/unity_noad_overlay" color="#59000000" />
+            <Node id="FRAME" sprite="ui_Frame.png" nativeSize="256x204" anchor="0.5,0.5" pos="0,0" size="923,737" color="#FFFFFFFF" scaleMode="Fit">
+                <Node id="Header" sprite="ui_No_Ad_Available.png" nativeSize="512x51" anchor="0.5,1" pos="0,-70" size="607,60" color="#FFFFFFFF" scaleMode="Fit" />
+                <Node id="Description" sprite="ui_Please_Try_Again_.png" nativeSize="459x52" anchor="0.5,1" pos="0,-182" size="459,52" color="#FFFFFFFF" scaleMode="Fit" />
+                <Node id="ico" sprite="ui_No-Ad.png" nativeSize="304x263" anchor="0.5,0.5" pos="0,0" size="304,263" color="#FFFFFFFF" scaleMode="Fit" />
+                <Node id="okBtn" sprite="ui_Okay-Btn.png" nativeSize="322x156" anchor="0.5,0" pos="0,93" size="322,156" color="#FFFFFFFF" scaleMode="Fit" />
+            </Node>
+        </Screen>
+
+        <!-- SCREEN 2: MainLevel.unity -> GameplayCanvas + OptionsCanvas + HelpTextCanvas + TargetCanvas -->
+        <Screen id="GameplayHud" androidLayout="@layout/screen_gameplay_hud" unityScene="MainLevel.unity">
+            <Node id="levelCount" anchor="0.5,1" pos="0,-119" size="378,91" text="Level 1" colorRef="@color/unity_hud_level_text" color="#FFFFFFFF" />
+            <Node id="CountingBar" sprite="ui_Score-Bar.png" nativeSize="158x153" anchor="1,1" pos="-144,-139" size="158,153" color="#FFFFFFFF" scaleMode="Fit">
+                <Node id="KillCounter" anchor="0,0..1,0" pos="0,32" size="-32,51" text="0/1" colorRef="@color/unity_hud_kill_counter_text" color="#FF000000" />
+            </Node>
+            <Node id="SettingsBtn" sprite="ui_Settings-Btn.png" nativeSize="128x128" anchor="0,1" pos="98,-113" size="128,128" color="#FFFFFFFF" scaleMode="Fit">
+                <Node id="alert" sprite="ui_Exclamation-Mark.png" nativeSize="42x42" anchor="1,1" pos="-5,-10" size="42,42" color="#FFFFFFFF" scaleMode="Fit" />
+            </Node>
+            <Node id="ShopBtn" sprite="ui_Shop-Btn.png" nativeSize="128x128" anchor="0,1" pos="98,-261" size="128,128" color="#FFFFFFFF" scaleMode="Fit">
+                <Node id="alert" sprite="ui_Exclamation-Mark.png" nativeSize="42x42" anchor="1,1" pos="-5,-10" size="42,42" color="#FFFFFFFF" scaleMode="Fit" />
+            </Node>
+            <Node id="ScrollView" sprite="Circle_512_sa1_116.png" nativeSize="512x512" slice9="true" anchor="0,1" pivot="0.5,1" pos="98,-345" size="126,726" colorRef="@color/unity_weapon_bar_pill_bg" color="#50000000">
+                <Node id="ControllerContent" size="116,112" spacing="30" paddingTop="10">
+                    <Node id="Outline" sprite="Circle_512_sa1_116.png" size="122,117" colorRef="@color/unity_weapon_slot_outline" color="#FF000000" />
+                    <Node id="Bg" sprite="Circle_512_sa1_116.png" size="116,112" colorRef="@color/unity_weapon_slot_bg" color="#ACFFFFFF" />
+                    <Node id="contoller" size="114,110" anchor="0.5,0" color="#FFFFFFFF" />
+                    <Node id="LockedBar" sprite="Circle_512_sa1_116.png" size="116,112" colorRef="@color/unity_weapon_slot_locked_overlay" color="#572E2828">
+                        <Node id="Lock" sprite="lock.png" nativeSize="44x62" pos="0,16" size="36,54" color="#FFFFFFFF" />
+                        <Node id="InnerBar" sprite="inner_bar.png" nativeSize="141x33" anchor="0.5,0" pos="0,0" size="116,28" color="#FFFFFFFF">
+                            <Node id="LvlDescription" size="116,31" text="Lvl 15" colorRef="@color/unity_weapon_slot_lvl_text" color="#FF073544" />
+                        </Node>
+                    </Node>
+                </Node>
+                <Node id="Close" sprite="arrow.png" nativeSize="42x26" anchor="0.5,0" pos="0,54" size="42,26" color="#FFFFFFFF" />
+            </Node>
+            <Node id="ScrollBtn" sprite="Circle_512_sa1_116.png" nativeSize="512x512" slice9="true" anchor="0,1" pos="98,-375" size="125,91" colorRef="@color/unity_weapon_bar_pill_bg" color="#50000000">
+                <Node id="Arrow" sprite="arrow.png" nativeSize="42x26" anchor="0.5,0" pos="0,7" size="42,26" color="#FFFFFFFF" />
+            </Node>
+            <Node id="HelpText" anchor="0.5,1" pos="0,-548" size="659,130" text="Tap To Hit" color="#FFFFFFFF" />
+            <Node id="HandIcon" sprite="ui_Hand_1.png" nativeSize="105x89" anchor="0.5,0.5" pos="29,36" size="117,110" color="#FFFFFFFF" />
+            <Node id="normalCrossHair" sprite="target.png" nativeSize="212x212" anchor="0.5,0.5" pos="0,0" size="200,200" colorRef="@color/unity_crosshair_normal_tint" color="#D4FFFFFF" />
+            <Node id="WhipLashCrossHair" sprite="target-White.png" nativeSize="212x212" anchor="0.5,0.5" pos="0,0" size="151,135" colorRef="@color/unity_crosshair_whip_tint" color="#FF89581A" />
+            <Node id="SpiderCrossHair" sprite="SpiderWeb.png" nativeSize="256x256" anchor="0.5,0.5" pos="0,0" size="300,300" colorRef="@color/unity_crosshair_spider_tint" color="#74FFFFFF" />
+        </Screen>
+
+        <!-- SCREEN 3: MainLevel.unity -> SelectionCanvasWithSkins -> ShopPopup -->
+        <Screen id="ShopPopup" androidLayout="@layout/dialog_shop_popup" itemLayout="@layout/item_shop_pair" unityScene="MainLevel.unity">
+            <Node id="ShopPopupBg" sprite="BG_sa1_39.png" nativeSize="288x512" anchor="0,0..1,1" pos="0,0" size="1080,1920" color="#FFFFFFFF" scaleMode="Crop" />
+            <Node id="BackBtn" sprite="Back-Btn.png" nativeSize="114x92" anchor="0,1" pos="80,-80" size="114,92" color="#FFFFFFFF" scaleMode="Fit" />
+            <Node id="GridItemEssential" cellSize="880,480" spacing="50,5" paddingBottom="200">
+                <Node id="PunchItem" pos="-157,0" size="566,436">
+                    <Node id="slot" sprite="ui_Slot-Frame.png" nativeSize="395x512" slice9="true" pos="0,-9" size="566,453" color="#FFFFFFFF" />
+                    <Node id="tick" sprite="ui_Check.png" nativeSize="94x85" anchor="0,0" pos="77,75" size="94,85" color="#FFFFFFFF" />
+                    <Node id="Lock" sprite="ui_Lock_29.png" nativeSize="88x111" anchor="1,1" pos="-63,-80" size="88,111" color="#FFFFFFFF" />
+                    <Node id="Bar" sprite="ui_Bar.png" nativeSize="175x74" anchor="0,0" pivot="0,0" pos="5,54" size="175,74" color="#FFFFFFFF">
+                        <Node id="unlockingLevel" text="LVL 25" color="#FFFFFFFF" />
+                    </Node>
+                    <Node id="HandIcon" sprite="ui_Hand_1.png" nativeSize="105x89" anchor="0,1" pos="291,-279" size="188,178" color="#FFFFFFFF" />
+                </Node>
+                <Node id="SkinItem" pos="306,13" size="209,470">
+                    <Node id="slot" sprite="Character-Base.png" nativeSize="191x94" anchor="0.5,0" pivot="0.5,0" pos="0,30" size="191,94" color="#FFFFFFFF" />
+                    <Node id="render" anchor="0.5,0.5" pos="0,0" color="#FFFFFFFF" />
+                    <Node id="Lock" sprite="ui_Lock_29.png" nativeSize="88x111" anchor="0.5,0.5" pos="0,45" size="81,111" scale="0.8,0.8" color="#FFFFFFFF" />
+                    <Node id="Bar" sprite="Character-Bar.png" nativeSize="203x65" anchor="0.5,0" pivot="0.5,0" pos="0,-2" size="203,65" color="#FFFFFFFF">
+                        <Node id="unlockingLevel" text="LVL 25" color="#FFFFFFFF" />
+                        <Node id="tick" sprite="ui_Check.png" nativeSize="94x85" anchor="1,1" pivot="1,1" pos="24,21" size="94,85" scale="0.6,0.6" color="#FFFFFFFF" />
+                    </Node>
+                </Node>
+            </Node>
+            <Node id="LowerBlurBar" sprite="Yeah.png" nativeSize="512x199" anchor="0,0..1,0" pivot="0.5,0" pos="0,0" size="1080,260" colorRef="@color/unity_shop_lower_blur_tint" color="#D5347BC2" scaleMode="FillBounds" />
+        </Screen>
+
+        <!-- SCREEN 4: MainLevel.unity -> OptionsCanvas -> SettingsPopUp -->
+        <Screen id="SettingsPopUp" androidLayout="@layout/dialog_settings_popup" unityScene="MainLevel.unity">
+            <Node id="Backdrop" anchor="0,0..1,1" pos="0,0" size="1080,1920" colorRef="@color/unity_settings_overlay" color="#AA000000" />
+            <Node id="BG" sprite="Frame-Base.png" nativeSize="874x991" anchor="0.5,0.5" pos="0,-44" size="874,991" color="#FFFFFFFF" scaleMode="Fit">
+                <Node id="Header" sprite="Settings.png" nativeSize="318x75" anchor="0.5,1" pos="0,-68" size="318,75" color="#FFFFFFFF" />
+                <Node id="CloseBtn" sprite="UIMask.png" nativeSize="32x32" anchor="1,1" pos="-52,-51" size="58,58" color="#FFFFFFFF">
+                    <Node id="CloseIcon" sprite="Close.png" nativeSize="48x48" anchor="0.5,0.5" pos="0,0" size="48,48" color="#FFFFFFFF" />
+                </Node>
+                <Node id="LabelSelectionArea" sprite="Slot-1.png" nativeSize="785x218" anchor="0.5,0.5" pos="0,251" size="785,218" color="#FFFFFFFF">
+                    <Node id="aim" sprite="aim.png" nativeSize="50x50" anchor="0.5,0.5" pos="-360,55" size="50,50" scale="0.965,0.965" color="#FFFFFFFF" />
+                    <Node id="Description" sprite="Text_sa1_36.png" nativeSize="721x48" anchor="0.5,0.5" pos="20,55" size="721,48" scale="0.965,0.965" color="#FFFFFFFF" />
+                    <Node id="Back" sprite="Option-Btn.png" nativeSize="410x100" anchor="0.5,0.5" pos="12,-38" size="410,100" color="#FFFFFFFF">
+                        <Node id="TargetText" text="My Boss" colorRef="@color/unity_dropdown_selected_text" color="#FF4281A9" />
+                        <Node id="dropArrow" sprite="Down-Arrow.png" nativeSize="35x22" anchor="1,0.5" pos="-20,-1" size="35,22" color="#FFFFFFFF" />
+                    </Node>
+                    <Node id="OptionsObject" sprite="DropDown-Base.png" nativeSize="418x486" anchor="0.5,1" pos="12,-143" size="418,486" color="#FFFFFFFF">
+                        <Node id="RadioPointerBase" sprite="Pointer-Base.png" nativeSize="53x55" size="53,55" color="#FFFFFFFF" />
+                        <Node id="RadioPointerDot" sprite="Selecting-Pointer.png" nativeSize="22x23" size="22,23" color="#FFFFFFFF" />
+                        <Node id="TemplateOption" sprite="Name-Bar.png" nativeSize="349x74" size="349,74" colorRef="@color/unity_dropdown_item_bg_tint" color="#FFFDFDFD">
+                            <Node id="Selected" sprite="Check.png" nativeSize="37x31" pos="17,0" size="37,31" colorRef="@color/unity_dropdown_check_tint" color="#FFE5F1FF" />
+                            <Node id="TargetText" colorRef="@color/unity_dropdown_selected_text" color="#FF4281A9" />
+                        </Node>
+                    </Node>
+                </Node>
+                <Node id="OtherSettings" sprite="Slot.png" nativeSize="829x487" anchor="0.5,0.5" pos="0,-122" size="785,480" color="#FFFFFFFF">
+                    <Node id="RowLabel" colorRef="@color/unity_settings_row_label" color="#FF3E7DA6" />
+                    <Node id="SliderOff" sprite="Toggle-Base-Off.png" nativeSize="188x64" size="188,64" />
+                    <Node id="SliderOn" sprite="Toggle-Base-On.png" nativeSize="188x64" size="188,64" />
+                    <Node id="KnobOff" sprite="Toggle-Btn-Off.png" nativeSize="81x81" pos="-53,0" size="81,81" />
+                    <Node id="KnobOn" sprite="Toggle-Btn-On.png" nativeSize="81x81" pos="53,0" size="81,81" />
+                    <Node id="SafeModeTextOff" sprite="Toggle-Text-Off.png" nativeSize="46x21" size="46,21" />
+                    <Node id="SafeModeTextOn" sprite="Toggle-Text-On.png" nativeSize="36x21" size="36,21" />
+                    <Node id="HapticIcon" sprite="Icon-Haptic.png" nativeSize="41x41" size="41,41" />
+                    <Node id="MusicIcon" sprite="Icon-Music.png" nativeSize="39x39" size="39,39" />
+                    <Node id="SoundIcon" sprite="Icon-Sound.png" nativeSize="42x38" size="42,38" />
+                    <Node id="PP" sprite="Privacy_Policy.png" nativeSize="258x38" anchor="0.5,0" pos="0,-61" size="258,38" color="#FFFFFFFF" />
+                </Node>
+            </Node>
+        </Screen>
+
+        <!-- SCREEN 5: MainLevel.unity -> LevelCompleteCanvas -> LevelCompleteUi -->
+        <Screen id="LevelCompleteUi" androidLayout="@layout/dialog_level_complete" unityScene="MainLevel.unity">
+            <Node id="Backdrop" anchor="0,0..1,1" pos="0,0" size="1080,1920" colorRef="@color/unity_level_complete_overlay" color="#9F000000" />
+            <Node id="LevelCompleteBanner" sprite="ui_Level_Complete.png" nativeSize="667x265" anchor="0.5,1" pos="0,-260" size="667,265" color="#FFFFFFFF" />
+            <Node id="succesIcon" sprite="ui_SUCCESS.png" nativeSize="590x148" anchor="0.5,0" pos="8,556" size="590,148" color="#FFFFFFFF" />
+            <Node id="NextBtn" sprite="ui_BTN.png" nativeSize="498x210" anchor="0.5,0" pivot="0.5,0" pos="0,350" size="498,210" color="#FFFFFFFF" />
+        </Screen>
+
+        <!-- SCREEN 6: resources.assets -> FeatureUnlockPanel -->
+        <Screen id="FeatureUnlockPanel" androidLayout="@layout/dialog_feature_unlock" unityScene="resources.assets">
+            <Node id="Backdrop" anchor="0,0..1,1" pos="0,0" size="1080,1920" colorRef="@color/unity_feature_unlock_overlay" color="#E6000000" />
+            <Node id="BackBtn" sprite="Back-Btn.png" nativeSize="114x92" anchor="0,1" pivot="0,1" pos="62,-82" size="114,92" color="#FFFFFFFF" />
+            <Node id="Glow" sprite="Bg-Glow.png" nativeSize="256x255" anchor="0.5,0.5" pos="0,190" size="996,1027" colorRef="@color/unity_unlock_bg_glow_tint" color="#FF69D6FC" />
+            <Node id="Frame_Rect" anchor="0.5,0.5" pos="0,190" size="651,835" color="#FFFFFFFF">
+                <Node id="frame" sprite="Frame.png" nativeSize="399x512" anchor="0.5,0.5" pos="0,0" size="651,835" color="#FFFFFFFF">
+                    <Node id="LineColor" sprite="Line-Color.png" nativeSize="400x512" anchor="0,0..1,1" pos="0,0" size="651,835" colorRef="@color/unity_unlock_line_color_tint" color="#FF69D6FC" />
+                    <Node id="Shine1" sprite="Shine.png" nativeSize="117x511" pos="-319,-253" size="117,511" color="#FFFFFFFF" />
+                    <Node id="Shine2" sprite="Shine.png" nativeSize="117x511" pos="319,253" size="117,511" color="#FFFFFFFF" />
+                </Node>
+            </Node>
+            <Node id="AdBtn" sprite="Unlock-Btn.png" nativeSize="512x119" anchor="0.5,0" pivot="0.5,0" pos="0,644" size="525,122" color="#FFFFFFFF">
+                <Node id="watchedAdsText" pos="161,4" text="0/12" color="#FFFFFFFF" />
+            </Node>
+            <Node id="PlayNow" sprite="Play-Now-Btn.png" nativeSize="512x119" anchor="0.5,0" pivot="0.5,0" pos="0,458" size="525,122" color="#FFFFFFFF">
+                <Node id="playedLevelsCount" pos="161,4" text="75/100" color="#FFFFFFFF" />
+            </Node>
+        </Screen>
+
+        <!-- SCREEN 7A: MainLevel.unity -> RateUsCanvas -> RatePopup -->
+        <Screen id="RatePopup" androidLayout="@layout/dialog_rate_us" unityScene="MainLevel.unity">
+            <Node id="Backdrop" anchor="0,0..1,1" pos="0,0" size="1080,1920" colorRef="@color/unity_rate_overlay" color="#9A000000" />
+            <Node id="Container" sprite="ui_Frame.png" nativeSize="256x204" anchor="0.5,0.5" pos="0,-34" size="923,737" color="#FFFFFFFF">
+                <Node id="Title" pos="4,281" text="Having A Blast?" colorRef="@color/unity_rate_title_text" color="#FF329EFF" />
+                <Node id="Subtitle" pos="6,139" text="Show Some Love With A Rating" colorRef="@color/unity_rate_subtitle_text" color="#FF444444" />
+                <Node id="StarBar" sprite="ui_Star-Bar.png" nativeSize="923x181" anchor="0.5,0.5" pos="0,-68" size="923,181" color="#FFFFFFFF">
+                    <Node id="ShinyStar" sprite="ui_Star.png" nativeSize="63x64" size="118,119" color="#FFFFFFFF" />
+                </Node>
+                <Node id="Later" sprite="ui_Not_Now.png" nativeSize="204x36" anchor="0.5,0" pos="0,93" size="246,74" color="#FFFFFFFF" />
+            </Node>
+        </Screen>
+
+        <!-- SCREEN 7B: MainLevel.unity -> RateUsCanvas -> ThanksPanel -->
+        <Screen id="ThanksPanel" androidLayout="@layout/dialog_thanks" unityScene="MainLevel.unity">
+            <Node id="Backdrop" anchor="0,0..1,1" pos="0,0" size="1080,1920" colorRef="@color/unity_rate_overlay" color="#9A000000" />
+            <Node id="Container" sprite="circle_512.png" nativeSize="512x512" slice9="true" anchor="0.5,0.5" pos="0,-34" size="923,737" colorRef="@color/unity_thanks_container_tint" color="#FFDBFFFF">
+                <Node id="Title" pos="0,245" text="THANK YOU!" colorRef="@color/unity_thanks_title_text" color="#FF2FA0FF" />
+                <Node id="Subtitle" pos="0,114" text="Your satisfaction Is Our Joy!" colorRef="@color/unity_thanks_subtitle_text" color="#FF404040" />
+                <Node id="Hand" sprite="ui_Hand.png" nativeSize="118x154" anchor="0.5,0.5" pos="0,-86" size="147,176" color="#FFFFFFFF" />
+                <Node id="heart" sprite="ui_Heart.png" nativeSize="68x60" anchor="0.5,0.5" pos="0,-11" size="82,86" color="#FFFFFFFF" />
+                <Node id="Close" sprite="Btn.png" nativeSize="322x156" anchor="0.5,0" pos="0,93" size="322,156" color="#FFFFFFFF">
+                    <Node id="OkayText" sprite="ui_OKAY.png" nativeSize="193x48" size="193,48" color="#FFFFFFFF" />
+                </Node>
+            </Node>
+        </Screen>
+    </Screens>
+
+    <!-- =================================================================== -->
+    <!-- 4. DANH SÁCH 10 CẶP VŨ KHÍ & SKIN TRONG SHOP / SIDEBAR              -->
+    <!-- =================================================================== -->
+    <WeaponSkinPairs>
+        <Pair index="0" weaponCode="BOXING_GLOVE" weaponIcon="punch.png" iconSize="135x131" shopCard="1.png" cardSize="566x436" unlockRender="PunchRender.png" renderSize="399x512" prompt="Tap To Hit" crosshair="target.png" crosshairColor="#D4FFFFFF" weaponUnlockLvl="1" skinCode="VIKING" skinSprite="Default.png" skinSize="96x328" skinUnlockLvl="1" />
+        <Pair index="1" weaponCode="SPIDER_WEB" weaponIcon="web.png" iconSize="141x135" shopCard="6_sa1_118.png" cardSize="566x436" unlockRender="SpiderRender.png" renderSize="399x512" prompt="Tap To Hit" crosshair="SpiderWeb.png" crosshairColor="#74FFFFFF" weaponUnlockLvl="2" skinCode="VIKING" skinSprite="1_sa1_113.png" skinSize="165x435" skinUnlockLvl="3" />
+        <Pair index="2" weaponCode="WHIP_LASH" weaponIcon="whip.png" iconSize="139x134" shopCard="4_sa1_98.png" cardSize="566x436" unlockRender="WhipLashRender.png" renderSize="399x512" prompt="Tap To Hit" crosshair="target-White.png" crosshairColor="#FF89581A" weaponUnlockLvl="4" skinCode="PIRATE" skinSprite="2_sa1_101.png" skinSize="172x364" skinUnlockLvl="5" />
+        <Pair index="3" weaponCode="MAGIC_HAND" weaponIcon="magic_wand.png" iconSize="139x134" shopCard="10.png" cardSize="566x436" unlockRender="MagicRender.png" renderSize="399x512" prompt="Tap to Curse" crosshair="target.png" crosshairColor="#D4FFFFFF" weaponUnlockLvl="6" skinCode="DOCTOR" skinSprite="3.png" skinSize="122x358" skinUnlockLvl="8" />
+        <Pair index="4" weaponCode="FREEZE_RAY" weaponIcon="frozen_hand.png" iconSize="141x134" shopCard="7.png" cardSize="566x436" unlockRender="IceRender.png" renderSize="399x512" prompt="Tap To Freeze" crosshair="target.png" crosshairColor="#D4FFFFFF" weaponUnlockLvl="9" skinCode="MICKEY" skinSprite="4.png" skinSize="162x332" skinUnlockLvl="10" />
+        <Pair index="5" weaponCode="ACID_LIGHTNING" weaponIcon="acid_hand.png" iconSize="141x135" shopCard="8.png" cardSize="566x436" unlockRender="AcidRender.png" renderSize="399x512" prompt="Tap to Dissolve" crosshair="target.png" crosshairColor="#D4FFFFFF" weaponUnlockLvl="12" skinCode="SPEAKER" skinSprite="5_sa1_56.png" skinSize="179x360" skinUnlockLvl="14" />
+        <Pair index="6" weaponCode="SLINGSHOT" weaponIcon="sling_shot.png" iconSize="136x132" shopCard="9.png" cardSize="566x436" unlockRender="SlingShotRender.png" renderSize="399x512" prompt="Tap To Hit" crosshair="target.png" crosshairColor="#D4FFFFFF" weaponUnlockLvl="15" skinCode="KING" skinSprite="6.png" skinSize="203x347" skinUnlockLvl="18" />
+        <Pair index="7" weaponCode="HEAVY_CANNON" weaponIcon="canon.png" iconSize="139x133" shopCard="2.png" cardSize="566x436" unlockRender="CanonRender.png" renderSize="399x512" prompt="Tap To Shoot" crosshair="target.png" crosshairColor="#D4FFFFFF" weaponUnlockLvl="18" skinCode="MUMMY" skinSprite="7_sa1_112.png" skinSize="162x345" skinUnlockLvl="22" />
+        <Pair index="8" weaponCode="ARROW_BOW" weaponIcon="arrow_shot.png" iconSize="138x134" shopCard="3_sa1_106.png" cardSize="566x436" unlockRender="ArrowRender.png" renderSize="399x512" prompt="Tap To Shoot" crosshair="target.png" crosshairColor="#D4FFFFFF" weaponUnlockLvl="22" skinCode="MAGICIAN" skinSprite="10_sa1_72.png" skinSize="105x354" skinUnlockLvl="26" />
+        <Pair index="9" weaponCode="THROWING_KNIFE" weaponIcon="Layer_14.png" iconSize="139x134" shopCard="5.png" cardSize="566x436" unlockRender="KnifeRender.png" renderSize="399x512" prompt="Tap To Throw" crosshair="target.png" crosshairColor="#D4FFFFFF" weaponUnlockLvl="25" skinCode="ALIEN" skinSprite="9_sa1_59.png" skinSize="154x359" skinUnlockLvl="30" />
+    </WeaponSkinPairs>
+
+    <!-- =================================================================== -->
+    <!-- 5. BỘ CHỦ ĐỀ MÔI TRƯỜNG PHÒNG & ĐẠO CỤ THEO LEVEL (RESOURCES.ASSETS)-->
+    <!-- =================================================================== -->
+    <GameplayRoomThemes>
+        <Theme index="0" name="PunchMeStudio" wallTex="Wall.png" floorTex="Floor.png" rugTex="Carpet.png" posterPrimary="Punch-Me-Level.png" posterSecondary="Do_You_Like_Our_Game.png" propLeft="Apple.png" propRight="Glass.png" />
+        <Theme index="1" name="AnnoyingNewsTV" wallTex="blue_Board_Texture.png" floorTex="Floor.png" rugTex="Carpet.png" posterPrimary="Annoying_news_network.png" posterSecondary="Punch_Season.png" propLeft="ui_Camera.png" propRight="Apple.png" />
+        <Theme index="2" name="PresidentBoard" wallTex="Bg_res_316.png" floorTex="Marbel.png" rugTex="Carpet.png" posterPrimary="President.png" posterSecondary="Face.png" propLeft="Plue.png" propRight="Equal.png" />
+        <Theme index="3" name="PosterGallery" wallTex="BG_1.png" floorTex="Floor.png" rugTex="Carpet.png" posterPrimary="Annoying_Season.png" posterSecondary="Do_Not_Disturb.png" propLeft="Apple.png" propRight="CID_logo.png" />
+        <Theme index="4" name="MoonlightRoof" wallTex="Bg_res_159.png" floorTex="brick.png" rugTex="Carpet.png" posterPrimary="Moon.png" posterSecondary="GOd_rays_for_moon.png" propLeft="Cloud.png" propRight="cloud_res_282.png" />
+        <Theme index="5" name="BusStopStreet" wallTex="dash.png" floorTex="jogging_track.png" rugTex="bush_res_173.png" posterPrimary="Bus.png" posterSecondary="Bus-Arrival.png" propLeft="NumberPlate.png" propRight="Apple.png" />
+        <Theme index="6" name="UmbrellaLab" wallTex="Umbrella_Corporation.png" floorTex="Marbel.png" rugTex="Carpet.png" posterPrimary="You_are_so_annoying.png" posterSecondary="KBC.png" propLeft="Apple.png" propRight="Glass.png" />
+    </GameplayRoomThemes>
+</UiDesignSpecification>

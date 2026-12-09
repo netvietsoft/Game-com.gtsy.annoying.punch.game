@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 2: MainLevel.unity -> GameplayCanvas + OptionsCanvas + HelpTextCanvas -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gameplay_hud_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Top-Center levelCount: pos=(0,-119) size=(378,91 -> 126x30dp) -->
+    <TextView
+        android:id="@+id/hud_level_count"
+        android:layout_width="@dimen/hud_level_box_width"
+        android:layout_height="@dimen/hud_level_box_height"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="Level 1"
+        android:textColor="@color/unity_hud_level_text"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <!-- Top-Right CountingBar: sprite="ui_Score-Bar.png" (158x153 -> 53x51dp) -->
+    <FrameLayout
+        android:id="@+id/hud_counting_bar"
+        android:layout_width="@dimen/hud_counting_bar_width"
+        android:layout_height="@dimen/hud_counting_bar_height"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp">
+
+        <ImageView
+            android:id="@+id/hud_score_bar_img"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Score-Bar.png" />
+
+        <!-- KillCounter: pos=(0,32) size=(-32,51) color=#FF000000 -->
+        <TextView
+            android:id="@+id/hud_kill_counter"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:gravity="center"
+            android:text="0/1"
+            android:textColor="@color/unity_hud_kill_counter_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <!-- Top-Left OptionsCanvas: SettingsBtn, ShopBtn, ScrollSelectionInButton -->
+    <LinearLayout
+        android:id="@+id/hud_left_options_column"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="16dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/hud_settings_btn"
+            android:layout_width="@dimen/hud_icon_btn_size"
+            android:layout_height="@dimen/hud_icon_btn_size"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Settings-Btn.png" />
+
+        <ImageView
+            android:id="@+id/hud_shop_btn"
+            android:layout_width="@dimen/hud_icon_btn_size"
+            android:layout_height="@dimen/hud_icon_btn_size"
+            android:layout_marginTop="6dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Shop-Btn.png" />
+
+        <FrameLayout
+            android:id="@+id/hud_weapon_scroll_container"
+            android:layout_width="@dimen/weapon_scroll_width"
+            android:layout_height="@dimen/weapon_scroll_height"
+            android:layout_marginTop="6dp"
+            android:background="@color/unity_weapon_bar_pill_bg" />
+    </LinearLayout>
+
+    <!-- HelpTextCanvas: pos=(0,-548 -> top 164dp) + HandIcon: ui_Hand_1.png -->
+    <TextView
+        android:id="@+id/hud_help_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="@dimen/hud_help_prompt_top"
+        android:gravity="center"
+        android:text="@string/unity_prompt_punch"
+        android:textColor="@color/unity_hud_help_prompt_text"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+</FrameLayout>

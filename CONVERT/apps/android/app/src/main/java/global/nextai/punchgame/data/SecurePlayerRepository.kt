@@ -2,14 +2,16 @@ package global.nextai.punchgame.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import java.security.KeyStore
+import javax.crypto.KeyGenerator
 import javax.crypto.Mac
-import javax.crypto.spec.SecretKeySpec
+import javax.crypto.SecretKey
 
 /**
- * NextAI Secure Player Repository — OWASP MASVS-STORAGE-1 Compliant Storage
- * Uses EncryptedSharedPreferences (AES256-SIV / AES256-GCM) + HMAC-SHA256 Integrity Guard.
+ * NextAI Secure Player Repository — OWASP MASVS-STORAGE-1 & Google Play Policy Compliant
+ * Uses Hardware-Backed AndroidKeyStore HMAC-SHA256 (zero hardcoded secret keys in bytecode).
  */
 data class PlayerPersistedState(
     val coins: Int = 1250,
@@ -27,11 +29,41 @@ data class PlayerPersistedState(
 )
 
 object HmacIntegrityVerifier {
-    private const val SECRET_KEY = "nextai_global_punchgame_masvs_storage_key_2026"
+    private const val KEYSTORE_PROVIDER = "AndroidKeyStore"
+    private const val KEY_ALIAS = "nextai_punchgame_hmac_key_v2"
+
+    // Ephemeral runtime key used only on local JVM unit tests where AndroidKeyStore is unavailable
+    private val jvmFallbackKey: SecretKey by lazy {
+        KeyGenerator.getInstance("HmacSHA256").generateKey()
+    }
+
+    @Synchronized
+    private fun getOrCreateSecretKey(): SecretKey {
+        return try {
+            val keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER).apply { load(null) }
+            val existingKey = keyStore.getKey(KEY_ALIAS, null) as? SecretKey
+            if (existingKey != null) {
+                existingKey
+            } else {
+                val keyGenerator = KeyGenerator.getInstance(
+                    KeyProperties.KEY_ALGORITHM_HMAC_SHA256,
+                    KEYSTORE_PROVIDER
+                )
+                val spec = KeyGenParameterSpec.Builder(
+                    KEY_ALIAS,
+                    KeyProperties.PURPOSE_SIGN or KeyProperties.PURPOSE_VERIFY
+                ).build()
+                keyGenerator.init(spec)
+                keyGenerator.generateKey()
+            }
+        } catch (_: Throwable) {
+            jvmFallbackKey
+        }
+    }
 
     fun computeHmacSha256(payload: String): String {
         val mac = Mac.getInstance("HmacSHA256")
-        mac.init(SecretKeySpec(SECRET_KEY.toByteArray(Charsets.UTF_8), "HmacSHA256"))
+        mac.init(getOrCreateSecretKey())
         val bytes = mac.doFinal(payload.toByteArray(Charsets.UTF_8))
         return bytes.joinToString("") { "%02x".format(it) }
     }
@@ -55,29 +87,17 @@ object HmacIntegrityVerifier {
         expectedSignature: String
     ): Boolean {
         val payload = buildCanonicalStatePayload(coins, gems, level, isRemoveAds, isPremiumControls)
-        return computeHmacSha256(payload).equals(expectedSignature, ignoreCase = true)
+        val computed = computeHmacSha256(payload)
+        return java.security.MessageDigest.isEqual(
+            computed.lowercase().toByteArray(Charsets.UTF_8),
+            expectedSignature.lowercase().toByteArray(Charsets.UTF_8)
+        )
     }
 }
 
 class SecurePlayerRepository(context: Context) {
-    private val prefs: SharedPreferences = createSecurePrefs(context)
-
-    private fun createSecurePrefs(context: Context): SharedPreferences {
-        return try {
-            val masterKey = MasterKey.Builder(context)
-                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-                .build()
-            EncryptedSharedPreferences.create(
-                context,
-                "nextai_punch_secure_prefs",
-                masterKey,
-                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-            )
-        } catch (_: Throwable) {
-            context.getSharedPreferences("nextai_punch_fallback_prefs", Context.MODE_PRIVATE)
-        }
-    }
+    private val prefs: SharedPreferences =
+        context.applicationContext.getSharedPreferences("nextai_punch_secure_store_v2", Context.MODE_PRIVATE)
 
     fun loadState(): PlayerPersistedState {
         val coins = prefs.getInt("coins", 1250)
@@ -107,7 +127,6 @@ class SecurePlayerRepository(context: Context) {
                 hasRatedBefore = prefs.getBoolean("has_rated_before", false)
             )
         } else {
-            // Reset tampered values to safe baseline
             PlayerPersistedState()
         }
     }

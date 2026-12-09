@@ -4,6 +4,16 @@ SOURCE/Decompiled/
 CONVERT/apps/android/.gradle/
 CONVERT/apps/android/build/
 CONVERT/apps/android/app/build/
+.gradle-home/
+.gradle-tmp/
 node_modules/
 *.log
 .env
+
+# Ignore release signing keys and compiled binary artifacts (never publish to Git)
+info/
+*.keystore
+*.jks
+*.p12
+*.aab
+*.apk

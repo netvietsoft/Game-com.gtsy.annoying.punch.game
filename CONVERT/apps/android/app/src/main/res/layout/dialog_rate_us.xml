@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 7A: RateUsCanvas -> RatePopup (ui_Frame.png 923x737 + ui_Star-Bar.png) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rate_us_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/unity_rate_overlay">
+
+    <FrameLayout
+        android:id="@+id/rate_container"
+        android:layout_width="@dimen/popup_frame_w"
+        android:layout_height="@dimen/popup_frame_h"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/rate_frame_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:tag="sprites/ui_Frame.png" />
+
+        <ImageView
+            android:id="@+id/rate_star_bar"
+            android:layout_width="@dimen/rate_star_bar_w"
+            android:layout_height="@dimen/rate_star_bar_h"
+            android:layout_gravity="center"
+            android:layout_marginTop="22dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Star-Bar.png" />
+
+        <ImageView
+            android:id="@+id/rate_later_btn"
+            android:layout_width="@dimen/rate_later_btn_w"
+            android:layout_height="@dimen/rate_later_btn_h"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="18dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Not_Now.png" />
+    </FrameLayout>
+</FrameLayout>

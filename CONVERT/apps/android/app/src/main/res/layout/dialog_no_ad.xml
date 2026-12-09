@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 1C: _Splash.unity -> NoAdPanel (1080x1920 -> 360x640dp) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/noad_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/unity_noad_overlay">
+
+    <!-- FRAME: sprite="ui_Frame.png" (256x204) size=(923,737 -> 308x246dp) -->
+    <FrameLayout
+        android:id="@+id/noad_frame_container"
+        android:layout_width="@dimen/popup_frame_w"
+        android:layout_height="@dimen/popup_frame_h"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/noad_frame_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:tag="sprites/ui_Frame.png" />
+
+        <!-- Header: sprite="ui_No_Ad_Available.png" (512x51) pos=(0,-70) size=(607,60 -> 202x20dp) -->
+        <ImageView
+            android:id="@+id/noad_header"
+            android:layout_width="@dimen/noad_header_w"
+            android:layout_height="@dimen/noad_header_h"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="14dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_No_Ad_Available.png" />
+
+        <!-- Description: sprite="ui_Please_Try_Again_.png" (459x52) pos=(0,-182) size=(459,52 -> 153x17dp) -->
+        <ImageView
+            android:id="@+id/noad_description"
+            android:layout_width="@dimen/noad_desc_w"
+            android:layout_height="@dimen/noad_desc_h"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="52dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Please_Try_Again_.png" />
+
+        <!-- ico: sprite="ui_No-Ad.png" (304x263) pos=(0,0) size=(304,263 -> 101x88dp) -->
+        <ImageView
+            android:id="@+id/noad_icon"
+            android:layout_width="@dimen/noad_icon_w"
+            android:layout_height="@dimen/noad_icon_h"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_No-Ad.png" />
+
+        <!-- okBtn: sprite="ui_Okay-Btn.png" (322x156) pos=(0,93) size=(322,156 -> 107x52dp) -->
+        <ImageView
+            android:id="@+id/noad_ok_btn"
+            android:layout_width="@dimen/popup_okay_btn_w"
+            android:layout_height="@dimen/popup_okay_btn_h"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="6dp"
+            android:scaleType="fitCenter"
+            android:tag="sprites/ui_Okay-Btn.png" />
+    </FrameLayout>
+</FrameLayout>

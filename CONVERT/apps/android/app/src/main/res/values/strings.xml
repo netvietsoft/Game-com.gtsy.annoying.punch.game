@@ -10,4 +10,40 @@
     <string name="admob_test_app_open_id">ca-app-pub-3940256099942544/9257395921</string>
     <string name="nextai_internal_api_base">http://10.0.2.2:4680</string>
     <string name="nextai_lan_api_base">http://192.168.1.18:4680</string>
+
+    <!-- Exact Unity UI Strings (from level0, level1, resources.assets) -->
+    <string name="unity_level_format">Level %1$d</string>
+    <string name="unity_lvl_short_format">Lvl %1$d</string>
+    <string name="unity_lvl_caps_format">LVL %1$d</string>
+    <string name="unity_prompt_punch">Tap To Hit</string>
+    <string name="unity_prompt_spider">Tap To Hit</string>
+    <string name="unity_prompt_whip">Tap To Hit</string>
+    <string name="unity_prompt_arrow">Tap To Shoot</string>
+    <string name="unity_prompt_canon">Tap To Shoot</string>
+    <string name="unity_prompt_knife">Tap To Throw</string>
+    <string name="unity_prompt_acid">Tap to Dissolve</string>
+    <string name="unity_prompt_magic">Tap to Curse</string>
+    <string name="unity_prompt_slingshot">Tap To Hit</string>
+    <string name="unity_prompt_freezer">Tap To Freeze</string>
+
+    <!-- SettingsPopUp Strings -->
+    <string name="unity_settings_safe_mode">Safe Mode</string>
+    <string name="unity_settings_haptic">Haptic</string>
+    <string name="unity_settings_music">Music</string>
+    <string name="unity_settings_sound">Sound</string>
+    <string name="unity_settings_choose">Choose</string>
+    <string name="unity_pronoun_none">None</string>
+    <string name="unity_pronoun_my">My</string>
+    <string name="unity_pronoun_your">Your</string>
+
+    <!-- RateUsCanvas Strings -->
+    <string name="unity_rate_title">Having A Blast?</string>
+    <string name="unity_rate_subtitle">Show Some Love With A Rating</string>
+    <string name="unity_rate_btn">RATE US</string>
+    <string name="unity_thanks_title">THANK YOU!</string>
+    <string name="unity_thanks_subtitle">Your satisfaction Is Our Joy!</string>
+
+    <!-- FeatureUnlockPanel Strings -->
+    <string name="unity_unlock_ads_count">0/12</string>
+    <string name="unity_unlock_levels_count">75/100</string>
 </resources>
