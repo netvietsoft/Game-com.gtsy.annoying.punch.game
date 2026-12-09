@@ -168,9 +168,9 @@ object UiDesignSpecParser {
                             val wCode = parser.getAttributeValue(null, "weaponCode") ?: "BOXING_GLOVE"
                             val wType = PunchWeaponType.entries.find { it.name == wCode || it.code == wCode }
                                 ?: PunchWeaponType.BOXING_GLOVE
-                            val sCode = parser.getAttributeValue(null, "skinCode") ?: "VIKING"
+                            val sCode = parser.getAttributeValue(null, "skinCode") ?: "CLASSIC"
                             val sType = CharacterSkinType.entries.find { it.name == sCode || it.code == sCode }
-                                ?: CharacterSkinType.VIKING
+                                ?: CharacterSkinType.CLASSIC
                             val (skinW, skinH) = parsePairInts(parser.getAttributeValue(null, "skinSize"), 150, 350)
                             pairs.add(
                                 XmlWeaponSkinPair(

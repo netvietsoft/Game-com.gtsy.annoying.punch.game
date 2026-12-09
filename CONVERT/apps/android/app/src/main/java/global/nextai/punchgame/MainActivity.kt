@@ -3,6 +3,7 @@ package global.nextai.punchgame
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import global.nextai.punchgame.audio.SoundManager
 import global.nextai.punchgame.billing.PlayBillingManager
 import global.nextai.punchgame.data.SecurePlayerRepository
@@ -19,6 +20,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         playerRepository = SecurePlayerRepository(applicationContext)
         soundManager = SoundManager(applicationContext)
         playBillingManager = PlayBillingManager(applicationContext) { productId ->

@@ -23,7 +23,8 @@
             android:name="global.nextai.punchgame.MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:exported="true"
-            android:theme="@style/Theme.NextAIElasticPunch">
+            android:theme="@style/Theme.NextAIElasticPunch"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

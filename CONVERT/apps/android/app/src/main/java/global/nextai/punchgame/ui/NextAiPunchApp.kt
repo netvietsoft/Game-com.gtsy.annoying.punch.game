@@ -224,6 +224,7 @@ fun NextAiPunchApp(
 
     var currentLevelNumber by remember { mutableStateOf(persisted.currentLevel.coerceAtLeast(1)) }
     var targetsKnocked by remember { mutableStateOf(0) }
+    var isKoTransitioning by remember { mutableStateOf(false) }
     val targetsTotal = if (currentLevelNumber % 3 == 0) 2 else 1
 
     var weaponScrollExpanded by remember { mutableStateOf(true) }
@@ -283,16 +284,19 @@ fun NextAiPunchApp(
                 isSafeMode = isSafeMode,
                 targetTitle = if (selectedPronoun.isEmpty()) selectedTargetNoun else "$selectedPronoun $selectedTargetNoun",
                 onTapNormalized = { nx, ny ->
+                    if (activeOverlay != OriginalScreenOverlay.NONE || isKoTransitioning) return@OriginalRoomGameplayCanvas
                     showTutorialHand = false
                     soundManager.playWeaponSound(currentPair.weapon)
+                    val wasAlreadyKo = engine.isRagdollKo
                     val hit = engine.triggerPunchStrike(
                         nx * engine.arenaWidth,
                         ny * engine.arenaHeight,
                         currentPair.weapon
                     )
-                    if (hit && engine.isRagdollKo) {
+                    if (hit && !wasAlreadyKo && engine.isRagdollKo) {
+                        isKoTransitioning = true
                         soundManager.playSound("ragdoll_ko")
-                        targetsKnocked += 1
+                        targetsKnocked = (targetsKnocked + 1).coerceAtMost(targetsTotal)
                         scope.launch {
                             NextAiApiClient.postTelemetryEvent(
                                 "STAGE_KO",
@@ -308,6 +312,7 @@ fun NextAiPunchApp(
                             } else {
                                 engine.resetStage(currentLevelNumber, 100f, emptyList())
                             }
+                            isKoTransitioning = false
                         }
                     }
                 }
@@ -321,6 +326,7 @@ fun NextAiPunchApp(
             Box(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
+                    .statusBarsPadding()
                     .padding(top = dimensionResource(R.dimen.hud_top_margin))
                     .size(
                         width = dimensionResource(R.dimen.hud_level_box_width),
@@ -330,6 +336,7 @@ fun NextAiPunchApp(
                         soundManager.playSound("ui_click")
                         currentLevelNumber += 1
                         targetsKnocked = 0
+                        isKoTransitioning = false
                         engine.resetStage(currentLevelNumber, 100f, emptyList())
                     },
                 contentAlignment = Alignment.Center
@@ -347,6 +354,7 @@ fun NextAiPunchApp(
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
+                    .statusBarsPadding()
                     .padding(
                         top = dimensionResource(R.dimen.hud_top_margin),
                         end = dimensionResource(R.dimen.hud_side_margin)
@@ -420,6 +428,7 @@ fun NextAiPunchApp(
             Column(
                 modifier = Modifier
                     .align(Alignment.TopStart)
+                    .statusBarsPadding()
                     .padding(
                         start = dimensionResource(R.dimen.hud_side_margin),
                         top = dimensionResource(R.dimen.hud_top_margin)
@@ -1587,7 +1596,11 @@ private fun OriginalShopPopupOverlay(
     val lowerBlurTint = colorResource(R.color.unity_shop_lower_blur_tint)
     val unlockLvlTextColor = colorResource(R.color.unity_shop_unlock_lvl_text)
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) { detectTapGestures { } }
+    ) {
         // ShopPopup BG: BG_sa1_39.png (288x512)
         SpriteImage(
             fileName = "BG_sa1_39.png",
@@ -1599,7 +1612,8 @@ private fun OriginalShopPopupOverlay(
         Box(
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(start = 14.dp, top = 16.dp)
+                .statusBarsPadding()
+                .padding(start = 14.dp, top = 12.dp)
                 .size(
                     width = dimensionResource(R.dimen.shop_back_btn_w),
                     height = dimensionResource(R.dimen.shop_back_btn_h)
@@ -1610,11 +1624,13 @@ private fun OriginalShopPopupOverlay(
         }
 
         // Scroll View -> Grid-item-Essential: cellSize=(880,480 -> 293x160.dp), paddingBottom=200 (67.dp)
+        val navBottomPad = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 56.dp, start = 14.dp, end = 14.dp),
-            contentPadding = PaddingValues(bottom = 96.dp),
+                .statusBarsPadding()
+                .padding(top = 52.dp, start = 14.dp, end = 14.dp),
+            contentPadding = PaddingValues(bottom = 96.dp + navBottomPad),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -1849,7 +1865,8 @@ private fun OriginalSettingsPopupOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(overlayColor),
+            .background(overlayColor)
+            .pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center
     ) {
         // BG: Frame-Base.png (874x991 -> 291x330.dp)
@@ -2268,6 +2285,7 @@ private fun OriginalLevelCompleteOverlay(
         modifier = Modifier
             .fillMaxSize()
             .background(overlayColor)
+            .pointerInput(Unit) { detectTapGestures { } }
     ) {
         // Confetti Particle Shower (`confetti.png` from resources.assets:318)
         if (bmpConfetti != null) {
@@ -2289,7 +2307,8 @@ private fun OriginalLevelCompleteOverlay(
             fileName = "ui_Level_Complete.png",
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = 88.dp)
+                .statusBarsPadding()
+                .padding(top = 72.dp)
                 .size(
                     width = dimensionResource(R.dimen.complete_banner_w),
                     height = dimensionResource(R.dimen.complete_banner_h)
@@ -2315,7 +2334,8 @@ private fun OriginalLevelCompleteOverlay(
             fileName = "ui_SUCCESS.png",
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 196.dp)
+                .navigationBarsPadding()
+                .padding(bottom = 186.dp)
                 .size(
                     width = dimensionResource(R.dimen.complete_success_w),
                     height = dimensionResource(R.dimen.complete_success_h)
@@ -2326,7 +2346,8 @@ private fun OriginalLevelCompleteOverlay(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 110.dp)
+                .navigationBarsPadding()
+                .padding(bottom = 96.dp)
                 .size(
                     width = dimensionResource(R.dimen.complete_next_btn_w),
                     height = dimensionResource(R.dimen.complete_next_btn_h)
@@ -2369,12 +2390,14 @@ private fun OriginalFeatureUnlockOverlay(
         modifier = Modifier
             .fillMaxSize()
             .background(backdropColor)
+            .pointerInput(Unit) { detectTapGestures { } }
     ) {
         // BackBtn: pos=(62,-82), size=(114,92 -> 38x31.dp), anchor=(0,1)
         Box(
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(start = 20.dp, top = 26.dp)
+                .statusBarsPadding()
+                .padding(start = 20.dp, top = 16.dp)
                 .size(
                     width = dimensionResource(R.dimen.shop_back_btn_w),
                     height = dimensionResource(R.dimen.shop_back_btn_h)
@@ -2450,7 +2473,8 @@ private fun OriginalFeatureUnlockOverlay(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 152.dp)
+                .navigationBarsPadding()
+                .padding(bottom = 136.dp)
                 .size(
                     width = dimensionResource(R.dimen.unlock_btn_w),
                     height = dimensionResource(R.dimen.unlock_btn_h)
@@ -2477,7 +2501,8 @@ private fun OriginalFeatureUnlockOverlay(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 98.dp)
+                .navigationBarsPadding()
+                .padding(bottom = 82.dp)
                 .size(
                     width = dimensionResource(R.dimen.unlock_btn_w),
                     height = dimensionResource(R.dimen.unlock_btn_h)
@@ -2518,7 +2543,8 @@ private fun OriginalRateUsOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(overlayColor),
+            .background(overlayColor)
+            .pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center
     ) {
         // Container: pos=(0,-34), size=(923,737 -> 308x246.dp), sprite="ui_Frame.png"
@@ -2637,7 +2663,8 @@ private fun OriginalThanksOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(overlayColor),
+            .background(overlayColor)
+            .pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center
     ) {
         // Container: size=(923,737 -> 308x246.dp), sprite="circle 512_1" type=1 color=#FFDBFFFF
@@ -2738,7 +2765,8 @@ private fun OriginalNoAdPanelOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(overlayColor),
+            .background(overlayColor)
+            .pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center
     ) {
         // FRAME: size=(923,737 -> 308x246.dp), sprite="ui_Frame.png"
@@ -2872,7 +2900,8 @@ private fun OriginalAgeWelcomeOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(overlayColor),
+            .background(overlayColor)
+            .pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center
     ) {
         // Character: character.png (pos=(0,915), size=(980,1283 -> 327x428.dp))
@@ -2926,6 +2955,7 @@ private fun OriginalAgeWelcomeOverlay(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
                 .padding(bottom = 86.dp)
                 .size(
                     width = dimensionResource(R.dimen.age_play_btn_width),

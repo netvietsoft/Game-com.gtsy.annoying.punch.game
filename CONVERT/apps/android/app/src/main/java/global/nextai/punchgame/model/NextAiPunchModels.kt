@@ -81,6 +81,7 @@ enum class CharacterSkinType(
     val bodySprite: String = "1_sa1_113.png",
     val stageCardSprite: String = "1.png"
 ) {
+    CLASSIC(0, "CLASSIC", "Classic Buddy", 1, 0, 0xFFFACC15, "Original Yellow Buddy", "Default.png", "1.png"),
     VIKING(1, "VIKING", "Nordic Berserker", 1, 0, 0xFFF59E0B, "Horned Helmet & Battle Cape", "1_sa1_113.png", "1.png"),
     PIRATE(2, "PIRATE", "Crimson Corsair", 2, 250, 0xFFEF4444, "Tricorne Hat & Eye Patch", "2_sa1_101.png", "2.png"),
     DOCTOR(3, "DOCTOR", "Mad Lab Surgeon", 3, 400, 0xFF10B981, "Lab Coat & Head Mirror", "3.png", "3_sa1_106.png"),
