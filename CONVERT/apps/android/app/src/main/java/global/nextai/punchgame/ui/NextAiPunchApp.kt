@@ -942,16 +942,24 @@ private fun OriginalRoomGameplayCanvas(
     var webFrames by remember(levelNumber) { mutableStateOf(0) }
     var magicSpinFrames by remember(levelNumber) { mutableStateOf(0) }
     var glassCrackFrames by remember(levelNumber) { mutableStateOf(0) }
+    var whipWrapFrames by remember(levelNumber) { mutableStateOf(0) }
 
     LaunchedEffect(tick) {
         if (strikeAnimProgress < 1f) {
-            strikeAnimProgress = (strikeAnimProgress + 0.09f).coerceAtMost(1f)
+            val animStepSpeed = when (weaponPair.weapon) {
+                PunchWeaponType.WHIP_LASH -> 0.035f
+                PunchWeaponType.SLINGSHOT -> 0.032f
+                PunchWeaponType.HEAVY_CANNON, PunchWeaponType.ARROW_BOW, PunchWeaponType.THROWING_KNIFE -> 0.055f
+                else -> 0.075f
+            }
+            strikeAnimProgress = (strikeAnimProgress + animStepSpeed).coerceAtMost(1f)
         }
         if (freezeFrames > 0) freezeFrames -= 1
         if (acidFrames > 0) acidFrames -= 1
         if (webFrames > 0) webFrames -= 1
         if (magicSpinFrames > 0) magicSpinFrames -= 1
         if (glassCrackFrames > 0) glassCrackFrames -= 1
+        if (whipWrapFrames > 0) whipWrapFrames -= 1
     }
 
     val activePoseIndex = (levelNumber - 1).coerceAtLeast(0) % 8
@@ -972,7 +980,8 @@ private fun OriginalRoomGameplayCanvas(
                         PunchWeaponType.ACID_LIGHTNING -> acidFrames = 95
                         PunchWeaponType.SPIDER_WEB -> webFrames = 95
                         PunchWeaponType.MAGIC_HAND -> magicSpinFrames = 80
-                        PunchWeaponType.HEAVY_CANNON, PunchWeaponType.SLINGSHOT -> glassCrackFrames = 70
+                        PunchWeaponType.WHIP_LASH -> whipWrapFrames = 32
+                        PunchWeaponType.HEAVY_CANNON -> glassCrackFrames = 55
                         else -> {}
                     }
                     if (stuckDecals.size < 12) {
@@ -993,7 +1002,11 @@ private fun OriginalRoomGameplayCanvas(
         val h = size.height
         val tSec = tick * 0.016f
 
-        val isImpactMoment = strikeAnimProgress in 0.25f..0.68f
+        val isImpactMoment = when (weaponPair.weapon) {
+            PunchWeaponType.WHIP_LASH -> strikeAnimProgress in 0.40f..0.64f
+            PunchWeaponType.SLINGSHOT -> strikeAnimProgress in 0.68f..0.86f
+            else -> strikeAnimProgress in 0.25f..0.62f
+        }
         val shakeX = if (isImpactMoment) sin(tick * 1.9f) * 10f else 0f
         val shakeY = if (isImpactMoment) cos(tick * 2.3f) * 10f else 0f
 
@@ -1121,7 +1134,11 @@ private fun OriginalRoomGameplayCanvas(
             val headNode = engine.ragdollNodes.getOrNull(0)
             val normTorsoX = (torsoNode?.x ?: (engine.arenaWidth * 0.5f)) / engine.arenaWidth
             val normTorsoY = ((torsoNode?.y ?: (engine.arenaHeight * 0.38f)) / engine.arenaHeight) + 0.08f
-            val levitateOffset = if (magicSpinFrames > 0) -h * 0.08f + sin(tSec * 9f) * 24f else 0f
+            val levitateOffset = when {
+                magicSpinFrames > 0 -> -h * 0.08f + sin(tSec * 9f) * 24f
+                whipWrapFrames > 0 && strikeAnimProgress in 0.42f..0.82f -> -h * 0.055f + sin(tSec * 22f) * 8f
+                else -> 0f
+            }
             val ragX = normTorsoX * w
             val ragY = normTorsoY * h + levitateOffset
             val baseTiltAngle = ((headNode?.x ?: (engine.arenaWidth * 0.5f)) - (torsoNode?.x ?: (engine.arenaWidth * 0.5f))) * 0.48f +
@@ -1248,6 +1265,44 @@ private fun OriginalRoomGameplayCanvas(
                             dstSize = IntSize((charW * 1.16f).roundToInt(), (charW * 1.16f).roundToInt()),
                             alpha = webAlpha
                         )
+                    }
+
+                    // Whip Lash Leather Coils Wrapping Target Torso (matching 4_sa1_98.png)
+                    if (weaponPair.weapon == PunchWeaponType.WHIP_LASH && strikeAnimProgress in 0.42f..0.82f) {
+                        val coilAlpha = when {
+                            strikeAnimProgress < 0.50f -> ((strikeAnimProgress - 0.42f) / 0.08f).coerceIn(0f, 1f)
+                            strikeAnimProgress > 0.72f -> ((0.82f - strikeAnimProgress) / 0.10f).coerceIn(0f, 1f)
+                            else -> 1f
+                        }
+                        val coilHalfW = charW * 0.54f
+                        val coilOffsets = listOf(-charH * 0.20f, -charH * 0.10f, 0f)
+                        coilOffsets.forEachIndexed { idx, cyOff ->
+                            val yC = ragY + cyOff
+                            val tilt = (idx - 1) * 7f
+                            val coilPath = Path().apply {
+                                moveTo(ragX - coilHalfW, yC - tilt)
+                                cubicTo(
+                                    ragX - coilHalfW * 0.35f, yC + 14f - tilt,
+                                    ragX + coilHalfW * 0.35f, yC + 14f + tilt,
+                                    ragX + coilHalfW, yC + tilt
+                                )
+                            }
+                            drawPath(
+                                path = coilPath,
+                                color = Color(0xFF3B1606).copy(alpha = coilAlpha),
+                                style = Stroke(width = 16f, cap = StrokeCap.Round)
+                            )
+                            drawPath(
+                                path = coilPath,
+                                color = Color(0xFF92400E).copy(alpha = coilAlpha),
+                                style = Stroke(width = 10f, cap = StrokeCap.Round)
+                            )
+                            drawPath(
+                                path = coilPath,
+                                color = Color(0xFFD97706).copy(alpha = coilAlpha * 0.65f),
+                                style = Stroke(width = 3.5f, cap = StrokeCap.Round)
+                            )
+                        }
                     }
 
                     // Stuck Arrows & Knives on Character Body
@@ -1384,9 +1439,15 @@ private fun OriginalRoomGameplayCanvas(
 
             // 7. Shockwave Ring, Weapon Beams/Projectiles & Particles
             val strikeTargetPx = Offset(lastStrikeX * w, lastStrikeY * h)
-            if (strikeAnimProgress < 0.85f && bmpShockwave != null) {
-                val swRadius = (w * 0.06f + strikeAnimProgress * w * 0.26f).roundToInt()
-                val swAlpha = (1f - strikeAnimProgress / 0.85f).coerceIn(0f, 0.9f)
+            val shockwaveStart = when (weaponPair.weapon) {
+                PunchWeaponType.WHIP_LASH -> 0.42f
+                PunchWeaponType.SLINGSHOT -> 0.68f
+                else -> 0.05f
+            }
+            if (strikeAnimProgress in shockwaveStart..0.95f && bmpShockwave != null) {
+                val swProg = ((strikeAnimProgress - shockwaveStart) / (0.95f - shockwaveStart)).coerceIn(0f, 1f)
+                val swRadius = (w * 0.05f + swProg * w * 0.25f).roundToInt()
+                val swAlpha = (1f - swProg).coerceIn(0f, 0.9f)
                 drawImage(
                     image = bmpShockwave,
                     dstOffset = IntOffset((strikeTargetPx.x - swRadius).roundToInt(), (strikeTargetPx.y - swRadius).roundToInt()),
@@ -1416,149 +1477,555 @@ private fun OriginalRoomGameplayCanvas(
                 }
             }
 
-            // 8. First-Person Weapon Arm / Beam / Whip / Projectile at Bottom Center
+            // 8. First-Person Weapon Arm / Beam / Whip / Slingshot / Projectile at Bottom
             val p0 = Offset(
                 (engine.shoulderPos.x / engine.arenaWidth) * w,
                 (engine.shoulderPos.y / engine.arenaHeight) * h
             )
-            val idleBob = sin(tSec * 4.2f) * 14f
-            val idleSway = cos(tSec * 2.8f) * 10f
+            val idleBob = sin(tSec * 4.2f) * 10f
+            val idleSway = cos(tSec * 2.8f) * 8f
+            val isArmStretchWeapon = weaponPair.weapon == PunchWeaponType.BOXING_GLOVE
             val isRangedWeapon = weaponPair.weapon == PunchWeaponType.SLINGSHOT ||
                 weaponPair.weapon == PunchWeaponType.HEAVY_CANNON ||
                 weaponPair.weapon == PunchWeaponType.ARROW_BOW ||
                 weaponPair.weapon == PunchWeaponType.THROWING_KNIFE
             val isBeamWeapon = weaponPair.weapon == PunchWeaponType.MAGIC_HAND ||
                 weaponPair.weapon == PunchWeaponType.FREEZE_RAY ||
-                weaponPair.weapon == PunchWeaponType.ACID_LIGHTNING
+                weaponPair.weapon == PunchWeaponType.ACID_LIGHTNING ||
+                weaponPair.weapon == PunchWeaponType.SPIDER_WEB
 
-            val p3 = if (engine.isPunching && !isRangedWeapon && !isBeamWeapon) {
+            val p3 = if (engine.isPunching && isArmStretchWeapon) {
                 Offset(normFistX * w, normFistY * h)
             } else {
-                val recoilY = if (strikeAnimProgress < 0.45f && isRangedWeapon) (0.45f - strikeAnimProgress) * 90f else 0f
-                Offset(w * 0.56f + idleSway, h * 0.81f + idleBob + recoilY)
+                val recoilY = if (strikeAnimProgress < 0.45f && (isRangedWeapon || isBeamWeapon)) {
+                    (0.45f - strikeAnimProgress) * 68f
+                } else 0f
+                Offset(w * 0.56f + idleSway, h * 0.82f + idleBob + recoilY)
             }
 
-            if (strikeAnimProgress < 0.85f) {
-                when (weaponPair.weapon) {
-                    PunchWeaponType.MAGIC_HAND -> {
-                        val boltPath = Path().apply {
-                            moveTo(p3.x, p3.y)
-                            for (b in 1..8) {
-                                val u = b / 8f
-                                val jx = p3.x + (strikeTargetPx.x - p3.x) * u + (if (b < 8) sin(tSec * 32f + b * 2f) * 32f else 0f)
-                                val jy = p3.y + (strikeTargetPx.y - p3.y) * u
-                                lineTo(jx, jy)
-                            }
-                        }
-                        drawPath(boltPath, color = Color(0xFFC084FC), style = Stroke(width = 16f, cap = StrokeCap.Round))
-                        drawPath(boltPath, color = Color(0xFFFEF08A), style = Stroke(width = 6f, cap = StrokeCap.Round))
+            // =================================================================
+            // 8A. AUTHENTIC WHIP LASH ANIMATION (matching 4_sa1_98.png)
+            // Phases: 0.00..0.18 Wind-up -> 0.18..0.46 Snap & Travelling Wave -> 0.42..0.78 Impact Crack & Coils -> 0.72..1.00 Retract
+            // =================================================================
+            if (weaponPair.weapon == PunchWeaponType.WHIP_LASH) {
+                val p = strikeAnimProgress
+                val handleSwingDeg = when {
+                    p < 0.18f -> (p / 0.18f) * 32f
+                    p < 0.42f -> 32f - ((p - 0.18f) / 0.24f) * 68f
+                    p < 0.76f -> -36f + sin((p - 0.42f) * 28f) * 6f
+                    p < 1.00f -> -36f * (1f - (p - 0.76f) / 0.24f)
+                    else -> sin(tSec * 3.2f) * 4f
+                }
+                val handleShiftX = when {
+                    p < 0.18f -> (p / 0.18f) * w * 0.08f
+                    p < 0.42f -> w * 0.08f - ((p - 0.18f) / 0.24f) * w * 0.15f
+                    p < 1.00f -> -w * 0.07f * (1f - ((p - 0.42f) / 0.58f).coerceIn(0f, 1f))
+                    else -> idleSway * 0.7f
+                }
+                val handleShiftY = when {
+                    p < 0.18f -> (p / 0.18f) * h * 0.03f
+                    p < 0.42f -> h * 0.03f - ((p - 0.18f) / 0.24f) * h * 0.07f
+                    p < 1.00f -> -h * 0.04f * (1f - ((p - 0.42f) / 0.58f).coerceIn(0f, 1f))
+                    else -> idleBob * 0.6f
+                }
+                val handleAnchor = Offset(w * 0.64f + handleShiftX, h * 0.88f + handleShiftY)
+                val rad = Math.toRadians((handleSwingDeg - 18f).toDouble())
+                val dirX = sin(rad).toFloat()
+                val dirY = -cos(rad).toFloat()
+                val handleTip = Offset(handleAnchor.x + dirX * 92f, handleAnchor.y + dirY * 92f)
+
+                // Dynamic tapered leather whip cord
+                val segs = 22
+                val cordPoints = ArrayList<Offset>(segs + 1)
+                val targetReach = when {
+                    p >= 1f -> 0f
+                    p < 0.18f -> 0.12f * (p / 0.18f)
+                    p < 0.46f -> 0.12f + 0.88f * ((p - 0.18f) / 0.28f)
+                    p < 0.74f -> 1f
+                    else -> (1f - (p - 0.74f) / 0.26f).coerceIn(0f, 1f)
+                }
+
+                if (p >= 1f) {
+                    // Idle relaxed whip cord curving gracefully from handle tip
+                    for (s in 0..segs) {
+                        val u = s / segs.toFloat()
+                        val sx = handleTip.x - u * w * 0.22f + sin(u * 4.5f + tSec * 3.2f) * 26f * u
+                        val sy = handleTip.y - sin(u * Math.PI.toFloat()) * h * 0.09f - u * h * 0.04f
+                        cordPoints.add(Offset(sx, sy))
                     }
-                    PunchWeaponType.FREEZE_RAY, PunchWeaponType.ACID_LIGHTNING -> {
-                        val streamColor = if (weaponPair.weapon == PunchWeaponType.FREEZE_RAY) Color(0xFFBAE6FD) else Color(0xFFA3E635)
-                        for (b in 0..7) {
-                            val u = ((strikeAnimProgress * 2.2f + b / 8f) % 1f)
-                            val bx = p3.x + (strikeTargetPx.x - p3.x) * u + sin(tSec * 16f + b) * 26f * u
-                            val by = p3.y + (strikeTargetPx.y - p3.y) * u
-                            val bRadius = 12f + u * 26f
-                            drawCircle(
-                                color = streamColor,
-                                radius = bRadius,
-                                center = Offset(bx, by),
-                                alpha = (0.85f * (1f - u * 0.45f)).coerceIn(0.15f, 0.9f)
-                            )
+                } else {
+                    val activeEnd = Offset(
+                        handleTip.x + (strikeTargetPx.x - handleTip.x) * targetReach,
+                        handleTip.y + (strikeTargetPx.y - handleTip.y) * targetReach
+                    )
+                    val dx = activeEnd.x - handleTip.x
+                    val dy = activeEnd.y - handleTip.y
+                    val dist = kotlin.math.hypot(dx.toDouble(), dy.toDouble()).toFloat().coerceAtLeast(1f)
+                    val perpX = -dy / dist
+                    val perpY = dx / dist
+
+                    for (s in 0..segs) {
+                        val u = s / segs.toFloat()
+                        val envelope = sin(u * Math.PI.toFloat())
+                        val waveAmp = when {
+                            p < 0.18f -> 85f * (p / 0.18f)
+                            p < 0.46f -> 115f * (1f - ((p - 0.18f) / 0.28f) * 0.45f)
+                            p < 0.74f -> 26f * sin((p - 0.46f) * 26f)
+                            else -> 65f * ((p - 0.74f) / 0.26f)
                         }
+                        val wave = sin(u * 8.5f - p * 26f) * waveAmp * envelope
+                        val arch = (1f - p.coerceIn(0f, 1f)) * 45f * envelope
+                        val px = handleTip.x + dx * u + perpX * (wave + arch)
+                        val py = handleTip.y + dy * u + perpY * (wave + arch)
+                        cordPoints.add(Offset(px, py))
                     }
-                    PunchWeaponType.SPIDER_WEB -> {
+                }
+
+                // Draw tapered multi-layer braided leather whip in 3 smooth passes (zero segment-cap seams!)
+                for (s in 0 until segs) {
+                    val u = s / segs.toFloat()
+                    val segWidth = (22f * (1f - u * 0.74f)).coerceAtLeast(4.5f)
+                    drawLine(Color(0xFF3B1606), cordPoints[s], cordPoints[s + 1], strokeWidth = segWidth + 6f, cap = StrokeCap.Round)
+                }
+                for (s in 0 until segs) {
+                    val u = s / segs.toFloat()
+                    val segWidth = (22f * (1f - u * 0.74f)).coerceAtLeast(4.5f)
+                    drawLine(Color(0xFF854D0E), cordPoints[s], cordPoints[s + 1], strokeWidth = segWidth, cap = StrokeCap.Round)
+                }
+                for (s in 0 until segs) {
+                    val u = s / segs.toFloat()
+                    val segWidth = (22f * (1f - u * 0.74f)).coerceAtLeast(4.5f)
+                    drawLine(Color(0xFFD97706), cordPoints[s], cordPoints[s + 1], strokeWidth = segWidth * 0.34f, cap = StrokeCap.Round)
+                }
+
+                // Sonic Whip-Crack Starburst Flash at impact tip (0.42..0.62)
+                if (p in 0.42f..0.64f) {
+                    val crackT = (p - 0.42f) / 0.22f
+                    val crackAlpha = (1f - crackT).coerceIn(0f, 1f)
+                    val crackR = 26f + crackT * 62f
+                    val tipPt = cordPoints.last()
+                    for (ray in 0..7) {
+                        val rAng = ray * (Math.PI.toFloat() / 4f) + crackT * 0.6f
+                        val rLen = if (ray % 2 == 0) crackR else crackR * 0.55f
                         drawLine(
-                            color = Color.White,
-                            start = p3,
-                            end = strikeTargetPx,
-                            strokeWidth = 8f,
+                            color = Color(0xFFFEF08A).copy(alpha = crackAlpha),
+                            start = tipPt,
+                            end = Offset(tipPt.x + cos(rAng) * rLen, tipPt.y + sin(rAng) * rLen),
+                            strokeWidth = 7f * (1f - crackT * 0.5f),
                             cap = StrokeCap.Round
                         )
-                        if (bmpSpiderWeb != null) {
-                            drawImage(
-                                image = bmpSpiderWeb,
-                                dstOffset = IntOffset((strikeTargetPx.x - 65f).roundToInt(), (strikeTargetPx.y - 65f).roundToInt()),
-                                dstSize = IntSize(130, 130)
-                            )
-                        }
                     }
-                    PunchWeaponType.WHIP_LASH -> {
-                        val whipPath = Path().apply {
-                            moveTo(p3.x, p3.y)
-                            val segs = 14
-                            for (s in 1..segs) {
-                                val u = s / segs.toFloat()
-                                val wx = p3.x + (strikeTargetPx.x - p3.x) * u + sin(u * 10f - strikeAnimProgress * 18f) * 55f * (1f - u)
-                                val wy = p3.y + (strikeTargetPx.y - p3.y) * u
-                                lineTo(wx, wy)
+                    drawCircle(
+                        color = Color(0xFFFFFFFF).copy(alpha = crackAlpha * 0.95f),
+                        radius = 18f * (1f - crackT * 0.4f),
+                        center = tipPt
+                    )
+                    drawCircle(
+                        color = Color(0xFFF59E0B).copy(alpha = crackAlpha * 0.55f),
+                        radius = 34f * (1f - crackT * 0.2f),
+                        center = tipPt
+                    )
+                }
+
+                // First-Person Gloved Hand + Leather Whip Handle & Handguard (matching 4_sa1_98.png)
+                rotate(degrees = handleSwingDeg - 18f, pivot = handleAnchor) {
+                    // Gloved fist fingers
+                    drawRoundRect(
+                        color = Color(0xFF1E293B),
+                        topLeft = Offset(handleAnchor.x - 42f, handleAnchor.y - 6f),
+                        size = Size(84f, 92f),
+                        cornerRadius = CornerRadius(24f, 24f)
+                    )
+                    // Leather grip shaft
+                    drawRoundRect(
+                        color = Color(0xFF3B1606),
+                        topLeft = Offset(handleAnchor.x - 24f, handleAnchor.y - 72f),
+                        size = Size(48f, 138f),
+                        cornerRadius = CornerRadius(14f, 14f)
+                    )
+                    drawRoundRect(
+                        color = Color(0xFF92400E),
+                        topLeft = Offset(handleAnchor.x - 19f, handleAnchor.y - 68f),
+                        size = Size(38f, 130f),
+                        cornerRadius = CornerRadius(12f, 12f)
+                    )
+                    // Cream/tan diagonal grip wraps
+                    for (wrap in 0..2) {
+                        val wy = handleAnchor.y - 12f + wrap * 20f
+                        drawLine(
+                            color = Color(0xFFE5D3B3),
+                            start = Offset(handleAnchor.x - 18f, wy),
+                            end = Offset(handleAnchor.x + 18f, wy + 7f),
+                            strokeWidth = 6f,
+                            cap = StrokeCap.Round
+                        )
+                    }
+                    // Flared round leather handguard collar
+                    drawOval(
+                        color = Color(0xFF3B1606),
+                        topLeft = Offset(handleAnchor.x - 46f, handleAnchor.y - 94f),
+                        size = Size(92f, 44f)
+                    )
+                    drawOval(
+                        color = Color(0xFF92400E),
+                        topLeft = Offset(handleAnchor.x - 40f, handleAnchor.y - 90f),
+                        size = Size(80f, 35f)
+                    )
+                    drawOval(
+                        color = Color(0xFFD97706),
+                        topLeft = Offset(handleAnchor.x - 28f, handleAnchor.y - 86f),
+                        size = Size(56f, 14f)
+                    )
+                }
+            }
+            // =================================================================
+            // 8B. AUTHENTIC SLINGSHOT ANIMATION (matching 9.png)
+            // Upright Wooden Y-Fork + Stretching Elastic Rubber Bands + Leather Pouch + Glossy 3D Red Ball
+            // Phases: 0.00..0.34 Pull Back & Aim -> 0.34..0.52 Snap & Twang -> 0.35..0.76 Red Ball Flight -> 0.72..0.92 Impact -> 0.84..1.00 Reload
+            // =================================================================
+            else if (weaponPair.weapon == PunchWeaponType.SLINGSHOT) {
+                val p = strikeAnimProgress
+                val aimOffsetX = ((lastStrikeX - 0.5f) * w * 0.24f).coerceIn(-w * 0.12f, w * 0.12f)
+                val aimTiltDeg = ((lastStrikeX - 0.5f) * 20f).coerceIn(-12f, 12f)
+
+                val pullBackFactor = when {
+                    p >= 1f -> 0f
+                    p < 0.34f -> {
+                        val t = p / 0.34f
+                        t * (2f - t) // smooth ease-out draw
+                    }
+                    p < 0.44f -> {
+                        val t = (p - 0.34f) / 0.10f
+                        1f - t * 1.38f // explosive snap forward past center!
+                    }
+                    p < 0.74f -> {
+                        val t = (p - 0.44f) / 0.30f
+                        -0.38f * cos(t * 16f) * (1f - t) // realistic rubber band twang oscillation!
+                    }
+                    else -> 0f
+                }
+
+                val tensionShakeX = if (p in 0.20f..0.34f) sin(tick * 2.9f) * 3.5f else 0f
+                val forkRecoilY = if (p in 0.34f..0.52f) sin(((p - 0.34f) / 0.18f) * Math.PI.toFloat()) * 16f else 0f
+
+                val slingBase = Offset(w * 0.50f + idleSway * 0.35f + tensionShakeX, h * 0.89f + idleBob * 0.35f + forkRecoilY)
+                val forkNeck = Offset(slingBase.x, slingBase.y - h * 0.075f)
+                val prongSpread = w * 0.165f
+                val prongRise = h * 0.088f
+                val leftProng = Offset(forkNeck.x - prongSpread + aimOffsetX * 0.18f, forkNeck.y - prongRise)
+                val rightProng = Offset(forkNeck.x + prongSpread + aimOffsetX * 0.18f, forkNeck.y - prongRise)
+                val forkMid = Offset((leftProng.x + rightProng.x) / 2f, (leftProng.y + rightProng.y) / 2f + 10f)
+
+                // Pouch pulls back OPPOSITE to target X and DOWNWARD toward camera
+                val pouchPos = Offset(
+                    forkMid.x - aimOffsetX * 0.65f * pullBackFactor.coerceAtLeast(0f),
+                    forkMid.y + h * 0.025f + pullBackFactor * h * 0.105f
+                )
+
+                // 1) Draw Wooden Y-Fork Frame (Back Layer)
+                val forkPathLeft = Path().apply {
+                    moveTo(forkNeck.x - 16f, forkNeck.y + 8f)
+                    quadraticTo(forkNeck.x - prongSpread * 0.72f, forkNeck.y - prongRise * 0.25f, leftProng.x, leftProng.y)
+                }
+                val forkPathRight = Path().apply {
+                    moveTo(forkNeck.x + 16f, forkNeck.y + 8f)
+                    quadraticTo(forkNeck.x + prongSpread * 0.72f, forkNeck.y - prongRise * 0.25f, rightProng.x, rightProng.y)
+                }
+                // Dark wood outline
+                drawLine(Color(0xFF451A03), Offset(slingBase.x, slingBase.y + 42f), forkNeck, strokeWidth = 54f, cap = StrokeCap.Round)
+                drawPath(forkPathLeft, Color(0xFF451A03), style = Stroke(width = 44f, cap = StrokeCap.Round))
+                drawPath(forkPathRight, Color(0xFF451A03), style = Stroke(width = 44f, cap = StrokeCap.Round))
+                // Warm wood fill
+                drawLine(Color(0xFFC2640E), Offset(slingBase.x, slingBase.y + 42f), forkNeck, strokeWidth = 42f, cap = StrokeCap.Round)
+                drawPath(forkPathLeft, Color(0xFFC2640E), style = Stroke(width = 34f, cap = StrokeCap.Round))
+                drawPath(forkPathRight, Color(0xFFC2640E), style = Stroke(width = 34f, cap = StrokeCap.Round))
+                // Wood highlight ridge
+                drawPath(forkPathLeft, Color(0xFFF59E0B).copy(alpha = 0.55f), style = Stroke(width = 10f, cap = StrokeCap.Round))
+                drawPath(forkPathRight, Color(0xFFF59E0B).copy(alpha = 0.55f), style = Stroke(width = 10f, cap = StrokeCap.Round))
+
+                // Golden Brass Handle Collar with Silver Rivets (matching sling_shot.png)
+                drawRoundRect(
+                    color = Color(0xFF78350F),
+                    topLeft = Offset(slingBase.x - 30f, forkNeck.y + 18f),
+                    size = Size(60f, 52f),
+                    cornerRadius = CornerRadius(12f, 12f)
+                )
+                drawRoundRect(
+                    color = Color(0xFFEAB308),
+                    topLeft = Offset(slingBase.x - 26f, forkNeck.y + 22f),
+                    size = Size(52f, 44f),
+                    cornerRadius = CornerRadius(10f, 10f)
+                )
+                drawCircle(Color(0xFFE2E8F0), radius = 5.5f, center = Offset(slingBase.x - 14f, forkNeck.y + 44f))
+                drawCircle(Color(0xFFE2E8F0), radius = 5.5f, center = Offset(slingBase.x, forkNeck.y + 44f))
+                drawCircle(Color(0xFFE2E8F0), radius = 5.5f, center = Offset(slingBase.x + 14f, forkNeck.y + 44f))
+
+                // Wooden Prong Caps + Dark Grey Band Clamps
+                listOf(leftProng, rightProng).forEach { prong ->
+                    drawOval(Color(0xFF451A03), Offset(prong.x - 24f, prong.y - 16f), Size(48f, 24f))
+                    drawOval(Color(0xFFD97706), Offset(prong.x - 20f, prong.y - 13f), Size(40f, 18f))
+                    drawRoundRect(Color(0xFF1E293B), Offset(prong.x - 26f, prong.y + 2f), Size(52f, 18f), CornerRadius(8f, 8f))
+                    drawRoundRect(Color(0xFF64748B), Offset(prong.x - 22f, prong.y + 5f), Size(44f, 11f), CornerRadius(6f, 6f))
+                }
+
+                // 2) Launched Glossy 3D Red Ball in Flight (0.35..0.76) with Speed Trail & 3D Perspective Shrink!
+                if (p in 0.35f..0.78f) {
+                    val flightU = ((p - 0.35f) / 0.39f).coerceIn(0f, 1f)
+                    val launchOrigin = Offset(forkMid.x, forkMid.y + 24f)
+                    val arcLift = -sin(flightU * Math.PI.toFloat()) * h * 0.085f
+                    val ballX = launchOrigin.x + (strikeTargetPx.x - launchOrigin.x) * flightU
+                    val ballY = launchOrigin.y + (strikeTargetPx.y - launchOrigin.y) * flightU + arcLift
+                    val ballRadius = (44f * (1f - flightU * 0.46f)).coerceAtLeast(22f)
+
+                    // White/Red translucent speed streak behind the flying ball (matching 9.png)
+                    val trailStart = Offset(
+                        launchOrigin.x + (strikeTargetPx.x - launchOrigin.x) * (flightU - 0.32f).coerceAtLeast(0f),
+                        launchOrigin.y + (strikeTargetPx.y - launchOrigin.y) * (flightU - 0.32f).coerceAtLeast(0f) + arcLift * 0.45f
+                    )
+                    drawLine(
+                        brush = Brush.linearGradient(
+                            colors = listOf(Color(0x00FFFFFF), Color(0x88FFFFFF)),
+                            start = trailStart,
+                            end = Offset(ballX, ballY)
+                        ),
+                        start = trailStart,
+                        end = Offset(ballX, ballY),
+                        strokeWidth = ballRadius * 1.45f,
+                        cap = StrokeCap.Round
+                    )
+
+                    // Glossy 3D Red Ball
+                    drawCircle(
+                        color = Color(0xFF450A0A),
+                        radius = ballRadius + 3f,
+                        center = Offset(ballX, ballY)
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0xFFFCA5A5), Color(0xFFEF4444), Color(0xFF991B1B)),
+                            center = Offset(ballX - ballRadius * 0.3f, ballY - ballRadius * 0.32f),
+                            radius = ballRadius * 1.35f
+                        ),
+                        radius = ballRadius,
+                        center = Offset(ballX, ballY)
+                    )
+                    // Crisp white specular highlight
+                    drawOval(
+                        color = Color(0xCCFFFFFF),
+                        topLeft = Offset(ballX - ballRadius * 0.45f, ballY - ballRadius * 0.52f),
+                        size = Size(ballRadius * 0.42f, ballRadius * 0.26f)
+                    )
+                }
+
+                // 3) Stretching Elastic Rubber Bands (Left Prong -> Pouch -> Right Prong)
+                val bandThickness = (15f - pullBackFactor.coerceAtLeast(0f) * 5.5f).coerceIn(8.5f, 16f)
+                val slackDip = if (p >= 1f || p > 0.74f) 18f else 0f
+                val leftBandPath = Path().apply {
+                    moveTo(leftProng.x, leftProng.y + 10f)
+                    quadraticTo(
+                        (leftProng.x + pouchPos.x) / 2f,
+                        (leftProng.y + pouchPos.y) / 2f + slackDip,
+                        pouchPos.x - 42f,
+                        pouchPos.y
+                    )
+                }
+                val rightBandPath = Path().apply {
+                    moveTo(rightProng.x, rightProng.y + 10f)
+                    quadraticTo(
+                        (rightProng.x + pouchPos.x) / 2f,
+                        (rightProng.y + pouchPos.y) / 2f + slackDip,
+                        pouchPos.x + 42f,
+                        pouchPos.y
+                    )
+                }
+                // Dark rubber border + inner elastic band highlight
+                drawPath(leftBandPath, Color(0xFF1E293B), style = Stroke(width = bandThickness + 6f, cap = StrokeCap.Round))
+                drawPath(rightBandPath, Color(0xFF1E293B), style = Stroke(width = bandThickness + 6f, cap = StrokeCap.Round))
+                drawPath(leftBandPath, Color(0xFF475569), style = Stroke(width = bandThickness, cap = StrokeCap.Round))
+                drawPath(rightBandPath, Color(0xFF475569), style = Stroke(width = bandThickness, cap = StrokeCap.Round))
+
+                // 4) Glossy 3D Red Ball Seated Inside Pouch (Idle, Pull-Back 0..0.35, or Reloading 0.84..1.00)
+                val showLoadedBall = p >= 1f || p < 0.35f || p >= 0.84f
+                if (showLoadedBall) {
+                    val reloadScale = if (p in 0.84f..1f) ((p - 0.84f) / 0.16f).coerceIn(0.2f, 1f) else 1f
+                    val seatedR = (46f + pullBackFactor.coerceAtLeast(0f) * 8f) * reloadScale
+                    val seatedCenter = Offset(pouchPos.x, pouchPos.y - 16f)
+                    drawCircle(Color(0xFF450A0A), radius = seatedR + 3f, center = seatedCenter)
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0xFFFCA5A5), Color(0xFFEF4444), Color(0xFF991B1B)),
+                            center = Offset(seatedCenter.x - seatedR * 0.3f, seatedCenter.y - seatedR * 0.32f),
+                            radius = seatedR * 1.35f
+                        ),
+                        radius = seatedR,
+                        center = seatedCenter
+                    )
+                    drawOval(
+                        color = Color(0xCCFFFFFF),
+                        topLeft = Offset(seatedCenter.x - seatedR * 0.45f, seatedCenter.y - seatedR * 0.52f),
+                        size = Size(seatedR * 0.42f, seatedR * 0.26f)
+                    )
+                }
+
+                // 5) Grey Leather Pouch cradling the ball (foreground layer, matching 9.png!)
+                rotate(degrees = aimTiltDeg * 0.5f, pivot = pouchPos) {
+                    drawRoundRect(
+                        color = Color(0xFF1E293B),
+                        topLeft = Offset(pouchPos.x - 62f, pouchPos.y - 24f),
+                        size = Size(124f, 62f),
+                        cornerRadius = CornerRadius(30f, 30f)
+                    )
+                    drawRoundRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(Color(0xFF94A3B8), Color(0xFF64748B), Color(0xFF475569)),
+                            startY = pouchPos.y - 20f,
+                            endY = pouchPos.y + 34f
+                        ),
+                        topLeft = Offset(pouchPos.x - 56f, pouchPos.y - 18f),
+                        size = Size(112f, 50f),
+                        cornerRadius = CornerRadius(24f, 24f)
+                    )
+                    // Center red rivet pin on leather pouch (matching 9.png!)
+                    drawCircle(Color(0xFF450A0A), radius = 12f, center = Offset(pouchPos.x, pouchPos.y + 8f))
+                    drawCircle(Color(0xFFEF4444), radius = 9f, center = Offset(pouchPos.x, pouchPos.y + 8f))
+                }
+            }
+            // =================================================================
+            // 8C. ALL OTHER WEAPONS (Boxing Glove, Spider Web, Cannon, Arrow, Knife, Magic, Freeze, Acid)
+            // =================================================================
+            else {
+                if (strikeAnimProgress < 0.85f) {
+                    when (weaponPair.weapon) {
+                        PunchWeaponType.MAGIC_HAND -> {
+                            val boltPath = Path().apply {
+                                moveTo(p3.x, p3.y)
+                                for (b in 1..8) {
+                                    val u = b / 8f
+                                    val jx = p3.x + (strikeTargetPx.x - p3.x) * u + (if (b < 8) sin(tSec * 32f + b * 2f) * 32f else 0f)
+                                    val jy = p3.y + (strikeTargetPx.y - p3.y) * u
+                                    lineTo(jx, jy)
+                                }
                             }
+                            drawPath(boltPath, color = Color(0xFFC084FC), style = Stroke(width = 16f, cap = StrokeCap.Round))
+                            drawPath(boltPath, color = Color(0xFFFEF08A), style = Stroke(width = 6f, cap = StrokeCap.Round))
                         }
-                        drawPath(whipPath, color = Color(0xFF78350F), style = Stroke(width = 16f, cap = StrokeCap.Round))
-                    }
-                    PunchWeaponType.SLINGSHOT, PunchWeaponType.HEAVY_CANNON, PunchWeaponType.ARROW_BOW, PunchWeaponType.THROWING_KNIFE -> {
-                        val u = (strikeAnimProgress / 0.65f).coerceIn(0f, 1f)
-                        val arcLift = -sin(u * Math.PI.toFloat()) * 110f
-                        val prX = p3.x + (strikeTargetPx.x - p3.x) * u
-                        val prY = p3.y + (strikeTargetPx.y - p3.y) * u + arcLift
-                        if (weaponPair.weapon == PunchWeaponType.HEAVY_CANNON && strikeAnimProgress < 0.28f && bmpMuzzle != null) {
-                            drawImage(
-                                image = bmpMuzzle,
-                                dstOffset = IntOffset((p3.x - 80f).roundToInt(), (p3.y - 120f).roundToInt()),
-                                dstSize = IntSize(160, 160)
-                            )
-                        }
-                        val projBmp = when (weaponPair.weapon) {
-                            PunchWeaponType.ARROW_BOW -> bmpArrowProj
-                            PunchWeaponType.THROWING_KNIFE -> bmpKnifeProj
-                            else -> bmpMetalBall
-                        }
-                        if (projBmp != null && u < 1f) {
-                            rotate(degrees = u * 720f, pivot = Offset(prX, prY)) {
-                                drawImage(
-                                    image = projBmp,
-                                    dstOffset = IntOffset((prX - 48f).roundToInt(), (prY - 48f).roundToInt()),
-                                    dstSize = IntSize(96, 96)
+                        PunchWeaponType.FREEZE_RAY, PunchWeaponType.ACID_LIGHTNING -> {
+                            val streamColor = if (weaponPair.weapon == PunchWeaponType.FREEZE_RAY) Color(0xFFBAE6FD) else Color(0xFFA3E635)
+                            for (b in 0..7) {
+                                val u = ((strikeAnimProgress * 2.2f + b / 8f) % 1f)
+                                val bx = p3.x + (strikeTargetPx.x - p3.x) * u + sin(tSec * 16f + b) * 26f * u
+                                val by = p3.y + (strikeTargetPx.y - p3.y) * u
+                                val bRadius = 12f + u * 26f
+                                drawCircle(
+                                    color = streamColor,
+                                    radius = bRadius,
+                                    center = Offset(bx, by),
+                                    alpha = (0.85f * (1f - u * 0.45f)).coerceIn(0.15f, 0.9f)
                                 )
                             }
                         }
+                        PunchWeaponType.SPIDER_WEB -> {
+                            val webProg = (strikeAnimProgress / 0.40f).coerceIn(0f, 1f)
+                            val webEnd = Offset(
+                                p3.x + (strikeTargetPx.x - p3.x) * webProg,
+                                p3.y + (strikeTargetPx.y - p3.y) * webProg
+                            )
+                            drawLine(
+                                color = Color.White,
+                                start = p3,
+                                end = webEnd,
+                                strokeWidth = 9f,
+                                cap = StrokeCap.Round
+                            )
+                            drawLine(
+                                color = Color(0xAAFFFFFF),
+                                start = Offset(p3.x - 10f, p3.y),
+                                end = Offset(webEnd.x + 8f, webEnd.y),
+                                strokeWidth = 4f,
+                                cap = StrokeCap.Round
+                            )
+                            if (webProg >= 0.85f && bmpSpiderWeb != null) {
+                                drawImage(
+                                    image = bmpSpiderWeb,
+                                    dstOffset = IntOffset((strikeTargetPx.x - 65f).roundToInt(), (strikeTargetPx.y - 65f).roundToInt()),
+                                    dstSize = IntSize(130, 130)
+                                )
+                            }
+                        }
+                        PunchWeaponType.HEAVY_CANNON, PunchWeaponType.ARROW_BOW, PunchWeaponType.THROWING_KNIFE -> {
+                            val u = (strikeAnimProgress / 0.65f).coerceIn(0f, 1f)
+                            val arcLift = -sin(u * Math.PI.toFloat()) * 110f
+                            val prX = p3.x + (strikeTargetPx.x - p3.x) * u
+                            val prY = p3.y + (strikeTargetPx.y - p3.y) * u + arcLift
+                            if (weaponPair.weapon == PunchWeaponType.HEAVY_CANNON && strikeAnimProgress < 0.28f && bmpMuzzle != null) {
+                                drawImage(
+                                    image = bmpMuzzle,
+                                    dstOffset = IntOffset((p3.x - 80f).roundToInt(), (p3.y - 120f).roundToInt()),
+                                    dstSize = IntSize(160, 160)
+                                )
+                            }
+                            if (u < 1f) {
+                                if (weaponPair.weapon == PunchWeaponType.HEAVY_CANNON) {
+                                    // 3D Iron Cannonball sphere (replaces square rust texture tile!)
+                                    val cbR = (38f * (1f - u * 0.35f)).coerceAtLeast(22f)
+                                    drawCircle(
+                                        brush = Brush.radialGradient(
+                                            colors = listOf(Color(0xFF94A3B8), Color(0xFF334155), Color(0xFF0F172A)),
+                                            center = Offset(prX - cbR * 0.3f, prY - cbR * 0.3f),
+                                            radius = cbR * 1.4f
+                                        ),
+                                        radius = cbR,
+                                        center = Offset(prX, prY)
+                                    )
+                                } else {
+                                    val projBmp = if (weaponPair.weapon == PunchWeaponType.ARROW_BOW) bmpArrowProj else bmpKnifeProj
+                                    if (projBmp != null) {
+                                        val projAngle = if (weaponPair.weapon == PunchWeaponType.THROWING_KNIFE) u * 720f else -45f
+                                        rotate(degrees = projAngle, pivot = Offset(prX, prY)) {
+                                            drawImage(
+                                                image = projBmp,
+                                                dstOffset = IntOffset((prX - 48f).roundToInt(), (prY - 48f).roundToInt()),
+                                                dstSize = IntSize(96, 96)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        else -> {}
                     }
-                    else -> {}
                 }
-            }
 
-            // Cubic Bezier First-Person Arm
-            val p1 = Offset(p0.x - w * 0.08f, p0.y - (p0.y - p3.y) * 0.35f)
-            val p2 = Offset(p3.x + (p3.x - w * 0.5f) * 0.35f, p3.y + (p0.y - p3.y) * 0.35f)
-
-            val bezierPath = Path().apply {
-                moveTo(p0.x, p0.y)
-                cubicTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y)
-            }
-            val armColor = when (weaponPair.weapon) {
-                PunchWeaponType.SPIDER_WEB -> Color(0xFFEF4444)
-                PunchWeaponType.FREEZE_RAY -> Color(0xFF38BDF8)
-                PunchWeaponType.ACID_LIGHTNING -> Color(0xFF84CC16)
-                else -> Color(0xFFF59E0B)
-            }
-            val armWidth = if (weaponPair.weapon == PunchWeaponType.WHIP_LASH) 16f else 42f
-            drawPath(
-                path = bezierPath,
-                color = armColor,
-                style = Stroke(width = armWidth, cap = StrokeCap.Round)
-            )
-
-            if (bmpWeapon != null) {
-                val punchScale = if (engine.isPunching && weaponPair.weapon == PunchWeaponType.BOXING_GLOVE) 1.32f else 1.0f
-                val gloveSize = (w * 0.25f * punchScale).roundToInt()
-                val angleDeg = Math.toDegrees(atan2((p3.y - p0.y).toDouble(), (p3.x - p0.x).toDouble())).toFloat() + 90f
-                rotate(degrees = angleDeg * 0.42f, pivot = p3) {
-                    drawImage(
-                        image = bmpWeapon,
-                        dstOffset = IntOffset((p3.x - gloveSize / 2f).roundToInt(), (p3.y - gloveSize / 2f).roundToInt()),
-                        dstSize = IntSize(gloveSize, gloveSize)
+                // Cubic Bezier Stretchy Arm ONLY for Boxing Glove (Elastic Punch)
+                if (isArmStretchWeapon) {
+                    val p1 = Offset(p0.x - w * 0.08f, p0.y - (p0.y - p3.y) * 0.35f)
+                    val p2 = Offset(p3.x + (p3.x - w * 0.5f) * 0.35f, p3.y + (p0.y - p3.y) * 0.35f)
+                    val bezierPath = Path().apply {
+                        moveTo(p0.x, p0.y)
+                        cubicTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y)
+                    }
+                    drawPath(
+                        path = bezierPath,
+                        color = Color(0xFFF59E0B),
+                        style = Stroke(width = 42f, cap = StrokeCap.Round)
                     )
+                }
+
+                if (bmpWeapon != null) {
+                    val punchScale = if (engine.isPunching && isArmStretchWeapon) 1.32f else 1.0f
+                    val gloveSize = (w * 0.25f * punchScale).roundToInt()
+                    val angleDeg = if (isArmStretchWeapon) {
+                        (Math.toDegrees(atan2((p3.y - p0.y).toDouble(), (p3.x - p0.x).toDouble())).toFloat() + 90f) * 0.42f
+                    } else {
+                        ((lastStrikeX - 0.5f) * 28f).coerceIn(-16f, 16f)
+                    }
+                    rotate(degrees = angleDeg, pivot = p3) {
+                        drawImage(
+                            image = bmpWeapon,
+                            dstOffset = IntOffset((p3.x - gloveSize / 2f).roundToInt(), (p3.y - gloveSize / 2f).roundToInt()),
+                            dstSize = IntSize(gloveSize, gloveSize)
+                        )
+                    }
                 }
             }
 
